@@ -1,0 +1,91 @@
+{
+ "notebook": "notebooks/topics/elasticsearch/elasticsearch-practice-01-drills.ipynb",
+ "solutions": {
+  "ela01-e01-solution": {
+   "fingerprint": "c4ab82913bd157a364fe7acb41c3a631d6b3bdfb16bf0ce1b8c4b281a6bffa11",
+   "blocks": []
+  },
+  "ela01-e02-solution": {
+   "fingerprint": "9ded5a5800feafb2825402ae83544f7e7858342fc8105d93bb421e5f24ff10b1",
+   "blocks": []
+  },
+  "ela01-e03-solution": {
+   "fingerprint": "ae4c712daacf75aa8b979f6ab5a1e1850c8e8e60b30021935083ff03f6ca19c4",
+   "blocks": []
+  },
+  "ela01-e04-solution": {
+   "fingerprint": "f6d25e942eed294111c2abe9e05295fbdb1b8a2e27bee0baa2412cc5e8415e36",
+   "blocks": []
+  },
+  "ela01-e05-solution": {
+   "fingerprint": "79b1494e8a67a75b11a33639923f564c28cc5bb549c51c30add696d11f667e81",
+   "blocks": []
+  },
+  "ela01-e06-solution": {
+   "fingerprint": "ab05f0fb1f9ca0cb0e1e91d6da72139ef1790d2a8293ce9d74be84c30f6e6b0e",
+   "blocks": []
+  },
+  "ela01-e07-solution": {
+   "fingerprint": "9085e467172e29bd9f0dfa57c90fd6ad5aceab34847e828e68611e3fc8af1d1d",
+   "blocks": []
+  },
+  "ela01-e08-solution": {
+   "fingerprint": "fdc63d509b2792058c2d14c74ae09002cc222e191a4337eb6c74050f9188f04b",
+   "blocks": []
+  }
+ },
+ "removed_cells": [],
+ "examples": {
+  "ela01-e01-solution": {
+   "expected_cell": "ela01-e01-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "ela01-e02-solution": {
+   "expected_cell": "ela01-e02-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "ela01-e03-solution": {
+   "expected_cell": "ela01-e03-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "ela01-e04-solution": {
+   "expected_cell": "ela01-e04-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "ela01-e05-solution": {
+   "expected_cell": "ela01-e05-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "ela01-e06-solution": {
+   "expected_cell": "ela01-e06-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "ela01-e07-solution": {
+   "expected_cell": "ela01-e07-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "ela01-e08-solution": {
+   "expected_cell": "ela01-e08-expected",
+   "frames": [
+    "result"
+   ]
+  }
+ },
+ "helpers": [
+  "def _plain(value):\n    if hasattr(value, \"isoformat\"):\n        return value.isoformat(sep=\" \") if hasattr(value, \"hour\") else value.isoformat()\n    if type(value).__name__ == \"Decimal\":\n        return str(value)\n    if isinstance(value, (list, tuple)):\n        return [_plain(v) for v in value]\n    return value\n\n\ndef rows_on(query, **tables):\n    \"\"\"Run query with the named tables temporarily replaced by `SELECT ...` results; return rows as tuples.\"\"\"\n    for name, select in tables.items():\n        con.execute(f\"ALTER TABLE {name} RENAME TO {name}__saved\")\n        con.execute(f\"CREATE TABLE {name} AS {select}\")\n    try:\n        return [tuple(_plain(v) for v in row) for row in con.sql(query).fetchall()]\n    finally:\n        for name in tables:\n            con.execute(f\"DROP TABLE {name}\")\n            con.execute(f\"ALTER TABLE {name}__saved RENAME TO {name}\")"
+ ]
+}

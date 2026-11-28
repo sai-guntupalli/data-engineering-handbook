@@ -1,0 +1,71 @@
+{
+ "notebook": "notebooks/topics/dynamodb/dynamodb-practice-01-drills.ipynb",
+ "solutions": {
+  "dyn01-e01-solution": {
+   "fingerprint": "7ff59f82df17450edcabbc60a1773a3674fbe76ccc9a04cea97e80d0c5ee1ab4",
+   "blocks": []
+  },
+  "dyn01-e02-solution": {
+   "fingerprint": "055a98b5872bf950130efddae488ae5e390b9cac4583f1fd0b7390caaeb9cc01",
+   "blocks": []
+  },
+  "dyn01-e03-solution": {
+   "fingerprint": "9e177b901128c1397fd7aeb9e9112f18326569f84de74ddc837e7f7a26fdf2b9",
+   "blocks": []
+  },
+  "dyn01-e04-solution": {
+   "fingerprint": "662ce6809298f5737076a6930bd00bbf43e575e12f98b077b88729a823051bb4",
+   "blocks": []
+  },
+  "dyn01-e05-solution": {
+   "fingerprint": "4019d5a394b1bb84a525da8d0a1deae4d509c058837caeb33b42664a4bd77a92",
+   "blocks": []
+  },
+  "dyn01-e06-solution": {
+   "fingerprint": "758ab5ee414c41d5e55c8c8c4f0a06154cd969937c675337192934d03c46bfe7",
+   "blocks": []
+  }
+ },
+ "removed_cells": [],
+ "examples": {
+  "dyn01-e01-solution": {
+   "expected_cell": "dyn01-e01-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "dyn01-e02-solution": {
+   "expected_cell": "dyn01-e02-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "dyn01-e03-solution": {
+   "expected_cell": "dyn01-e03-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "dyn01-e04-solution": {
+   "expected_cell": "dyn01-e04-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "dyn01-e05-solution": {
+   "expected_cell": "dyn01-e05-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "dyn01-e06-solution": {
+   "expected_cell": "dyn01-e06-expected",
+   "frames": [
+    "result"
+   ]
+  }
+ },
+ "helpers": [
+  "def _plain(value):\n    if hasattr(value, \"isoformat\"):\n        return value.isoformat(sep=\" \") if hasattr(value, \"hour\") else value.isoformat()\n    if type(value).__name__ == \"Decimal\":\n        return str(value)\n    if isinstance(value, (list, tuple)):\n        return [_plain(v) for v in value]\n    return value\n\n\ndef rows_on(query, **tables):\n    \"\"\"Run query with the named tables temporarily replaced by `SELECT ...` results; return rows as tuples.\"\"\"\n    for name, select in tables.items():\n        con.execute(f\"ALTER TABLE {name} RENAME TO {name}__saved\")\n        con.execute(f\"CREATE TABLE {name} AS {select}\")\n    try:\n        return [tuple(_plain(v) for v in row) for row in con.sql(query).fetchall()]\n    finally:\n        for name in tables:\n            con.execute(f\"DROP TABLE {name}\")\n            con.execute(f\"ALTER TABLE {name}__saved RENAME TO {name}\")"
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "notebook": "notebooks/topics/flink/flink-practice-01-drills.ipynb",
+ "solutions": {
+  "fli01-e01-solution": {
+   "fingerprint": "43e26f4544c1504fb07437a8865521a644993e85916823f4dc7dd3e4224391b4",
+   "blocks": []
+  },
+  "fli01-e02-solution": {
+   "fingerprint": "7d3f453e7eb63b3f4fc15b7953f055a75c652ddcef5ba57737aa4c9d5dc0db7f",
+   "blocks": []
+  },
+  "fli01-e03-solution": {
+   "fingerprint": "c454e942a06827e0b3fa52358008b86ab71738d3c2128bfbb4f39cda2150ca8d",
+   "blocks": []
+  },
+  "fli01-e04-solution": {
+   "fingerprint": "ccadf00af16bab31217772a54f5bd9f7c40e3fce0545ca89b52d5922063469e1",
+   "blocks": []
+  },
+  "fli01-e05-solution": {
+   "fingerprint": "791dc6178e4ad7afac9a79ad7f69540326df4cf92a2ed084027be2afe6e29b99",
+   "blocks": []
+  },
+  "fli01-e06-solution": {
+   "fingerprint": "eb94a6f11daeaaa50f385b73c01ef68f58881f50e2f3ec9f6287d007bf21ca02",
+   "blocks": []
+  }
+ },
+ "removed_cells": [],
+ "examples": {
+  "fli01-e01-solution": {
+   "expected_cell": "fli01-e01-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "fli01-e02-solution": {
+   "expected_cell": "fli01-e02-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "fli01-e03-solution": {
+   "expected_cell": "fli01-e03-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "fli01-e04-solution": {
+   "expected_cell": "fli01-e04-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "fli01-e05-solution": {
+   "expected_cell": "fli01-e05-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "fli01-e06-solution": {
+   "expected_cell": "fli01-e06-expected",
+   "frames": [
+    "result"
+   ]
+  }
+ },
+ "helpers": [
+  "def _plain(value):\n    if hasattr(value, \"isoformat\"):\n        return value.isoformat(sep=\" \") if hasattr(value, \"hour\") else value.isoformat()\n    if type(value).__name__ == \"Decimal\":\n        return str(value)\n    if isinstance(value, (list, tuple)):\n        return [_plain(v) for v in value]\n    return value\n\n\ndef rows_on(query, **tables):\n    \"\"\"Run query with the named tables temporarily replaced by `SELECT ...` results; return rows as tuples.\"\"\"\n    for name, select in tables.items():\n        con.execute(f\"ALTER TABLE {name} RENAME TO {name}__saved\")\n        con.execute(f\"CREATE TABLE {name} AS {select}\")\n    try:\n        return [tuple(_plain(v) for v in row) for row in con.sql(query).fetchall()]\n    finally:\n        for name in tables:\n            con.execute(f\"DROP TABLE {name}\")\n            con.execute(f\"ALTER TABLE {name}__saved RENAME TO {name}\")"
+ ]
+}

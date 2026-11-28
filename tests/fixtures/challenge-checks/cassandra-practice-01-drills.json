@@ -1,0 +1,81 @@
+{
+ "notebook": "notebooks/topics/cassandra/cassandra-practice-01-drills.ipynb",
+ "solutions": {
+  "cas01-e01-solution": {
+   "fingerprint": "5c8bcbf8b96cec75edb805e214e3622e8466abdedde8bddbc5ae196b2ad9cb5e",
+   "blocks": []
+  },
+  "cas01-e02-solution": {
+   "fingerprint": "3015e48cce8a7bb69f52b2adbe8f591a8f64aa43a5868357c9f3ab56e107e208",
+   "blocks": []
+  },
+  "cas01-e03-solution": {
+   "fingerprint": "e9107cbb04ce6365eab409f5fa3378b852dbbdf95792fc5dd19ee32b12a94226",
+   "blocks": []
+  },
+  "cas01-e04-solution": {
+   "fingerprint": "3e5d4e1199c0c8059e3b33401d1d5a63246fce159a2d1359d6a957605da01f1a",
+   "blocks": []
+  },
+  "cas01-e05-solution": {
+   "fingerprint": "de11bdbcc83d3f657c6d2fb23a86f888d18f0c5d60a449cca3f5e1fd05ffd4d1",
+   "blocks": []
+  },
+  "cas01-e06-solution": {
+   "fingerprint": "265bb4360e572e3f3573c672c60876fd2d385ac753af4576f9e742c5668abafb",
+   "blocks": []
+  },
+  "cas01-e07-solution": {
+   "fingerprint": "fa6d529d8d7cf2abc3706fe8556729d82070bf98fa8b778ba7face3f954a5d1a",
+   "blocks": []
+  }
+ },
+ "removed_cells": [],
+ "examples": {
+  "cas01-e01-solution": {
+   "expected_cell": "cas01-e01-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "cas01-e02-solution": {
+   "expected_cell": "cas01-e02-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "cas01-e03-solution": {
+   "expected_cell": "cas01-e03-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "cas01-e04-solution": {
+   "expected_cell": "cas01-e04-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "cas01-e05-solution": {
+   "expected_cell": "cas01-e05-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "cas01-e06-solution": {
+   "expected_cell": "cas01-e06-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "cas01-e07-solution": {
+   "expected_cell": "cas01-e07-expected",
+   "frames": [
+    "result"
+   ]
+  }
+ },
+ "helpers": [
+  "def _plain(value):\n    if hasattr(value, \"isoformat\"):\n        return value.isoformat(sep=\" \") if hasattr(value, \"hour\") else value.isoformat()\n    if type(value).__name__ == \"Decimal\":\n        return str(value)\n    if isinstance(value, (list, tuple)):\n        return [_plain(v) for v in value]\n    return value\n\n\ndef rows_on(query, **tables):\n    \"\"\"Run query with the named tables temporarily replaced by `SELECT ...` results; return rows as tuples.\"\"\"\n    for name, select in tables.items():\n        con.execute(f\"ALTER TABLE {name} RENAME TO {name}__saved\")\n        con.execute(f\"CREATE TABLE {name} AS {select}\")\n    try:\n        return [tuple(_plain(v) for v in row) for row in con.sql(query).fetchall()]\n    finally:\n        for name in tables:\n            con.execute(f\"DROP TABLE {name}\")\n            con.execute(f\"ALTER TABLE {name}__saved RENAME TO {name}\")"
+ ]
+}
