@@ -1,0 +1,131 @@
+{
+ "notebook": "notebooks/topics/aws/aws-practice-02-billing-and-operations-sql.ipynb",
+ "solutions": {
+  "aws02-e01-solution": {
+   "fingerprint": "3c9ae28a008db0dd468ddc112a277720591dafe4d5bbed4be9d831ebcc81e601",
+   "blocks": []
+  },
+  "aws02-e02-solution": {
+   "fingerprint": "4ebcd666717d93dda310250d3cc291ba74ca5b4d89cd01471b2a512ad457d905",
+   "blocks": []
+  },
+  "aws02-e03-solution": {
+   "fingerprint": "031607a55208c6c04038114b6b0b19560e1f06eb6c59c79632cfd828f7919bd7",
+   "blocks": []
+  },
+  "aws02-e04-solution": {
+   "fingerprint": "204c7311bab226a8323bc720f1e1d4d620a54b55a812e1766f75b65ee66e1fdc",
+   "blocks": []
+  },
+  "aws02-e05-solution": {
+   "fingerprint": "ccc44c0576df12c3b37c1fd32c53f1bd632469bb96d8bbda2f59476e7f355c3f",
+   "blocks": []
+  },
+  "aws02-e06-solution": {
+   "fingerprint": "688ff8538061a824f63dcf85c5d626e0f410ea6277e3097a0e18156b1f538635",
+   "blocks": []
+  },
+  "aws02-e07-solution": {
+   "fingerprint": "dff1b4585968f2fd217b7c1660dcabd79ae923dd4358766dca2d7f276e7f7aa9",
+   "blocks": []
+  },
+  "aws02-e08-solution": {
+   "fingerprint": "00d910017debac067a4a75537d20088d6796b87aeffc4c232e40f7aa9804778f",
+   "blocks": []
+  },
+  "aws02-e09-solution": {
+   "fingerprint": "64b6955be24da70593ea9ad09eda3f65a5d1e358cefe2d6e3cccb2f04e157949",
+   "blocks": []
+  },
+  "aws02-e10-solution": {
+   "fingerprint": "8ff44091afe591351a980a74d467b1e7e9e238cdc9090cbeb8f08403ba76d672",
+   "blocks": []
+  },
+  "aws02-e11-solution": {
+   "fingerprint": "0c3f6d6cdf32ac38322423636b024dfa3c7a7049a67e170d58ccf66e03d31727",
+   "blocks": []
+  },
+  "aws02-e12-solution": {
+   "fingerprint": "5829f2f08cebe8b21a1419475d2d165f08afd7291abc316453412b149d2ef73e",
+   "blocks": []
+  }
+ },
+ "removed_cells": [],
+ "examples": {
+  "aws02-e01-solution": {
+   "expected_cell": "aws02-e01-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "aws02-e02-solution": {
+   "expected_cell": "aws02-e02-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "aws02-e03-solution": {
+   "expected_cell": "aws02-e03-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "aws02-e04-solution": {
+   "expected_cell": "aws02-e04-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "aws02-e05-solution": {
+   "expected_cell": "aws02-e05-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "aws02-e06-solution": {
+   "expected_cell": "aws02-e06-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "aws02-e07-solution": {
+   "expected_cell": "aws02-e07-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "aws02-e08-solution": {
+   "expected_cell": "aws02-e08-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "aws02-e09-solution": {
+   "expected_cell": "aws02-e09-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "aws02-e10-solution": {
+   "expected_cell": "aws02-e10-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "aws02-e11-solution": {
+   "expected_cell": "aws02-e11-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "aws02-e12-solution": {
+   "expected_cell": "aws02-e12-expected",
+   "frames": [
+    "result"
+   ]
+  }
+ },
+ "helpers": [
+  "def _plain(value):\n    if hasattr(value, \"isoformat\"):\n        return value.isoformat(sep=\" \") if hasattr(value, \"hour\") else value.isoformat()\n    if type(value).__name__ == \"Decimal\":\n        return str(value)\n    if isinstance(value, (list, tuple)):\n        return [_plain(v) for v in value]\n    return value\n\n\ndef rows_on(query, **tables):\n    \"\"\"Run query with the named tables temporarily replaced by `SELECT ...` results; return rows as tuples.\"\"\"\n    for name, select in tables.items():\n        con.execute(f\"ALTER TABLE {name} RENAME TO {name}__saved\")\n        con.execute(f\"CREATE TABLE {name} AS {select}\")\n    try:\n        return [tuple(_plain(v) for v in row) for row in con.sql(query).fetchall()]\n    finally:\n        for name in tables:\n            con.execute(f\"DROP TABLE {name}\")\n            con.execute(f\"ALTER TABLE {name}__saved RENAME TO {name}\")"
+ ]
+}
