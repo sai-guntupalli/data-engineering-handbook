@@ -1,0 +1,91 @@
+{
+ "notebook": "notebooks/topics/kafka/kafka-practice-01-operations-sql.ipynb",
+ "solutions": {
+  "kaf01-e01-solution": {
+   "fingerprint": "0af20ffbea12a2a3e9040d225215a4cc87ad8d7e9c7617aa8f9209fb7c3838e8",
+   "blocks": []
+  },
+  "kaf01-e02-solution": {
+   "fingerprint": "8eee229b150b73801d7899c459ed5720ebccf68d86fb104dfd134e7caa5dc5ff",
+   "blocks": []
+  },
+  "kaf01-e03-solution": {
+   "fingerprint": "6366cfddcea4133687494d70ef9bf663da2913378e6818dd064fd15c4c351c6a",
+   "blocks": []
+  },
+  "kaf01-e04-solution": {
+   "fingerprint": "b31e7e2bebef3af5fec8421dc8571533e0cf0a7dbc98cee5b2b5e7a142a4ad01",
+   "blocks": []
+  },
+  "kaf01-e05-solution": {
+   "fingerprint": "216a709d06ac6c6b612bd3e953bebbf0ea47bee6a4344589189ce41040b36554",
+   "blocks": []
+  },
+  "kaf01-e06-solution": {
+   "fingerprint": "8d1b9be881f8a0ba497df49d09d2b8428380ef13644a3db3cc90d740bc5fa8b1",
+   "blocks": []
+  },
+  "kaf01-e07-solution": {
+   "fingerprint": "660e5986e25c67119a60d889f93a8431ba69b0c428043613ccc6cd84fbe0ea02",
+   "blocks": []
+  },
+  "kaf01-e08-solution": {
+   "fingerprint": "b1ea2fc6faeb441e30710b0d897b37389a77c3da87123abea600213c322c623c",
+   "blocks": []
+  }
+ },
+ "removed_cells": [],
+ "examples": {
+  "kaf01-e01-solution": {
+   "expected_cell": "kaf01-e01-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "kaf01-e02-solution": {
+   "expected_cell": "kaf01-e02-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "kaf01-e03-solution": {
+   "expected_cell": "kaf01-e03-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "kaf01-e04-solution": {
+   "expected_cell": "kaf01-e04-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "kaf01-e05-solution": {
+   "expected_cell": "kaf01-e05-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "kaf01-e06-solution": {
+   "expected_cell": "kaf01-e06-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "kaf01-e07-solution": {
+   "expected_cell": "kaf01-e07-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "kaf01-e08-solution": {
+   "expected_cell": "kaf01-e08-expected",
+   "frames": [
+    "result"
+   ]
+  }
+ },
+ "helpers": [
+  "def _plain(value):\n    if hasattr(value, \"isoformat\"):\n        return value.isoformat(sep=\" \") if hasattr(value, \"hour\") else value.isoformat()\n    if type(value).__name__ == \"Decimal\":\n        return str(value)\n    if isinstance(value, (list, tuple)):\n        return [_plain(v) for v in value]\n    return value\n\n\ndef rows_on(query, **tables):\n    \"\"\"Run query with the named tables temporarily replaced by `SELECT ...` results; return rows as tuples.\"\"\"\n    for name, select in tables.items():\n        con.execute(f\"ALTER TABLE {name} RENAME TO {name}__saved\")\n        con.execute(f\"CREATE TABLE {name} AS {select}\")\n    try:\n        return [tuple(_plain(v) for v in row) for row in con.sql(query).fetchall()]\n    finally:\n        for name in tables:\n            con.execute(f\"DROP TABLE {name}\")\n            con.execute(f\"ALTER TABLE {name}__saved RENAME TO {name}\")"
+ ]
+}
