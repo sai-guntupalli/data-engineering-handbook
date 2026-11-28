@@ -99,23 +99,7 @@
     "takeaway-copied",
     "prose-solution"
   ],
-  "notebooks/topics/docker/docker.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
-  "notebooks/topics/kubernetes/kubernetes.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
-  "notebooks/topics/llm/llm.ipynb": [
+  "notebooks/topics/llm/llm-reference-01-language-models-for-data-engineers.ipynb": [
     "long-setup",
     "asserts",
     "what-to-notice",
@@ -123,39 +107,7 @@
     "takeaways",
     "next"
   ],
-  "notebooks/topics/looker/looker.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
   "notebooks/topics/pyspark/pyspark-concepts-end-to-end.ipynb": [
     "notes-ratio"
-  ],
-  "notebooks/topics/scala/scala.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
-  "notebooks/topics/superset/superset.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
-  "notebooks/topics/tableau/tableau.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
   ]
 }
