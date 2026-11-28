@@ -14,14 +14,6 @@
     "topic-callouts",
     "boilerplate"
   ],
-  "notebooks/topics/bigquery/bigquery.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
   "notebooks/topics/bigtable/bigtable.ipynb": [
     "notes-ratio",
     "exercises",
@@ -179,14 +171,6 @@
     "boilerplate"
   ],
   "notebooks/topics/flume/flume.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
-  "notebooks/topics/gcp/gcp.ipynb": [
     "notes-ratio",
     "exercises",
     "takeaway-count",
