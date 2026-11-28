@@ -12,7 +12,7 @@ import ci_plan  # noqa: E402
 
 SQL_DRILLS = "notebooks/topics/sql/sql-13-interview-drills.ipynb"
 PYSPARK_PRACTICE = "notebooks/topics/pyspark/pyspark-practice-09-joins.ipynb"
-PLAIN = "notebooks/topics/kafka/kafka.ipynb"
+PLAIN = "notebooks/topics/kafka/kafka-01-log-and-partitions.ipynb"
 
 
 def test_shared_tooling_runs_everything():
