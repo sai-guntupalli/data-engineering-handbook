@@ -1,0 +1,136 @@
+{
+ "notebook": "notebooks/topics/databricks/databricks-practice-01-cost-and-operations.ipynb",
+ "solutions": {
+  "dat01-e01-solution": {
+   "fingerprint": "7992f87545db75acc126d7734617cd3483a03e290b354c5bdaa90003ed92adc1",
+   "blocks": [
+    {
+     "after_statement": 1,
+     "source": "assert rows_on(q, **{'billing_usage': \"SELECT * FROM (VALUES (DATE '2026-01-06', 'w', 'JOBS_COMPUTE', 'JOBS', 'j', 'c', NULL, 't', 10.0), (DATE '2026-01-07', 'w', 'JOBS_COMPUTE', 'JOBS', 'j', 'c', NULL, 't', 10.0)) t(usage_date, workspace_id, sku_name, billing_origin_product, job_id, cluster_id, warehouse_id, team, usage_quantity)\"}) == [('JOBS_COMPUTE', '20.0', '3.20')], 'price change splits the week'"
+    }
+   ]
+  },
+  "dat01-e02-solution": {
+   "fingerprint": "eb23912879f3a57412b5a2b3ad90510f9486b1ce9b12f14d511850833ad617ee",
+   "blocks": []
+  },
+  "dat01-e03-solution": {
+   "fingerprint": "b6be1b7efd98fd59ff052691411c07ea9c4a3a13f3f1de2f1ded963252e76bcc",
+   "blocks": []
+  },
+  "dat01-e04-solution": {
+   "fingerprint": "768270a64c280eaa275043a5c8c131c4a9eff2fff11000034ce1a4fb2453bfd5",
+   "blocks": []
+  },
+  "dat01-e05-solution": {
+   "fingerprint": "1f998c0e2f4e3b5709a6ba57755233d06dde1bf01692145137c8df41f11901f7",
+   "blocks": []
+  },
+  "dat01-e06-solution": {
+   "fingerprint": "3b7ab57d50e0d0f06abc455de110ba2efb35cf5e8f92c94c6cdccbdd2a038121",
+   "blocks": []
+  },
+  "dat01-e07-solution": {
+   "fingerprint": "a6c828ac62f808a0771480a2b7acee7b3b03af3453e9135278047482f9657ed5",
+   "blocks": []
+  },
+  "dat01-e08-solution": {
+   "fingerprint": "7e2885ab612a10ea7498f8679a0f6621e58aaeebc952b91920fb102a8d1a65ff",
+   "blocks": []
+  },
+  "dat01-e09-solution": {
+   "fingerprint": "1f226f29f66052af3e4ca0a8a9f8cfe33b62145d1d28acef1ecc22537025affd",
+   "blocks": []
+  },
+  "dat01-e10-solution": {
+   "fingerprint": "34421b4d6ec8d8239d604fe12cc11e38a310ca4bb168daec41f4349103d390cc",
+   "blocks": []
+  },
+  "dat01-e11-solution": {
+   "fingerprint": "51189bc885aab7df23aeac15a3b77a254b3bc5b4e0e27d8617954d69ae48e149",
+   "blocks": []
+  },
+  "dat01-e12-solution": {
+   "fingerprint": "766772463449fdde2c0e4f70291cf57da7d8dea7e81c6d929bc7a78b6443b615",
+   "blocks": []
+  }
+ },
+ "removed_cells": [],
+ "examples": {
+  "dat01-e01-solution": {
+   "expected_cell": "dat01-e01-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "dat01-e02-solution": {
+   "expected_cell": "dat01-e02-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "dat01-e03-solution": {
+   "expected_cell": "dat01-e03-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "dat01-e04-solution": {
+   "expected_cell": "dat01-e04-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "dat01-e05-solution": {
+   "expected_cell": "dat01-e05-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "dat01-e06-solution": {
+   "expected_cell": "dat01-e06-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "dat01-e07-solution": {
+   "expected_cell": "dat01-e07-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "dat01-e08-solution": {
+   "expected_cell": "dat01-e08-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "dat01-e09-solution": {
+   "expected_cell": "dat01-e09-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "dat01-e10-solution": {
+   "expected_cell": "dat01-e10-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "dat01-e11-solution": {
+   "expected_cell": "dat01-e11-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "dat01-e12-solution": {
+   "expected_cell": "dat01-e12-expected",
+   "frames": [
+    "result"
+   ]
+  }
+ },
+ "helpers": [
+  "def _plain(value):\n    if hasattr(value, \"isoformat\"):\n        return value.isoformat(sep=\" \") if hasattr(value, \"hour\") else value.isoformat()\n    if type(value).__name__ == \"Decimal\":\n        return str(value)\n    if isinstance(value, (list, tuple)):\n        return [_plain(v) for v in value]\n    return value\n\n\ndef rows_on(query, **tables):\n    \"\"\"Run query with the named tables temporarily replaced by `SELECT ...` results; return rows as tuples.\"\"\"\n    for name, select in tables.items():\n        con.execute(f\"ALTER TABLE {name} RENAME TO {name}__saved\")\n        con.execute(f\"CREATE TABLE {name} AS {select}\")\n    try:\n        return [tuple(_plain(v) for v in row) for row in con.sql(query).fetchall()]\n    finally:\n        for name in tables:\n            con.execute(f\"DROP TABLE {name}\")\n            con.execute(f\"ALTER TABLE {name}__saved RENAME TO {name}\")"
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "notebook": "notebooks/topics/delta/delta-practice-01-table-operations.ipynb",
+ "solutions": {
+  "del01-e01-solution": {
+   "fingerprint": "b37c4fded32aa8c55dea8dad91cc1380edaf40f43f0d6658db4bcbe4cc92dfc5",
+   "blocks": []
+  },
+  "del01-e02-solution": {
+   "fingerprint": "c8761af8859f1c3a0647bbbfd71e164b0002b50c806d67645c4da124dfb40825",
+   "blocks": []
+  },
+  "del01-e03-solution": {
+   "fingerprint": "8673e88ba908aa2dcad2e8078b05cdc9b901f44e2a35c2208f0ccc16e0827d68",
+   "blocks": []
+  },
+  "del01-e04-solution": {
+   "fingerprint": "b5a9e1880206b701b05316212046b3660927c4adc246b2a27ab91a9edc8e8458",
+   "blocks": []
+  },
+  "del01-e05-solution": {
+   "fingerprint": "86b6077f198778ef27586b8f959f8a191c71ca20b27be7c4b0f65e570fae9ec9",
+   "blocks": []
+  },
+  "del01-e06-solution": {
+   "fingerprint": "e8d60cbdaa13e8af919dcb323f49e5ba58e251dc21a5dcc93e1308d52e1f8780",
+   "blocks": []
+  },
+  "del01-e07-solution": {
+   "fingerprint": "fd7c0a2206f64637f54a52cb39dc6f526c611deb31a9a738abdfd3b4ccbdf11a",
+   "blocks": []
+  },
+  "del01-e08-solution": {
+   "fingerprint": "3ae692dffa02f8058a22ca551ace706c498d60050e280313b912947437c5a560",
+   "blocks": []
+  },
+  "del01-e09-solution": {
+   "fingerprint": "d9a3f06e8cd4dfe3910c3378f9694094addbc92266b601006c75b7e67942aa68",
+   "blocks": []
+  },
+  "del01-e10-solution": {
+   "fingerprint": "bb8befdf67777b57e89f2caa672e42c536900db4abad6bf4b0cd6f4ed8caccd9",
+   "blocks": []
+  },
+  "del01-e11-solution": {
+   "fingerprint": "8483fc23a7e7d36f5f152f44eb175f313ab1e50c1507a3bfb290007f00145e56",
+   "blocks": []
+  },
+  "del01-e12-solution": {
+   "fingerprint": "f98e6a0e023fbb38bdd475e6a553b8ad89c64801a539c21815369398c48e8833",
+   "blocks": []
+  },
+  "del01-e13-solution": {
+   "fingerprint": "1708c81f4021eb804d64313bfd5da8b460db459ce1a3868eb01515dbd6627713",
+   "blocks": []
+  }
+ },
+ "removed_cells": [],
+ "examples": {
+  "del01-e01-solution": {
+   "expected_cell": "del01-e01-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "del01-e02-solution": {
+   "expected_cell": "del01-e02-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "del01-e03-solution": {
+   "expected_cell": "del01-e03-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "del01-e04-solution": {
+   "expected_cell": "del01-e04-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "del01-e05-solution": {
+   "expected_cell": "del01-e05-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "del01-e06-solution": {
+   "expected_cell": "del01-e06-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "del01-e07-solution": {
+   "expected_cell": "del01-e07-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "del01-e08-solution": {
+   "expected_cell": "del01-e08-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "del01-e09-solution": {
+   "expected_cell": "del01-e09-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "del01-e10-solution": {
+   "expected_cell": "del01-e10-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "del01-e11-solution": {
+   "expected_cell": "del01-e11-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "del01-e12-solution": {
+   "expected_cell": "del01-e12-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "del01-e13-solution": {
+   "expected_cell": "del01-e13-expected",
+   "frames": [
+    "result"
+   ]
+  }
+ },
+ "helpers": [
+  "def _plain(value):\n    if hasattr(value, \"isoformat\"):\n        return value.isoformat(sep=\" \") if hasattr(value, \"hour\") else value.isoformat()\n    if type(value).__name__ == \"Decimal\":\n        return str(value)\n    if isinstance(value, (list, tuple)):\n        return [_plain(v) for v in value]\n    return value\n\n\ndef rows_on(query, **tables):\n    \"\"\"Run query with the named tables temporarily replaced by `SELECT ...` results; return rows as tuples.\"\"\"\n    for name, select in tables.items():\n        con.execute(f\"ALTER TABLE {name} RENAME TO {name}__saved\")\n        con.execute(f\"CREATE TABLE {name} AS {select}\")\n    try:\n        return [tuple(_plain(v) for v in row) for row in con.sql(query).fetchall()]\n    finally:\n        for name in tables:\n            con.execute(f\"DROP TABLE {name}\")\n            con.execute(f\"ALTER TABLE {name}__saved RENAME TO {name}\")"
+ ]
+}
