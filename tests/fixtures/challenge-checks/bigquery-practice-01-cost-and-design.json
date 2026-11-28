@@ -1,0 +1,81 @@
+{
+ "notebook": "notebooks/topics/bigquery/bigquery-practice-01-cost-and-design.ipynb",
+ "solutions": {
+  "big01-e01-solution": {
+   "fingerprint": "e74ab659aa5df1b6896ec8743ef4d1fddacca388a722d48a65cab394340be475",
+   "blocks": []
+  },
+  "big01-e02-solution": {
+   "fingerprint": "3431b2deff50cfd6012f1ed8a0f70ad27f73ac412c29fd6ad02a7d936e771af8",
+   "blocks": []
+  },
+  "big01-e03-solution": {
+   "fingerprint": "d02d8007d9250455e076fc5765e201c90ca411c82f0cb6f69b338f7a3c35a425",
+   "blocks": []
+  },
+  "big01-e04-solution": {
+   "fingerprint": "61fd71eb8abdf0791516b17c03143373ffb4f728da1ad95878d71aac7e7c2487",
+   "blocks": []
+  },
+  "big01-e05-solution": {
+   "fingerprint": "a3f984a939e85e1e62a45cbac2beb13c6e331b728fa6ba38f2bd1cff5471ac06",
+   "blocks": []
+  },
+  "big01-e06-solution": {
+   "fingerprint": "e596b70ff9131493c678529f241b3f3a74f63dd8d21bb0de485162448a7c8fb0",
+   "blocks": []
+  },
+  "big01-e07-solution": {
+   "fingerprint": "3811fe8bd676b7c69100a68546f02a0bccd76157ea5d1c41d1a1f111140d3fc3",
+   "blocks": []
+  }
+ },
+ "removed_cells": [],
+ "examples": {
+  "big01-e01-solution": {
+   "expected_cell": "big01-e01-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "big01-e02-solution": {
+   "expected_cell": "big01-e02-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "big01-e03-solution": {
+   "expected_cell": "big01-e03-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "big01-e04-solution": {
+   "expected_cell": "big01-e04-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "big01-e05-solution": {
+   "expected_cell": "big01-e05-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "big01-e06-solution": {
+   "expected_cell": "big01-e06-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "big01-e07-solution": {
+   "expected_cell": "big01-e07-expected",
+   "frames": [
+    "result"
+   ]
+  }
+ },
+ "helpers": [
+  "def _plain(value):\n    if hasattr(value, \"isoformat\"):\n        return value.isoformat(sep=\" \") if hasattr(value, \"hour\") else value.isoformat()\n    if type(value).__name__ == \"Decimal\":\n        return str(value)\n    if isinstance(value, (list, tuple)):\n        return [_plain(v) for v in value]\n    return value\n\n\ndef rows_on(query, **tables):\n    \"\"\"Run query with the named tables temporarily replaced by `SELECT ...` results; return rows as tuples.\"\"\"\n    for name, select in tables.items():\n        con.execute(f\"ALTER TABLE {name} RENAME TO {name}__saved\")\n        con.execute(f\"CREATE TABLE {name} AS {select}\")\n    try:\n        return [tuple(_plain(v) for v in row) for row in con.sql(query).fetchall()]\n    finally:\n        for name in tables:\n            con.execute(f\"DROP TABLE {name}\")\n            con.execute(f\"ALTER TABLE {name}__saved RENAME TO {name}\")"
+ ]
+}

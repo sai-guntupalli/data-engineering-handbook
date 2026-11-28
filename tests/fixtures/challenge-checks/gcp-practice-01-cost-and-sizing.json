@@ -1,0 +1,71 @@
+{
+ "notebook": "notebooks/topics/gcp/gcp-practice-01-cost-and-sizing.ipynb",
+ "solutions": {
+  "gcp01-e01-solution": {
+   "fingerprint": "9edd331767eeeed2630e07f3f8ecd0e0fc7a037acafc624a304315e5ce259a2d",
+   "blocks": []
+  },
+  "gcp01-e02-solution": {
+   "fingerprint": "abadc7114396a8ebfb33dc3bf58b25fe4b0e030a59997bf37bc971af919582f9",
+   "blocks": []
+  },
+  "gcp01-e03-solution": {
+   "fingerprint": "2454bcc1783fa9b23d3c1b56a5a93f4925aa2ebee6019fa30e1b3cb350ed0739",
+   "blocks": []
+  },
+  "gcp01-e04-solution": {
+   "fingerprint": "c41e45c818d8c7cd6391ae354253e13947f0d6de7060ec87e1eb95b83f3b9ead",
+   "blocks": []
+  },
+  "gcp01-e05-solution": {
+   "fingerprint": "b995afad56eb91bbc81ae1a10a758d94f72b8d6867979606f091ee28bf607b87",
+   "blocks": []
+  },
+  "gcp01-e06-solution": {
+   "fingerprint": "e15e9baaa3263487f724692abb3bce35aff39928d194775dbd735f2cb9448cc7",
+   "blocks": []
+  }
+ },
+ "removed_cells": [],
+ "examples": {
+  "gcp01-e01-solution": {
+   "expected_cell": "gcp01-e01-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "gcp01-e02-solution": {
+   "expected_cell": "gcp01-e02-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "gcp01-e03-solution": {
+   "expected_cell": "gcp01-e03-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "gcp01-e04-solution": {
+   "expected_cell": "gcp01-e04-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "gcp01-e05-solution": {
+   "expected_cell": "gcp01-e05-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "gcp01-e06-solution": {
+   "expected_cell": "gcp01-e06-expected",
+   "frames": [
+    "result"
+   ]
+  }
+ },
+ "helpers": [
+  "def _plain(value):\n    if hasattr(value, \"isoformat\"):\n        return value.isoformat(sep=\" \") if hasattr(value, \"hour\") else value.isoformat()\n    if type(value).__name__ == \"Decimal\":\n        return str(value)\n    if isinstance(value, (list, tuple)):\n        return [_plain(v) for v in value]\n    return value\n\n\ndef rows_on(query, **tables):\n    \"\"\"Run query with the named tables temporarily replaced by `SELECT ...` results; return rows as tuples.\"\"\"\n    for name, select in tables.items():\n        con.execute(f\"ALTER TABLE {name} RENAME TO {name}__saved\")\n        con.execute(f\"CREATE TABLE {name} AS {select}\")\n    try:\n        return [tuple(_plain(v) for v in row) for row in con.sql(query).fetchall()]\n    finally:\n        for name in tables:\n            con.execute(f\"DROP TABLE {name}\")\n            con.execute(f\"ALTER TABLE {name}__saved RENAME TO {name}\")"
+ ]
+}
