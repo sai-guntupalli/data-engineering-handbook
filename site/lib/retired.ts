@@ -18,6 +18,13 @@ export type RetiredNotebook = {
 
 export const RETIRED_NOTEBOOKS: RetiredNotebook[] = [
   {
+    slug: "aws",
+    repoPath: "notebooks/topics/aws/aws.ipynb",
+    movedTo: "aws-00-start-here",
+    movedToPath: "notebooks/topics/aws/aws-00-start-here.ipynb",
+    note: "The single AWS notebook was split into four AWS references and two practice notebooks; start from AWS 0.",
+  },
+  {
     slug: "airflow",
     repoPath: "notebooks/topics/airflow/airflow.ipynb",
     movedTo: "airflow-00-start-here",

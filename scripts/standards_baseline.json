@@ -6,14 +6,6 @@
     "topic-callouts",
     "boilerplate"
   ],
-  "notebooks/topics/aws/aws.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
   "notebooks/topics/azure/azure.ipynb": [
     "notes-ratio",
     "exercises",

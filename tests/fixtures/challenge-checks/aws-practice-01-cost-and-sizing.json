@@ -1,0 +1,101 @@
+{
+ "notebook": "notebooks/topics/aws/aws-practice-01-cost-and-sizing.ipynb",
+ "solutions": {
+  "aws01-e01-solution": {
+   "fingerprint": "336b34354fc39bc5e0d5798d500f86240f9167715a668b4cb3fcde3befbc76a5",
+   "blocks": []
+  },
+  "aws01-e02-solution": {
+   "fingerprint": "556e2342c63e0f2e0371ddee2c1548dd1883c5921da6c17d1141774d50d8161a",
+   "blocks": []
+  },
+  "aws01-e03-solution": {
+   "fingerprint": "b27b5b6854a20557aedd2c3c0082a95c2e38764e777c443deb7c0a4115fd0d72",
+   "blocks": []
+  },
+  "aws01-e04-solution": {
+   "fingerprint": "d0ed4856745bb7fc54a1d1416aa8020eecb2174d3a3f97278d55edc89d41204a",
+   "blocks": []
+  },
+  "aws01-e05-solution": {
+   "fingerprint": "c11da91833bab1a5e449e9bfe135ee5328ec62520c50b7bb86ececa10acca90b",
+   "blocks": []
+  },
+  "aws01-e06-solution": {
+   "fingerprint": "347d7d5194e81efef96f72b8768b562dc1ff581011a59ba80b60c4966bf311ad",
+   "blocks": []
+  },
+  "aws01-e07-solution": {
+   "fingerprint": "47e8fe22f6fd408e1283899f40570b4928e9579c0c5ecdda314df3b4e96a75f2",
+   "blocks": []
+  },
+  "aws01-e08-solution": {
+   "fingerprint": "a1e2b64540cfbc2a8d0802cfef67fedb110baade2e408defc9befc1fe8055cf3",
+   "blocks": []
+  },
+  "aws01-e09-solution": {
+   "fingerprint": "b1a554b687bf8fbeb8f4d3997f6442250657fb2d3bc158bc8aadf9b9ba827e24",
+   "blocks": []
+  }
+ },
+ "removed_cells": [],
+ "examples": {
+  "aws01-e01-solution": {
+   "expected_cell": "aws01-e01-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "aws01-e02-solution": {
+   "expected_cell": "aws01-e02-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "aws01-e03-solution": {
+   "expected_cell": "aws01-e03-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "aws01-e04-solution": {
+   "expected_cell": "aws01-e04-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "aws01-e05-solution": {
+   "expected_cell": "aws01-e05-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "aws01-e06-solution": {
+   "expected_cell": "aws01-e06-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "aws01-e07-solution": {
+   "expected_cell": "aws01-e07-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "aws01-e08-solution": {
+   "expected_cell": "aws01-e08-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "aws01-e09-solution": {
+   "expected_cell": "aws01-e09-expected",
+   "frames": [
+    "result"
+   ]
+  }
+ },
+ "helpers": [
+  "def _plain(value):\n    if hasattr(value, \"isoformat\"):\n        return value.isoformat(sep=\" \") if hasattr(value, \"hour\") else value.isoformat()\n    if type(value).__name__ == \"Decimal\":\n        return str(value)\n    if isinstance(value, (list, tuple)):\n        return [_plain(v) for v in value]\n    return value\n\n\ndef rows_on(query, **tables):\n    \"\"\"Run query with the named tables temporarily replaced by `SELECT ...` results; return rows as tuples.\"\"\"\n    for name, select in tables.items():\n        con.execute(f\"ALTER TABLE {name} RENAME TO {name}__saved\")\n        con.execute(f\"CREATE TABLE {name} AS {select}\")\n    try:\n        return [tuple(_plain(v) for v in row) for row in con.sql(query).fetchall()]\n    finally:\n        for name in tables:\n            con.execute(f\"DROP TABLE {name}\")\n            con.execute(f\"ALTER TABLE {name}__saved RENAME TO {name}\")"
+ ]
+}
