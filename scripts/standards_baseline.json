@@ -348,13 +348,6 @@
     "topic-callouts",
     "boilerplate"
   ],
-  "notebooks/topics/snowflake/snowflake.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "topic-callouts",
-    "boilerplate"
-  ],
   "notebooks/topics/superset/superset.ipynb": [
     "notes-ratio",
     "exercises",

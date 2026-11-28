@@ -1,0 +1,141 @@
+{
+ "notebook": "notebooks/topics/snowflake/snowflake-practice-01-sql-patterns.ipynb",
+ "solutions": {
+  "sf01-e01-solution": {
+   "fingerprint": "db9d75ee1c068031398695002d96100575c85bd9673f8a048fcd46b5c22ef07e",
+   "blocks": [
+    {
+     "after_statement": 1,
+     "source": "assert rows_on(q, **{'raw_events': 'SELECT event_id, CAST(payload AS JSON) AS payload, loaded_at FROM (VALUES (\\'x\\', \\'{\"type\": \"ping\"}\\', TIMESTAMP \\'2026-01-01 00:00:00\\')) t(event_id, payload, loaded_at)'}) == [('x', 'ping', None, 'none')], 'missing user object'"
+    }
+   ]
+  },
+  "sf01-e02-solution": {
+   "fingerprint": "e39e43ed97673c6ec351749c741bc20b20a75472f5f3fea3a98f62b38a8c08b1",
+   "blocks": []
+  },
+  "sf01-e03-solution": {
+   "fingerprint": "6be28d8a07f4b03954bec466aadd5cc31cac44120a2ee7bfdf8c47ce65932dd2",
+   "blocks": []
+  },
+  "sf01-e04-solution": {
+   "fingerprint": "bcbbb8a9dd55477efb986b44c8772bb90c8a43face26fd9b0dfc9eb4c48e93e6",
+   "blocks": [
+    {
+     "after_statement": 1,
+     "source": "assert rows_on(q, **{'orders': \"SELECT order_id, customer_id, status, order_ts, CAST(amount AS DECIMAL(12,2)) AS amount FROM (VALUES (1, 1, 'a', TIMESTAMP '2026-01-01 00:00:00', 1), (2, 1, 'b', TIMESTAMP '2026-01-01 00:00:00', 1)) t(order_id, customer_id, status, order_ts, amount)\"}) == [(1, 2, 'b', '2026-01-01 00:00:00')], 'same timestamp: higher id wins'"
+    }
+   ]
+  },
+  "sf01-e05-solution": {
+   "fingerprint": "06eac403db769d6aad02dfbe949f5682bd1c835e666f9bf07f5a08cb6c175e3a",
+   "blocks": []
+  },
+  "sf01-e06-solution": {
+   "fingerprint": "b3a8497baf7d45cd49e1a8b1e6f90f64b14a2a318187bf12afbd1bef80a2670d",
+   "blocks": []
+  },
+  "sf01-e07-solution": {
+   "fingerprint": "fe8a292a1d4547ee5cb36a8dd8ec02f7d33b303daa0d9564d5daf9b5ff09803b",
+   "blocks": []
+  },
+  "sf01-e08-solution": {
+   "fingerprint": "58d89ee3182614f709934ceddb65591ab0e991d8fa433cdd1dd8479dfd1aaada",
+   "blocks": []
+  },
+  "sf01-e09-solution": {
+   "fingerprint": "8c5a4ac611fc2fe5d578028e69853a8cc19c6cfdd8da5470fe9325bb4e9cfed4",
+   "blocks": []
+  },
+  "sf01-e10-solution": {
+   "fingerprint": "beba00874ef56a5aaf46783b4920acc96656280ba5529693159dde9043451796",
+   "blocks": []
+  },
+  "sf01-e11-solution": {
+   "fingerprint": "a4c9ef84236fddb41857ffd011c28943bcdf3032e3ea01390299f5ad4275e54c",
+   "blocks": []
+  },
+  "sf01-e12-solution": {
+   "fingerprint": "8947fab95c2f45347ba6316da0f5791449c8125cf9cd705e55f75439feb86d17",
+   "blocks": []
+  }
+ },
+ "removed_cells": [],
+ "examples": {
+  "sf01-e01-solution": {
+   "expected_cell": "sf01-e01-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf01-e02-solution": {
+   "expected_cell": "sf01-e02-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf01-e03-solution": {
+   "expected_cell": "sf01-e03-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf01-e04-solution": {
+   "expected_cell": "sf01-e04-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf01-e05-solution": {
+   "expected_cell": "sf01-e05-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf01-e06-solution": {
+   "expected_cell": "sf01-e06-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf01-e07-solution": {
+   "expected_cell": "sf01-e07-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf01-e08-solution": {
+   "expected_cell": "sf01-e08-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf01-e09-solution": {
+   "expected_cell": "sf01-e09-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf01-e10-solution": {
+   "expected_cell": "sf01-e10-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf01-e11-solution": {
+   "expected_cell": "sf01-e11-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf01-e12-solution": {
+   "expected_cell": "sf01-e12-expected",
+   "frames": [
+    "result"
+   ]
+  }
+ },
+ "helpers": [
+  "def _plain(value):\n    if hasattr(value, \"isoformat\"):\n        return value.isoformat(sep=\" \") if hasattr(value, \"hour\") else value.isoformat()\n    if type(value).__name__ == \"Decimal\":\n        return str(value)\n    if isinstance(value, (list, tuple)):\n        return [_plain(v) for v in value]\n    return value\n\n\ndef rows_on(query, **tables):\n    \"\"\"Run query with the named tables temporarily replaced by `SELECT ...` results; return rows as tuples.\"\"\"\n    for name, select in tables.items():\n        con.execute(f\"ALTER TABLE {name} RENAME TO {name}__saved\")\n        con.execute(f\"CREATE TABLE {name} AS {select}\")\n    try:\n        return [tuple(_plain(v) for v in row) for row in con.sql(query).fetchall()]\n    finally:\n        for name in tables:\n            con.execute(f\"DROP TABLE {name}\")\n            con.execute(f\"ALTER TABLE {name}__saved RENAME TO {name}\")"
+ ]
+}
