@@ -18,6 +18,13 @@ export type RetiredNotebook = {
 
 export const RETIRED_NOTEBOOKS: RetiredNotebook[] = [
   {
+    slug: "airflow",
+    repoPath: "notebooks/topics/airflow/airflow.ipynb",
+    movedTo: "airflow-00-start-here",
+    movedToPath: "notebooks/topics/airflow/airflow-00-start-here.ipynb",
+    note: "The single Airflow notebook was split into three Airflow references and a practice notebook; start from Airflow 0.",
+  },
+  {
     slug: "hudi",
     repoPath: "notebooks/topics/hudi/hudi.ipynb",
     movedTo: "hudi-reference-01-tables-indexes-and-services",
