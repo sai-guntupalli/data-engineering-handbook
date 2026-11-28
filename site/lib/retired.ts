@@ -18,6 +18,55 @@ export type RetiredNotebook = {
 
 export const RETIRED_NOTEBOOKS: RetiredNotebook[] = [
   {
+    slug: "llm",
+    repoPath: "notebooks/topics/llm/llm.ipynb",
+    movedTo: "llm-reference-01-language-models-for-data-engineers",
+    movedToPath: "notebooks/topics/llm/llm-reference-01-language-models-for-data-engineers.ipynb",
+    note: "The LLM notebook is now LLM reference 1.",
+  },
+  {
+    slug: "tableau",
+    repoPath: "notebooks/topics/tableau/tableau.ipynb",
+    movedTo: "tableau-reference-01-visual-analytics",
+    movedToPath: "notebooks/topics/tableau/tableau-reference-01-visual-analytics.ipynb",
+    note: "The Tableau notebook is now Tableau reference 1.",
+  },
+  {
+    slug: "superset",
+    repoPath: "notebooks/topics/superset/superset.ipynb",
+    movedTo: "superset-reference-01-open-source-bi",
+    movedToPath: "notebooks/topics/superset/superset-reference-01-open-source-bi.ipynb",
+    note: "The Superset notebook is now Superset reference 1.",
+  },
+  {
+    slug: "looker",
+    repoPath: "notebooks/topics/looker/looker.ipynb",
+    movedTo: "looker-reference-01-semantic-modeling-and-bi",
+    movedToPath: "notebooks/topics/looker/looker-reference-01-semantic-modeling-and-bi.ipynb",
+    note: "The Looker notebook is now Looker reference 1.",
+  },
+  {
+    slug: "scala",
+    repoPath: "notebooks/topics/scala/scala.ipynb",
+    movedTo: "scala-reference-01-language-for-data-engineers",
+    movedToPath: "notebooks/topics/scala/scala-reference-01-language-for-data-engineers.ipynb",
+    note: "The Scala notebook is now Scala reference 1.",
+  },
+  {
+    slug: "kubernetes",
+    repoPath: "notebooks/topics/kubernetes/kubernetes.ipynb",
+    movedTo: "kubernetes-reference-01-orchestrating-data-workloads",
+    movedToPath: "notebooks/topics/kubernetes/kubernetes-reference-01-orchestrating-data-workloads.ipynb",
+    note: "The Kubernetes notebook is now Kubernetes reference 1.",
+  },
+  {
+    slug: "docker",
+    repoPath: "notebooks/topics/docker/docker.ipynb",
+    movedTo: "docker-reference-01-containers-for-data-jobs",
+    movedToPath: "notebooks/topics/docker/docker-reference-01-containers-for-data-jobs.ipynb",
+    note: "The Docker notebook is now Docker reference 1.",
+  },
+  {
     slug: "nifi",
     repoPath: "notebooks/topics/nifi/nifi.ipynb",
     movedTo: "nifi-00-start-here",
