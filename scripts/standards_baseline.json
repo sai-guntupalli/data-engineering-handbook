@@ -234,22 +234,6 @@
     "topic-callouts",
     "boilerplate"
   ],
-  "notebooks/topics/hudi/hudi.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
-  "notebooks/topics/iceberg/iceberg.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
   "notebooks/topics/impala/impala.ipynb": [
     "notes-ratio",
     "exercises",
