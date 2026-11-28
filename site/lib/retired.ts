@@ -18,6 +18,48 @@ export type RetiredNotebook = {
 
 export const RETIRED_NOTEBOOKS: RetiredNotebook[] = [
   {
+    slug: "nifi",
+    repoPath: "notebooks/topics/nifi/nifi.ipynb",
+    movedTo: "nifi-00-start-here",
+    movedToPath: "notebooks/topics/nifi/nifi-00-start-here.ipynb",
+    note: "The NiFi notebook is now NiFi reference 1 and a practice notebook; start from NiFi 0.",
+  },
+  {
+    slug: "flume",
+    repoPath: "notebooks/topics/flume/flume.ipynb",
+    movedTo: "flume-00-start-here",
+    movedToPath: "notebooks/topics/flume/flume-00-start-here.ipynb",
+    note: "The Flume notebook is now Flume reference 1 and a practice notebook; start from Flume 0.",
+  },
+  {
+    slug: "greenplum",
+    repoPath: "notebooks/topics/greenplum/greenplum.ipynb",
+    movedTo: "greenplum-00-start-here",
+    movedToPath: "notebooks/topics/greenplum/greenplum-00-start-here.ipynb",
+    note: "The Greenplum notebook is now Greenplum reference 1 and a practice notebook; start from Greenplum 0.",
+  },
+  {
+    slug: "impala",
+    repoPath: "notebooks/topics/impala/impala.ipynb",
+    movedTo: "impala-00-start-here",
+    movedToPath: "notebooks/topics/impala/impala-00-start-here.ipynb",
+    note: "The Impala notebook is now Impala reference 1 and a practice notebook; start from Impala 0.",
+  },
+  {
+    slug: "hive",
+    repoPath: "notebooks/topics/hive/hive.ipynb",
+    movedTo: "hive-00-start-here",
+    movedToPath: "notebooks/topics/hive/hive-00-start-here.ipynb",
+    note: "The Hive notebook is now Hive reference 1 and a practice notebook; start from Hive 0.",
+  },
+  {
+    slug: "hadoop",
+    repoPath: "notebooks/topics/hadoop/hadoop.ipynb",
+    movedTo: "hadoop-00-start-here",
+    movedToPath: "notebooks/topics/hadoop/hadoop-00-start-here.ipynb",
+    note: "The Hadoop notebook is now Hadoop reference 1 and a practice notebook; start from Hadoop 0.",
+  },
+  {
     slug: "postgres",
     repoPath: "notebooks/topics/postgres/postgres.ipynb",
     movedTo: "postgres-reference-01-source-database-patterns",

@@ -1,0 +1,91 @@
+{
+ "notebook": "notebooks/topics/nifi/nifi-practice-01-drills.ipynb",
+ "solutions": {
+  "nif01-e01-solution": {
+   "fingerprint": "98d8c3f8b03230e374fb7da6d895018b4cf53394302fe8f073d5d04f3bd6efed",
+   "blocks": []
+  },
+  "nif01-e02-solution": {
+   "fingerprint": "273b758e3d4d535dcf167f5a2ac7dc5a03e4b8e3e1896a4847678355c9ed9062",
+   "blocks": []
+  },
+  "nif01-e03-solution": {
+   "fingerprint": "c8310822c39296d4d79a788686ecf28b39fde8f3f3a159060e8f3048bd99e59f",
+   "blocks": []
+  },
+  "nif01-e04-solution": {
+   "fingerprint": "974d24e2fd3e837a33de2cdc57f42f2baa07a108991bc955c96cd975dd4e4aea",
+   "blocks": []
+  },
+  "nif01-e05-solution": {
+   "fingerprint": "40a9a0c95bdb7100492cd1a161cbe2ea7105f434158a336ea5f22482be84fe73",
+   "blocks": []
+  },
+  "nif01-e06-solution": {
+   "fingerprint": "bab6bd33ebfe74f2ba29ea2b8b613d0306e8fc32f1ec5b264ed11d9eeb65d0d0",
+   "blocks": []
+  },
+  "nif01-e07-solution": {
+   "fingerprint": "22d47522629b97c9446bc4e9edf9994cc5f1e11091662420375e904ea8f0e3f7",
+   "blocks": []
+  },
+  "nif01-e08-solution": {
+   "fingerprint": "752f283379a91be0816020d575770e998d6fbf4f4a5062af434eea0f6b4518d6",
+   "blocks": []
+  }
+ },
+ "removed_cells": [],
+ "examples": {
+  "nif01-e01-solution": {
+   "expected_cell": "nif01-e01-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "nif01-e02-solution": {
+   "expected_cell": "nif01-e02-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "nif01-e03-solution": {
+   "expected_cell": "nif01-e03-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "nif01-e04-solution": {
+   "expected_cell": "nif01-e04-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "nif01-e05-solution": {
+   "expected_cell": "nif01-e05-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "nif01-e06-solution": {
+   "expected_cell": "nif01-e06-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "nif01-e07-solution": {
+   "expected_cell": "nif01-e07-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "nif01-e08-solution": {
+   "expected_cell": "nif01-e08-expected",
+   "frames": [
+    "result"
+   ]
+  }
+ },
+ "helpers": [
+  "def _plain(value):\n    if hasattr(value, \"isoformat\"):\n        return value.isoformat(sep=\" \") if hasattr(value, \"hour\") else value.isoformat()\n    if type(value).__name__ == \"Decimal\":\n        return str(value)\n    if isinstance(value, (list, tuple)):\n        return [_plain(v) for v in value]\n    return value\n\n\ndef rows_on(query, **tables):\n    \"\"\"Run query with the named tables temporarily replaced by `SELECT ...` results; return rows as tuples.\"\"\"\n    for name, select in tables.items():\n        con.execute(f\"ALTER TABLE {name} RENAME TO {name}__saved\")\n        con.execute(f\"CREATE TABLE {name} AS {select}\")\n    try:\n        return [tuple(_plain(v) for v in row) for row in con.sql(query).fetchall()]\n    finally:\n        for name in tables:\n            con.execute(f\"DROP TABLE {name}\")\n            con.execute(f\"ALTER TABLE {name}__saved RENAME TO {name}\")"
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "notebook": "notebooks/topics/impala/impala-practice-01-drills.ipynb",
+ "solutions": {
+  "imp01-e01-solution": {
+   "fingerprint": "cd0c83947fddb523437ca9b85b807aa9da95bff1e08d04a9fc700ccebcfe06b8",
+   "blocks": []
+  },
+  "imp01-e02-solution": {
+   "fingerprint": "a69d041381d6816f59cc4ca45424a4a0a05aa1cc8108942504d4442bb75c1069",
+   "blocks": []
+  },
+  "imp01-e03-solution": {
+   "fingerprint": "992c8cbef3f6d341448b032e917248c77f8be0fbb234ff28d7e4da1826b951c7",
+   "blocks": []
+  },
+  "imp01-e04-solution": {
+   "fingerprint": "4e3c2ad4c3e73366faaad9f71786ab9ed3396e4c20708c4b94ab3e18b6454044",
+   "blocks": []
+  },
+  "imp01-e05-solution": {
+   "fingerprint": "21dbe6747252dc65f0cc0b0b05d423d9c1fd6f24f5ad43b883e304b1e64ae511",
+   "blocks": []
+  },
+  "imp01-e06-solution": {
+   "fingerprint": "eb184369083169db4b65234a13bb1f17b4adc9f747414c273f66fad7a7e63e3e",
+   "blocks": []
+  },
+  "imp01-e07-solution": {
+   "fingerprint": "89aefddf567fa3b08d46adb31e54383acfed0af8a222cefad601e05950966dee",
+   "blocks": []
+  },
+  "imp01-e08-solution": {
+   "fingerprint": "d83d7eb0cbc1f3fd4bee408c46074b3b99e1b9576fdae51676bb2d9d029c03bd",
+   "blocks": []
+  }
+ },
+ "removed_cells": [],
+ "examples": {
+  "imp01-e01-solution": {
+   "expected_cell": "imp01-e01-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "imp01-e02-solution": {
+   "expected_cell": "imp01-e02-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "imp01-e03-solution": {
+   "expected_cell": "imp01-e03-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "imp01-e04-solution": {
+   "expected_cell": "imp01-e04-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "imp01-e05-solution": {
+   "expected_cell": "imp01-e05-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "imp01-e06-solution": {
+   "expected_cell": "imp01-e06-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "imp01-e07-solution": {
+   "expected_cell": "imp01-e07-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "imp01-e08-solution": {
+   "expected_cell": "imp01-e08-expected",
+   "frames": [
+    "result"
+   ]
+  }
+ },
+ "helpers": [
+  "def _plain(value):\n    if hasattr(value, \"isoformat\"):\n        return value.isoformat(sep=\" \") if hasattr(value, \"hour\") else value.isoformat()\n    if type(value).__name__ == \"Decimal\":\n        return str(value)\n    if isinstance(value, (list, tuple)):\n        return [_plain(v) for v in value]\n    return value\n\n\ndef rows_on(query, **tables):\n    \"\"\"Run query with the named tables temporarily replaced by `SELECT ...` results; return rows as tuples.\"\"\"\n    for name, select in tables.items():\n        con.execute(f\"ALTER TABLE {name} RENAME TO {name}__saved\")\n        con.execute(f\"CREATE TABLE {name} AS {select}\")\n    try:\n        return [tuple(_plain(v) for v in row) for row in con.sql(query).fetchall()]\n    finally:\n        for name in tables:\n            con.execute(f\"DROP TABLE {name}\")\n            con.execute(f\"ALTER TABLE {name}__saved RENAME TO {name}\")"
+ ]
+}

@@ -107,46 +107,6 @@
     "topic-callouts",
     "boilerplate"
   ],
-  "notebooks/topics/flume/flume.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
-  "notebooks/topics/greenplum/greenplum.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
-  "notebooks/topics/hadoop/hadoop.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
-  "notebooks/topics/hive/hive.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
-  "notebooks/topics/impala/impala.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
   "notebooks/topics/kubernetes/kubernetes.ipynb": [
     "notes-ratio",
     "exercises",
@@ -164,14 +124,6 @@
     "next"
   ],
   "notebooks/topics/looker/looker.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
-  "notebooks/topics/nifi/nifi.ipynb": [
     "notes-ratio",
     "exercises",
     "takeaway-count",
