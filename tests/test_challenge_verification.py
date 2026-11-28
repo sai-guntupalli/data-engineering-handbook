@@ -95,7 +95,7 @@ def test_frame_data_reads_spark_style_and_duckdb_results():
 
     import duckdb
 
-    fixture = json.loads((verifier.FIXTURES / "data-modeling-drills.json").read_text())
+    fixture = json.loads((verifier.FIXTURES / "data-modeling-practice-01-core-patterns.json").read_text())
     _, notebook = verifier.verified_notebook(fixture)
     helpers = next(c.source for c in notebook.cells if c.source.startswith("from decimal import"))
     namespace = {}

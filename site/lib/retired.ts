@@ -18,6 +18,20 @@ export type RetiredNotebook = {
 
 export const RETIRED_NOTEBOOKS: RetiredNotebook[] = [
   {
+    slug: "data-modeling-reference",
+    repoPath: "notebooks/topics/data-modeling/data-modeling-reference.ipynb",
+    movedTo: "data-modeling-reference-01-checklist-and-sql-patterns",
+    movedToPath: "notebooks/topics/data-modeling/data-modeling-reference-01-checklist-and-sql-patterns.ipynb",
+    note: "The data modeling reference is now Data modeling reference 1: checklist and SQL patterns.",
+  },
+  {
+    slug: "data-modeling-drills",
+    repoPath: "notebooks/topics/data-modeling/data-modeling-drills.ipynb",
+    movedTo: "data-modeling-practice-01-core-patterns",
+    movedToPath: "notebooks/topics/data-modeling/data-modeling-practice-01-core-patterns.ipynb",
+    note: "The data modeling drills are now Data modeling practice 1: core patterns.",
+  },
+  {
     slug: "redshift",
     repoPath: "notebooks/topics/redshift/redshift.ipynb",
     movedTo: "redshift-00-start-here",
