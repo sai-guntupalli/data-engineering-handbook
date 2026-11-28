@@ -81,7 +81,7 @@ export const LEARNING_PATH: PathStage[] = [
     title: "Store",
     purpose: "Where data lives, and how it gets there: the databases pipelines read, the files and tables they write, and the ingestion that loads them.",
     steps: [
-      { id: "databases", label: "Databases", toolHref: "/tools/postgres/", slugs: ["postgres", "duckdb-reference-01-embedded-analytics"] },
+      { id: "databases", label: "Databases", toolHref: "/tools/postgres/", slugs: ["postgres-reference-01-source-database-patterns", "duckdb-reference-01-embedded-analytics"] },
       { id: "parquet", label: "Parquet", toolHref: "/tools/parquet/", slugs: ["parquet-00-start-here", "parquet-practice-01-drills", "parquet-reference-01-file-format-and-performance"] },
       {
         id: "table-formats",

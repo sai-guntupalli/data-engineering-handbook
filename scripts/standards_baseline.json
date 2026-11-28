@@ -1,20 +1,4 @@
 {
-  "notebooks/topics/bigtable/bigtable.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
-  "notebooks/topics/cassandra/cassandra.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
   "notebooks/topics/concepts/batch-lakehouse-capstone.ipynb": [
     "exercises",
     "takeaway-count",
@@ -123,14 +107,6 @@
     "topic-callouts",
     "boilerplate"
   ],
-  "notebooks/topics/dynamodb/dynamodb.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
   "notebooks/topics/flume/flume.ipynb": [
     "notes-ratio",
     "exercises",
@@ -148,14 +124,6 @@
     "boilerplate"
   ],
   "notebooks/topics/hadoop/hadoop.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
-  "notebooks/topics/hbase/hbase.ipynb": [
     "notes-ratio",
     "exercises",
     "takeaway-count",
@@ -203,14 +171,6 @@
     "topic-callouts",
     "boilerplate"
   ],
-  "notebooks/topics/mongodb/mongodb.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
   "notebooks/topics/nifi/nifi.ipynb": [
     "notes-ratio",
     "exercises",
@@ -221,13 +181,6 @@
   ],
   "notebooks/topics/pyspark/pyspark-concepts-end-to-end.ipynb": [
     "notes-ratio"
-  ],
-  "notebooks/topics/redis/redis.ipynb": [
-    "notes-ratio",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
   ],
   "notebooks/topics/scala/scala.ipynb": [
     "notes-ratio",

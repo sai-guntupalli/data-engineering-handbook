@@ -18,6 +18,55 @@ export type RetiredNotebook = {
 
 export const RETIRED_NOTEBOOKS: RetiredNotebook[] = [
   {
+    slug: "postgres",
+    repoPath: "notebooks/topics/postgres/postgres.ipynb",
+    movedTo: "postgres-reference-01-source-database-patterns",
+    movedToPath: "notebooks/topics/postgres/postgres-reference-01-source-database-patterns.ipynb",
+    note: "The Postgres notebook is now Postgres reference 1.",
+  },
+  {
+    slug: "hbase",
+    repoPath: "notebooks/topics/hbase/hbase.ipynb",
+    movedTo: "hbase-00-start-here",
+    movedToPath: "notebooks/topics/hbase/hbase-00-start-here.ipynb",
+    note: "The HBase notebook is now HBase reference 1 and a practice notebook; start from HBase 0.",
+  },
+  {
+    slug: "bigtable",
+    repoPath: "notebooks/topics/bigtable/bigtable.ipynb",
+    movedTo: "bigtable-00-start-here",
+    movedToPath: "notebooks/topics/bigtable/bigtable-00-start-here.ipynb",
+    note: "The Bigtable notebook is now Bigtable reference 1 and a practice notebook; start from Bigtable 0.",
+  },
+  {
+    slug: "redis",
+    repoPath: "notebooks/topics/redis/redis.ipynb",
+    movedTo: "redis-reference-01-in-memory-data-store",
+    movedToPath: "notebooks/topics/redis/redis-reference-01-in-memory-data-store.ipynb",
+    note: "The Redis notebook is now Redis reference 1.",
+  },
+  {
+    slug: "dynamodb",
+    repoPath: "notebooks/topics/dynamodb/dynamodb.ipynb",
+    movedTo: "dynamodb-00-start-here",
+    movedToPath: "notebooks/topics/dynamodb/dynamodb-00-start-here.ipynb",
+    note: "The DynamoDB notebook is now DynamoDB reference 1 and a practice notebook; start from DynamoDB 0.",
+  },
+  {
+    slug: "mongodb",
+    repoPath: "notebooks/topics/mongodb/mongodb.ipynb",
+    movedTo: "mongodb-00-start-here",
+    movedToPath: "notebooks/topics/mongodb/mongodb-00-start-here.ipynb",
+    note: "The MongoDB notebook is now MongoDB reference 1 and a practice notebook; start from MongoDB 0.",
+  },
+  {
+    slug: "cassandra",
+    repoPath: "notebooks/topics/cassandra/cassandra.ipynb",
+    movedTo: "cassandra-00-start-here",
+    movedToPath: "notebooks/topics/cassandra/cassandra-00-start-here.ipynb",
+    note: "The Cassandra notebook is now Cassandra reference 1 and a practice notebook; start from Cassandra 0.",
+  },
+  {
     slug: "elasticsearch",
     repoPath: "notebooks/topics/elasticsearch/elasticsearch.ipynb",
     movedTo: "elasticsearch-00-start-here",

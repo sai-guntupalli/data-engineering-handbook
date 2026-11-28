@@ -1,0 +1,91 @@
+{
+ "notebook": "notebooks/topics/mongodb/mongodb-practice-01-drills.ipynb",
+ "solutions": {
+  "mon01-e01-solution": {
+   "fingerprint": "2ac1f4606e9686e1b6bce1b6677b878d47f197e955433730dc9a0798a844a812",
+   "blocks": []
+  },
+  "mon01-e02-solution": {
+   "fingerprint": "66e6ff5b131f0ece4735bb8592cf5c79f3a992e0ea623f89b30da8d8fdb4f242",
+   "blocks": []
+  },
+  "mon01-e03-solution": {
+   "fingerprint": "fc1c78f5a30b77ab9f84797f3fdf7bfac24baf4dfedc6ea181b697e4025e9102",
+   "blocks": []
+  },
+  "mon01-e04-solution": {
+   "fingerprint": "bf6814136d4193b31a23258242daf730de05bd81d89e82f008faf5e626442f64",
+   "blocks": []
+  },
+  "mon01-e05-solution": {
+   "fingerprint": "612dd4b9ba752c79656f8ef44194be871b8666cf07f2fa82870d1629afcdfc7e",
+   "blocks": []
+  },
+  "mon01-e06-solution": {
+   "fingerprint": "527a9ac50da78f4a966c08e9a39dd19890772bd9cbbe2f23f55316ef98369c50",
+   "blocks": []
+  },
+  "mon01-e07-solution": {
+   "fingerprint": "116538efaa10c8a4d9aba7cbb9bebb5ee6ad6e9fcf0a77f26eb831aa808c71e2",
+   "blocks": []
+  },
+  "mon01-e08-solution": {
+   "fingerprint": "814895424b91d964033763dfb8d2cd4d2e380b858ed921cde5724763ef6deb1a",
+   "blocks": []
+  }
+ },
+ "removed_cells": [],
+ "examples": {
+  "mon01-e01-solution": {
+   "expected_cell": "mon01-e01-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "mon01-e02-solution": {
+   "expected_cell": "mon01-e02-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "mon01-e03-solution": {
+   "expected_cell": "mon01-e03-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "mon01-e04-solution": {
+   "expected_cell": "mon01-e04-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "mon01-e05-solution": {
+   "expected_cell": "mon01-e05-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "mon01-e06-solution": {
+   "expected_cell": "mon01-e06-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "mon01-e07-solution": {
+   "expected_cell": "mon01-e07-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "mon01-e08-solution": {
+   "expected_cell": "mon01-e08-expected",
+   "frames": [
+    "result"
+   ]
+  }
+ },
+ "helpers": [
+  "def _plain(value):\n    if hasattr(value, \"isoformat\"):\n        return value.isoformat(sep=\" \") if hasattr(value, \"hour\") else value.isoformat()\n    if type(value).__name__ == \"Decimal\":\n        return str(value)\n    if isinstance(value, (list, tuple)):\n        return [_plain(v) for v in value]\n    return value\n\n\ndef rows_on(query, **tables):\n    \"\"\"Run query with the named tables temporarily replaced by `SELECT ...` results; return rows as tuples.\"\"\"\n    for name, select in tables.items():\n        con.execute(f\"ALTER TABLE {name} RENAME TO {name}__saved\")\n        con.execute(f\"CREATE TABLE {name} AS {select}\")\n    try:\n        return [tuple(_plain(v) for v in row) for row in con.sql(query).fetchall()]\n    finally:\n        for name in tables:\n            con.execute(f\"DROP TABLE {name}\")\n            con.execute(f\"ALTER TABLE {name}__saved RENAME TO {name}\")"
+ ]
+}
