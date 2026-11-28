@@ -18,6 +18,55 @@ export type RetiredNotebook = {
 
 export const RETIRED_NOTEBOOKS: RetiredNotebook[] = [
   {
+    slug: "elasticsearch",
+    repoPath: "notebooks/topics/elasticsearch/elasticsearch.ipynb",
+    movedTo: "elasticsearch-00-start-here",
+    movedToPath: "notebooks/topics/elasticsearch/elasticsearch-00-start-here.ipynb",
+    note: "The Elasticsearch notebook is now Elasticsearch reference 1 and a practice notebook; start from Elasticsearch 0.",
+  },
+  {
+    slug: "flink",
+    repoPath: "notebooks/topics/flink/flink.ipynb",
+    movedTo: "flink-00-start-here",
+    movedToPath: "notebooks/topics/flink/flink-00-start-here.ipynb",
+    note: "The Flink notebook is now Flink reference 1 and a practice notebook; start from Flink 0.",
+  },
+  {
+    slug: "clickhouse",
+    repoPath: "notebooks/topics/clickhouse/clickhouse.ipynb",
+    movedTo: "clickhouse-00-start-here",
+    movedToPath: "notebooks/topics/clickhouse/clickhouse-00-start-here.ipynb",
+    note: "The ClickHouse notebook is now ClickHouse reference 1 and a practice notebook; start from ClickHouse 0.",
+  },
+  {
+    slug: "trino",
+    repoPath: "notebooks/topics/trino/trino.ipynb",
+    movedTo: "trino-00-start-here",
+    movedToPath: "notebooks/topics/trino/trino-00-start-here.ipynb",
+    note: "The Trino notebook is now Trino reference 1 and a practice notebook; start from Trino 0.",
+  },
+  {
+    slug: "duckdb",
+    repoPath: "notebooks/topics/duckdb/duckdb.ipynb",
+    movedTo: "duckdb-reference-01-embedded-analytics",
+    movedToPath: "notebooks/topics/duckdb/duckdb-reference-01-embedded-analytics.ipynb",
+    note: "The DuckDB notebook is now DuckDB reference 1.",
+  },
+  {
+    slug: "parquet",
+    repoPath: "notebooks/topics/parquet/parquet.ipynb",
+    movedTo: "parquet-00-start-here",
+    movedToPath: "notebooks/topics/parquet/parquet-00-start-here.ipynb",
+    note: "The Parquet notebook is now Parquet reference 1 and a practice notebook; start from Parquet 0.",
+  },
+  {
+    slug: "avro",
+    repoPath: "notebooks/topics/avro/avro.ipynb",
+    movedTo: "avro-00-start-here",
+    movedToPath: "notebooks/topics/avro/avro-00-start-here.ipynb",
+    note: "The Avro notebook is now Avro reference 1 and a practice notebook; start from Avro 0.",
+  },
+  {
     slug: "data-modeling-reference",
     repoPath: "notebooks/topics/data-modeling/data-modeling-reference.ipynb",
     movedTo: "data-modeling-reference-01-checklist-and-sql-patterns",

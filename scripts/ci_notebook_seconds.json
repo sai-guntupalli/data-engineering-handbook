@@ -2,10 +2,8 @@
  "notebooks/topics/airflow/airflow-01-test-a-dag.ipynb": 69,
  "notebooks/topics/airflow/airflow-02-assets.ipynb": 77,
  "notebooks/topics/airflow/airflow-03-backfill.ipynb": 78,
- "notebooks/topics/avro/avro.ipynb": 2,
  "notebooks/topics/bigtable/bigtable.ipynb": 1,
  "notebooks/topics/cassandra/cassandra.ipynb": 1,
- "notebooks/topics/clickhouse/clickhouse.ipynb": 2,
  "notebooks/topics/concepts/batch-lakehouse-capstone.ipynb": 2,
  "notebooks/topics/concepts/cdc-to-scd2-capstone.ipynb": 1,
  "notebooks/topics/concepts/change-data-capture.ipynb": 2,
@@ -51,10 +49,7 @@
  "notebooks/topics/dbt/dbt-05-microbatch.ipynb": 15,
  "notebooks/topics/dbt/dbt.ipynb": 11,
  "notebooks/topics/docker/docker.ipynb": 2,
- "notebooks/topics/duckdb/duckdb.ipynb": 2,
  "notebooks/topics/dynamodb/dynamodb.ipynb": 3,
- "notebooks/topics/elasticsearch/elasticsearch.ipynb": 1,
- "notebooks/topics/flink/flink.ipynb": 1,
  "notebooks/topics/flume/flume.ipynb": 1,
  "notebooks/topics/greenplum/greenplum.ipynb": 2,
  "notebooks/topics/hadoop/hadoop.ipynb": 1,
@@ -77,7 +72,6 @@
  "notebooks/topics/looker/looker.ipynb": 2,
  "notebooks/topics/mongodb/mongodb.ipynb": 2,
  "notebooks/topics/nifi/nifi.ipynb": 1,
- "notebooks/topics/parquet/parquet.ipynb": 3,
  "notebooks/topics/postgres/postgres.ipynb": 15,
  "notebooks/topics/pyspark/pyspark-00-start-here.ipynb": 1,
  "notebooks/topics/pyspark/pyspark-15-interview-concepts.ipynb": 1,
@@ -167,6 +161,5 @@
  "notebooks/topics/sql/sql-14-interview-concepts.ipynb": 35,
  "notebooks/topics/sql/sql-reference.ipynb": 3,
  "notebooks/topics/superset/superset.ipynb": 4,
- "notebooks/topics/tableau/tableau.ipynb": 5,
- "notebooks/topics/trino/trino.ipynb": 4
+ "notebooks/topics/tableau/tableau.ipynb": 5
 }

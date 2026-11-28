@@ -81,8 +81,8 @@ export const LEARNING_PATH: PathStage[] = [
     title: "Store",
     purpose: "Where data lives, and how it gets there: the databases pipelines read, the files and tables they write, and the ingestion that loads them.",
     steps: [
-      { id: "databases", label: "Databases", toolHref: "/tools/postgres/", slugs: ["postgres", "duckdb"] },
-      { id: "parquet", label: "Parquet", toolHref: "/tools/parquet/", slugs: ["parquet"] },
+      { id: "databases", label: "Databases", toolHref: "/tools/postgres/", slugs: ["postgres", "duckdb-reference-01-embedded-analytics"] },
+      { id: "parquet", label: "Parquet", toolHref: "/tools/parquet/", slugs: ["parquet-00-start-here", "parquet-practice-01-drills", "parquet-reference-01-file-format-and-performance"] },
       {
         id: "table-formats",
         label: "Table formats",
@@ -167,7 +167,7 @@ export const LEARNING_PATH: PathStage[] = [
       { id: "batch-capstone", label: "Batch pipeline capstone", toolHref: "/tools/concepts/", slugs: ["end-to-end-pipeline-capstone"] },
       { id: "cdc", label: "Change data capture", toolHref: "/tools/concepts/", slugs: ["change-data-capture"] },
       { id: "kafka", label: "Kafka", toolHref: "/tools/kafka/", slugs: ["kafka", "kafka-01-log-and-partitions", "kafka-02-producers", "kafka-03-consumers-and-groups", "kafka-04-delivery-and-transactions", "kafka-05-connect-and-schemas", "stream-processing"] },
-      { id: "flink", label: "Flink", toolHref: "/tools/flink/", slugs: ["flink"] },
+      { id: "flink", label: "Flink", toolHref: "/tools/flink/", slugs: ["flink-00-start-here", "flink-practice-01-drills", "flink-reference-01-stream-processing"] },
     ],
   },
   {

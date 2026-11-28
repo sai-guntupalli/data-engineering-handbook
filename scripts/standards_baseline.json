@@ -1,11 +1,4 @@
 {
-  "notebooks/topics/avro/avro.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "topic-callouts",
-    "boilerplate"
-  ],
   "notebooks/topics/bigtable/bigtable.ipynb": [
     "notes-ratio",
     "exercises",
@@ -15,14 +8,6 @@
     "boilerplate"
   ],
   "notebooks/topics/cassandra/cassandra.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
-  "notebooks/topics/clickhouse/clickhouse.ipynb": [
     "notes-ratio",
     "exercises",
     "takeaway-count",
@@ -146,22 +131,6 @@
     "topic-callouts",
     "boilerplate"
   ],
-  "notebooks/topics/elasticsearch/elasticsearch.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
-  "notebooks/topics/flink/flink.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
   "notebooks/topics/flume/flume.ipynb": [
     "notes-ratio",
     "exercises",
@@ -250,14 +219,6 @@
     "topic-callouts",
     "boilerplate"
   ],
-  "notebooks/topics/parquet/parquet.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
   "notebooks/topics/pyspark/pyspark-concepts-end-to-end.ipynb": [
     "notes-ratio"
   ],
@@ -285,14 +246,6 @@
     "boilerplate"
   ],
   "notebooks/topics/tableau/tableau.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
-  "notebooks/topics/trino/trino.ipynb": [
     "notes-ratio",
     "exercises",
     "takeaway-count",
