@@ -1,0 +1,81 @@
+{
+ "notebook": "notebooks/topics/hadoop/hadoop-practice-01-drills.ipynb",
+ "solutions": {
+  "had01-e01-solution": {
+   "fingerprint": "ab557500648a67af34caba246383698d5df1384da0d1e60fc0ab7cb3e49a144e",
+   "blocks": []
+  },
+  "had01-e02-solution": {
+   "fingerprint": "8ea51e09d8cf2758af8c1f7fed68b2ff5ab7ce870d250e962a09a913fa3bf6a1",
+   "blocks": []
+  },
+  "had01-e03-solution": {
+   "fingerprint": "f9c9320bf7168430ca6c01a65ce1a9c02b94e11d78b0f2adc9b48f67fc874c44",
+   "blocks": []
+  },
+  "had01-e04-solution": {
+   "fingerprint": "22c201336eb9df8d9674539046b0d72ddc8f3fccb96564efe1855c6d8ba984a2",
+   "blocks": []
+  },
+  "had01-e05-solution": {
+   "fingerprint": "9cf2a4b3f85bee79dbe8213a54bd49ef4a295bdc91ab52b65e33486df70f13ce",
+   "blocks": []
+  },
+  "had01-e06-solution": {
+   "fingerprint": "bae69cf7df518a0792826c5c45a1b7a9d08efcff73782878258e97de87eccd15",
+   "blocks": []
+  },
+  "had01-e07-solution": {
+   "fingerprint": "e93ec5c5025549aa217259c33f0e8903c394e303b8d80d69f07f10bac64e1a44",
+   "blocks": []
+  }
+ },
+ "removed_cells": [],
+ "examples": {
+  "had01-e01-solution": {
+   "expected_cell": "had01-e01-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "had01-e02-solution": {
+   "expected_cell": "had01-e02-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "had01-e03-solution": {
+   "expected_cell": "had01-e03-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "had01-e04-solution": {
+   "expected_cell": "had01-e04-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "had01-e05-solution": {
+   "expected_cell": "had01-e05-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "had01-e06-solution": {
+   "expected_cell": "had01-e06-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "had01-e07-solution": {
+   "expected_cell": "had01-e07-expected",
+   "frames": [
+    "result"
+   ]
+  }
+ },
+ "helpers": [
+  "def _plain(value):\n    if hasattr(value, \"isoformat\"):\n        return value.isoformat(sep=\" \") if hasattr(value, \"hour\") else value.isoformat()\n    if type(value).__name__ == \"Decimal\":\n        return str(value)\n    if isinstance(value, (list, tuple)):\n        return [_plain(v) for v in value]\n    return value\n\n\ndef rows_on(query, **tables):\n    \"\"\"Run query with the named tables temporarily replaced by `SELECT ...` results; return rows as tuples.\"\"\"\n    for name, select in tables.items():\n        con.execute(f\"ALTER TABLE {name} RENAME TO {name}__saved\")\n        con.execute(f\"CREATE TABLE {name} AS {select}\")\n    try:\n        return [tuple(_plain(v) for v in row) for row in con.sql(query).fetchall()]\n    finally:\n        for name in tables:\n            con.execute(f\"DROP TABLE {name}\")\n            con.execute(f\"ALTER TABLE {name}__saved RENAME TO {name}\")"
+ ]
+}
