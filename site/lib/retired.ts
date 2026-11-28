@@ -67,6 +67,20 @@ export const RETIRED_NOTEBOOKS: RetiredNotebook[] = [
     note: "The Avro notebook is now Avro reference 1 and a practice notebook; start from Avro 0.",
   },
   {
+    slug: "dbt",
+    repoPath: "notebooks/topics/dbt/dbt.ipynb",
+    movedTo: "dbt-00-start-here",
+    movedToPath: "notebooks/topics/dbt/dbt-00-start-here.ipynb",
+    note: "The dbt overview notebook is now dbt reference 1 and a practice notebook; start from dbt 0.",
+  },
+  {
+    slug: "kafka",
+    repoPath: "notebooks/topics/kafka/kafka.ipynb",
+    movedTo: "kafka-00-start-here",
+    movedToPath: "notebooks/topics/kafka/kafka-00-start-here.ipynb",
+    note: "The Kafka overview notebook is now Kafka reference 1 and a practice notebook; start from Kafka 0.",
+  },
+  {
     slug: "data-modeling-reference",
     repoPath: "notebooks/topics/data-modeling/data-modeling-reference.ipynb",
     movedTo: "data-modeling-reference-01-checklist-and-sql-patterns",
