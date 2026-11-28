@@ -65,8 +65,6 @@
  "notebooks/topics/hadoop/hadoop.ipynb": 1,
  "notebooks/topics/hbase/hbase.ipynb": 1,
  "notebooks/topics/hive/hive.ipynb": 2,
- "notebooks/topics/hudi/hudi.ipynb": 4,
- "notebooks/topics/iceberg/iceberg.ipynb": 4,
  "notebooks/topics/impala/impala.ipynb": 2,
  "notebooks/topics/ingestion/ingestion-01-batch-patterns.ipynb": 1,
  "notebooks/topics/ingestion/ingestion-02-apis.ipynb": 2,

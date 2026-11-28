@@ -18,6 +18,20 @@ export type RetiredNotebook = {
 
 export const RETIRED_NOTEBOOKS: RetiredNotebook[] = [
   {
+    slug: "hudi",
+    repoPath: "notebooks/topics/hudi/hudi.ipynb",
+    movedTo: "hudi-reference-01-tables-indexes-and-services",
+    movedToPath: "notebooks/topics/hudi/hudi-reference-01-tables-indexes-and-services.ipynb",
+    note: "The Hudi notebook is now Hudi reference 1: tables, indexes and services.",
+  },
+  {
+    slug: "iceberg",
+    repoPath: "notebooks/topics/iceberg/iceberg.ipynb",
+    movedTo: "iceberg-00-start-here",
+    movedToPath: "notebooks/topics/iceberg/iceberg-00-start-here.ipynb",
+    note: "The single Iceberg notebook was split into two Iceberg references and a practice notebook; start from Iceberg 0.",
+  },
+  {
     slug: "delta",
     repoPath: "notebooks/topics/delta/delta.ipynb",
     movedTo: "delta-00-start-here",
