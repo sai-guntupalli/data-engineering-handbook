@@ -18,6 +18,20 @@ export type RetiredNotebook = {
 
 export const RETIRED_NOTEBOOKS: RetiredNotebook[] = [
   {
+    slug: "redshift",
+    repoPath: "notebooks/topics/redshift/redshift.ipynb",
+    movedTo: "redshift-00-start-here",
+    movedToPath: "notebooks/topics/redshift/redshift-00-start-here.ipynb",
+    note: "The single Redshift notebook was split into three Redshift references and two practice notebooks; start from Redshift 0.",
+  },
+  {
+    slug: "azure",
+    repoPath: "notebooks/topics/azure/azure.ipynb",
+    movedTo: "azure-00-start-here",
+    movedToPath: "notebooks/topics/azure/azure-00-start-here.ipynb",
+    note: "The single Azure notebook was split into three Azure references and a practice notebook; start from Azure 0.",
+  },
+  {
     slug: "bigquery",
     repoPath: "notebooks/topics/bigquery/bigquery.ipynb",
     movedTo: "bigquery-00-start-here",

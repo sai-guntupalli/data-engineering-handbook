@@ -1,0 +1,81 @@
+{
+ "notebook": "notebooks/topics/redshift/redshift-practice-01-table-design-and-sizing.ipynb",
+ "solutions": {
+  "red01-e01-solution": {
+   "fingerprint": "9115a9b43fce4ae2fdaef83e723292a2abd5f51f74ab52d3cfb2b837955c2b90",
+   "blocks": []
+  },
+  "red01-e02-solution": {
+   "fingerprint": "b80ee3353db9bdbaf1c8c570e57a13e1419ff9b2152f919e376fe776bedeec28",
+   "blocks": []
+  },
+  "red01-e03-solution": {
+   "fingerprint": "7acf81f226293c67f67e4314c210abd45e00d32c05ce993ee3f27fa319be6a7d",
+   "blocks": []
+  },
+  "red01-e04-solution": {
+   "fingerprint": "ca00e1840d6ebecb7a8319b35a1a2d62fce43a2a05047600b6badaf48b777a42",
+   "blocks": []
+  },
+  "red01-e05-solution": {
+   "fingerprint": "7b6a60a1bf54d1549df8a9e3c6f2588d9da9d3e7573849af196d1d9063261a37",
+   "blocks": []
+  },
+  "red01-e06-solution": {
+   "fingerprint": "3f033e4c44f100415e7c7e76f4d3e4f3452a40045840266c540d0c0145c8ecf4",
+   "blocks": []
+  },
+  "red01-e07-solution": {
+   "fingerprint": "8a5608f94e33c98a12f545c41d459c3f93456dbdfdd93eada560ff07a999f5a4",
+   "blocks": []
+  }
+ },
+ "removed_cells": [],
+ "examples": {
+  "red01-e01-solution": {
+   "expected_cell": "red01-e01-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "red01-e02-solution": {
+   "expected_cell": "red01-e02-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "red01-e03-solution": {
+   "expected_cell": "red01-e03-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "red01-e04-solution": {
+   "expected_cell": "red01-e04-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "red01-e05-solution": {
+   "expected_cell": "red01-e05-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "red01-e06-solution": {
+   "expected_cell": "red01-e06-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "red01-e07-solution": {
+   "expected_cell": "red01-e07-expected",
+   "frames": [
+    "result"
+   ]
+  }
+ },
+ "helpers": [
+  "def _plain(value):\n    if hasattr(value, \"isoformat\"):\n        return value.isoformat(sep=\" \") if hasattr(value, \"hour\") else value.isoformat()\n    if type(value).__name__ == \"Decimal\":\n        return str(value)\n    if isinstance(value, (list, tuple)):\n        return [_plain(v) for v in value]\n    return value\n\n\ndef rows_on(query, **tables):\n    \"\"\"Run query with the named tables temporarily replaced by `SELECT ...` results; return rows as tuples.\"\"\"\n    for name, select in tables.items():\n        con.execute(f\"ALTER TABLE {name} RENAME TO {name}__saved\")\n        con.execute(f\"CREATE TABLE {name} AS {select}\")\n    try:\n        return [tuple(_plain(v) for v in row) for row in con.sql(query).fetchall()]\n    finally:\n        for name in tables:\n            con.execute(f\"DROP TABLE {name}\")\n            con.execute(f\"ALTER TABLE {name}__saved RENAME TO {name}\")"
+ ]
+}

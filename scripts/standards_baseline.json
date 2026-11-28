@@ -6,14 +6,6 @@
     "topic-callouts",
     "boilerplate"
   ],
-  "notebooks/topics/azure/azure.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
   "notebooks/topics/bigtable/bigtable.ipynb": [
     "notes-ratio",
     "exercises",
@@ -271,14 +263,6 @@
   ],
   "notebooks/topics/redis/redis.ipynb": [
     "notes-ratio",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
-  "notebooks/topics/redshift/redshift.ipynb": [
-    "notes-ratio",
-    "exercises",
     "takeaway-count",
     "takeaway-copied",
     "topic-callouts",
