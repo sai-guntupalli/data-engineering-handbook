@@ -18,6 +18,20 @@ export type RetiredNotebook = {
 
 export const RETIRED_NOTEBOOKS: RetiredNotebook[] = [
   {
+    slug: "delta",
+    repoPath: "notebooks/topics/delta/delta.ipynb",
+    movedTo: "delta-00-start-here",
+    movedToPath: "notebooks/topics/delta/delta-00-start-here.ipynb",
+    note: "The single Delta Lake notebook was split into two Delta Lake references and a practice notebook; start from Delta Lake 0.",
+  },
+  {
+    slug: "databricks",
+    repoPath: "notebooks/topics/databricks/databricks.ipynb",
+    movedTo: "databricks-00-start-here",
+    movedToPath: "notebooks/topics/databricks/databricks-00-start-here.ipynb",
+    note: "The single Databricks notebook was split into four Databricks references and a practice notebook; start from Databricks 0.",
+  },
+  {
     slug: "snowflake",
     repoPath: "notebooks/topics/snowflake/snowflake.ipynb",
     movedTo: "snowflake-00-start-here",

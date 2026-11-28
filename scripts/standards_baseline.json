@@ -138,14 +138,6 @@
   "notebooks/topics/data-modeling/data-modeling-05-normalized-and-operational-models.ipynb": [
     "notes-ratio"
   ],
-  "notebooks/topics/databricks/databricks.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
-  ],
   "notebooks/topics/dataframes/dataframes-02-polars.ipynb": [
     "exercises",
     "takeaway-count",
@@ -161,14 +153,6 @@
     "takeaway-count",
     "takeaway-copied",
     "prose-solution"
-  ],
-  "notebooks/topics/delta/delta.ipynb": [
-    "notes-ratio",
-    "exercises",
-    "takeaway-count",
-    "takeaway-copied",
-    "topic-callouts",
-    "boilerplate"
   ],
   "notebooks/topics/docker/docker.ipynb": [
     "notes-ratio",

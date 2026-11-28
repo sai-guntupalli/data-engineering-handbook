@@ -87,7 +87,8 @@ export const LEARNING_PATH: PathStage[] = [
         id: "table-formats",
         label: "Table formats",
         toolHref: "/tools/delta/",
-        slugs: ["open-table-formats", "delta", "iceberg", "lakehouse-catalogs"],
+        slugs: ["open-table-formats", "delta-00-start-here", "delta-reference-01-table-format-and-operations",
+          "delta-reference-02-performance-and-interoperability", "delta-practice-01-table-operations", "iceberg", "lakehouse-catalogs"],
       },
       {
         id: "ingestion",
