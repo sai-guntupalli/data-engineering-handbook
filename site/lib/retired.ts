@@ -18,6 +18,13 @@ export type RetiredNotebook = {
 
 export const RETIRED_NOTEBOOKS: RetiredNotebook[] = [
   {
+    slug: "snowflake",
+    repoPath: "notebooks/topics/snowflake/snowflake.ipynb",
+    movedTo: "snowflake-00-start-here",
+    movedToPath: "notebooks/topics/snowflake/snowflake-00-start-here.ipynb",
+    note: "The single Snowflake notebook was split into five Snowflake references and two practice notebooks; start from Snowflake 0.",
+  },
+  {
     slug: "sql-01-basics",
     repoPath: "notebooks/topics/sql/sql-01-basics.ipynb",
     movedTo: "sql-reference-01-query-fundamentals",

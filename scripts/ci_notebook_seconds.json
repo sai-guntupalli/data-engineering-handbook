@@ -160,7 +160,6 @@
  "notebooks/topics/redis/redis.ipynb": 4,
  "notebooks/topics/redshift/redshift.ipynb": 2,
  "notebooks/topics/scala/scala.ipynb": 1,
- "notebooks/topics/snowflake/snowflake.ipynb": 3,
  "notebooks/topics/sql/sql-00-start-here.ipynb": 1,
  "notebooks/topics/sql/sql-01-basics.ipynb": 49,
  "notebooks/topics/sql/sql-02-joins.ipynb": 46,

@@ -1,0 +1,156 @@
+{
+ "notebook": "notebooks/topics/snowflake/snowflake-practice-02-cost-and-performance.ipynb",
+ "solutions": {
+  "sf02-e01-solution": {
+   "fingerprint": "2994d15c9e9239733c9dd2c19c65894c29e80fea12a432bc5f95e219c1fc8758",
+   "blocks": []
+  },
+  "sf02-e02-solution": {
+   "fingerprint": "60223c38570f8a413f803839c2e40f1b9a634e90b57259da24260bb5f9bb13dd",
+   "blocks": []
+  },
+  "sf02-e03-solution": {
+   "fingerprint": "7086fab073ba00ce1541854ddb9f04c2503e34379c4204fdfb4e9770a84f7dcc",
+   "blocks": []
+  },
+  "sf02-e04-solution": {
+   "fingerprint": "f9f1b46f70a4d46cd15a5e24cbc74109947a59b0d0df2d02fbbc5af4d26aaeb5",
+   "blocks": [
+    {
+     "after_statement": 1,
+     "source": "assert rows_on(q, **{'query_history': \"SELECT * FROM (VALUES ('a', 't', 'SELECT', 'U', 'R', 'W', 'SMALL', NULL, TIMESTAMP '2026-01-01 00:00:00', 1, 1, 0, 0, 1, 10, 10, 0, 0, 0.0, 1, 'SUCCESS'), ('b', 't', 'SELECT', 'U', 'R', 'W', 'SMALL', NULL, TIMESTAMP '2026-01-01 00:00:00', 1, 1, 0, 0, 1, 900, 1000, 0, 0, 0.0, 1, 'SUCCESS')) t(query_id, query_text, query_type, user_name, role_name, warehouse_name, warehouse_size, query_tag, start_time, total_elapsed_time, execution_time, queued_overload_time, compilation_time, bytes_scanned, partitions_scanned, partitions_total, bytes_spilled_to_local_storage, bytes_spilled_to_remote_storage, percentage_scanned_from_cache, rows_produced, execution_status)\"}) == [('b', 't', 900, 1000, 0.9)], 'tiny tables ignored'"
+    }
+   ]
+  },
+  "sf02-e05-solution": {
+   "fingerprint": "473eace8489ba9a6322efdf1f2f2cbe8de5b8b160b54de3c88b08a8d3bb09dbf",
+   "blocks": []
+  },
+  "sf02-e06-solution": {
+   "fingerprint": "807533c9f0891c1c7e35fc4e45da0ddc800a7d3d96572ecfd002d507dc7d5522",
+   "blocks": []
+  },
+  "sf02-e07-solution": {
+   "fingerprint": "695b285461feebd01c99838a69351670d9c33ce53548c41ba06e5f0e51f79abb",
+   "blocks": []
+  },
+  "sf02-e08-solution": {
+   "fingerprint": "4891678ffbaab8f88aa0467f89b26afe2de287fe5177978b3b2eeaa923a67208",
+   "blocks": []
+  },
+  "sf02-e09-solution": {
+   "fingerprint": "7f00a55541987f932bbd440ee40b33b193277921bcbe2739bfb41e10cf488f91",
+   "blocks": []
+  },
+  "sf02-e10-solution": {
+   "fingerprint": "cba9d7c136b9110dbd1d70cbb95b4fd5c6edeaad2092e548e22fc778fbb3d622",
+   "blocks": []
+  },
+  "sf02-e11-solution": {
+   "fingerprint": "12551d269fb8c5c4fa132c64bfea21990f97e0c2bea5d0377a47e165e401ac1d",
+   "blocks": []
+  },
+  "sf02-e12-solution": {
+   "fingerprint": "cef00064163a47c476a1231c540856f5fcba0fe6c27a915e02c9b29496c710c6",
+   "blocks": []
+  },
+  "sf02-e13-solution": {
+   "fingerprint": "99a95ea571dc1384ee3d7c0a29e5922ddc9499944956e9c1fed6d4c71eaae32a",
+   "blocks": []
+  },
+  "sf02-e14-solution": {
+   "fingerprint": "d1708297b153c4a4f479603e3ddf9e4214b6a6505169580eeab4100874429d4b",
+   "blocks": []
+  }
+ },
+ "removed_cells": [],
+ "examples": {
+  "sf02-e01-solution": {
+   "expected_cell": "sf02-e01-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf02-e02-solution": {
+   "expected_cell": "sf02-e02-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf02-e03-solution": {
+   "expected_cell": "sf02-e03-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf02-e04-solution": {
+   "expected_cell": "sf02-e04-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf02-e05-solution": {
+   "expected_cell": "sf02-e05-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf02-e06-solution": {
+   "expected_cell": "sf02-e06-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf02-e07-solution": {
+   "expected_cell": "sf02-e07-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf02-e08-solution": {
+   "expected_cell": "sf02-e08-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf02-e09-solution": {
+   "expected_cell": "sf02-e09-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf02-e10-solution": {
+   "expected_cell": "sf02-e10-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf02-e11-solution": {
+   "expected_cell": "sf02-e11-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf02-e12-solution": {
+   "expected_cell": "sf02-e12-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf02-e13-solution": {
+   "expected_cell": "sf02-e13-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "sf02-e14-solution": {
+   "expected_cell": "sf02-e14-expected",
+   "frames": [
+    "result"
+   ]
+  }
+ },
+ "helpers": [
+  "def _plain(value):\n    if hasattr(value, \"isoformat\"):\n        return value.isoformat(sep=\" \") if hasattr(value, \"hour\") else value.isoformat()\n    if type(value).__name__ == \"Decimal\":\n        return str(value)\n    if isinstance(value, (list, tuple)):\n        return [_plain(v) for v in value]\n    return value\n\n\ndef rows_on(query, **tables):\n    \"\"\"Run query with the named tables temporarily replaced by `SELECT ...` results; return rows as tuples.\"\"\"\n    for name, select in tables.items():\n        con.execute(f\"ALTER TABLE {name} RENAME TO {name}__saved\")\n        con.execute(f\"CREATE TABLE {name} AS {select}\")\n    try:\n        return [tuple(_plain(v) for v in row) for row in con.sql(query).fetchall()]\n    finally:\n        for name in tables:\n            con.execute(f\"DROP TABLE {name}\")\n            con.execute(f\"ALTER TABLE {name}__saved RENAME TO {name}\")"
+ ]
+}
