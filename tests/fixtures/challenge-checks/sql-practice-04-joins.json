@@ -2,19 +2,19 @@
  "notebook": "notebooks/topics/sql/sql-practice-04-joins.ipynb",
  "solutions": {
   "s04-e01-solution": {
-   "fingerprint": "5bb664e010dca73fbc07a01f790036e0b8a30d324c456e4ecd12af8e37bc2061",
+   "fingerprint": "7c069c8c99e31c326ce2c67c01134d11e9f1d0c80a1a6e4cc641416352e642e7",
    "blocks": []
   },
   "s04-e02-solution": {
-   "fingerprint": "485509b80d45f7bfd679f7d207c4bc879c1e45ad7a80dcf3c10fd45f24627c0c",
+   "fingerprint": "8d08381d76b427a441955bc1649ff690a2a4313e804dfde6634d5e9e9d0797a1",
    "blocks": []
   },
   "s04-e03-solution": {
-   "fingerprint": "efc949dd8265ea3f0562d0b01a606eac6fc1e993a68465ae8f9fcbded38c6cb2",
+   "fingerprint": "474660f8bfcd6c809779d6bde1cbdae7876c2372c68679e51cadcfaca6bf4e80",
    "blocks": []
   },
   "s04-e04-solution": {
-   "fingerprint": "316907ee956a8377a3fdfc014486b9500da24881ede32a9fd98e5124eba28638",
+   "fingerprint": "722fbffba889ef6cd4f23cf567944bc287c08dc50d39f8758035b4afb767ea25",
    "blocks": [
     {
      "after_statement": 1,
@@ -23,19 +23,19 @@
    ]
   },
   "s04-e05-solution": {
-   "fingerprint": "db809718e0b437a26501d5685afc906e33ffc619721d36a79fe7d10e137e71f2",
+   "fingerprint": "5bf9cf0aad29b4e7a891cde5dcd9015b544185b6ff93cf3c5367f01c883f36b1",
    "blocks": []
   },
   "s04-e06-solution": {
-   "fingerprint": "47f0d10354a5c4015a485f1f5fe7777837863e9279de5d3a3ffba2d26db61871",
+   "fingerprint": "5ed081425e44df0e4bb57fd97ef30a1b2d1461ccb0ee361f8f543dfea5b405bf",
    "blocks": []
   },
   "s04-e07-solution": {
-   "fingerprint": "ce3e23184c49837563727f161b6d6c4bec471f74d9c3a9e5cfc4c0df9badd28d",
+   "fingerprint": "bdaa2afaa3b44ab3709dbe6da98a19221ca7cbf84a035352a459f0bfe5e82654",
    "blocks": []
   },
   "s04-e08-solution": {
-   "fingerprint": "96f232e43c93285ce7e86306efc83ad5fc913c7655a8a11084a8927ece3f0fa1",
+   "fingerprint": "672dcf20e9c646a7ecfe87c82e9159e1392a7123b77c9e50f8a39922307e9745",
    "blocks": [
     {
      "after_statement": 1,
@@ -48,11 +48,11 @@
    ]
   },
   "s04-e09-solution": {
-   "fingerprint": "da563f2ff3a5ed236c1e39e8be0df088e87822eb553e41c9360bbd3779a8582b",
+   "fingerprint": "2dcafd03b52f0cff54f6996c4c7a8d3896b3f415e73cf8ff434a07926eb947ea",
    "blocks": []
   },
   "s04-e10-solution": {
-   "fingerprint": "c76ef414bdf231a5f13bba8241251a136367c821d793add63c28d57a14e40e0b",
+   "fingerprint": "20864483a6cbc883a34baa2082999a35cf9e5798ccd2f5c86fd5b66354ce8822",
    "blocks": [
     {
      "after_statement": 1,
@@ -61,19 +61,19 @@
    ]
   },
   "s04-e11-solution": {
-   "fingerprint": "bf33d9b60ed16569a3d615adc5e0d02bd01c715651cb7d2353a81bb867f7bd45",
+   "fingerprint": "b962332654a611b00a8949ca9f2b19705023017a5c8a482a6ee44ec2be6ad826",
    "blocks": []
   },
   "s04-e12-solution": {
-   "fingerprint": "bdfead6ca7ab04c958b824db253453a6f59d5afd0605f1b27c4bd6740d415e3f",
+   "fingerprint": "cd1e85557b0166bfe418b6ab7c725b1bbce8e66c6702091e4ad460db2646f377",
    "blocks": []
   },
   "s04-e13-solution": {
-   "fingerprint": "8d6f85a5f7ee1ed6ae64a9581f22c4bb9ce69edaa1c3091eea16542b9b832c7a",
+   "fingerprint": "292ffd00b0794e014332b24d7ddbcf76b667871eaf5a43931508ff68508737f4",
    "blocks": []
   },
   "s04-e14-solution": {
-   "fingerprint": "7b18fb37d374d7fc13f38b0b09fa7cdbcf3ab118174d9c13bda3ee80725555d8",
+   "fingerprint": "2c10f2a23573d76b67ec17fafacc3e9982ce2d6a812450fa9d95abe1c9d99ea6",
    "blocks": [
     {
      "after_statement": 1,
@@ -82,7 +82,7 @@
    ]
   },
   "s04-e15-solution": {
-   "fingerprint": "bf7f4ef334cac1e2d0304021f0dab3d5b34f99dcd21bdf427c4d15f62c669150",
+   "fingerprint": "02bd9f46f379616db32aae1c929ecb917a1ddef44d9d250112edd1066d483316",
    "blocks": []
   }
  },

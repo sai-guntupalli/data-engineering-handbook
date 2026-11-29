@@ -2,59 +2,59 @@
  "notebook": "notebooks/topics/sql/sql-practice-09-arrays-structs-and-json.ipynb",
  "solutions": {
   "s09-e01-solution": {
-   "fingerprint": "d185b91b2b7fdeae4645139e5714e7dceaef50d9ae8a2a0a88addc3cf9cbe994",
+   "fingerprint": "02dd357119bd338e4db4b09b66a47d78dd9d02c776b71d12c28216d11bb0eda3",
    "blocks": []
   },
   "s09-e02-solution": {
-   "fingerprint": "351879261ee982fbf56ccaba8010611e7a636886d032b9daf0579fb490b8b244",
+   "fingerprint": "bf0acf2da46bd71907dd85791a34c77cffacefd6c295689ad5dcfffcc5dfb35e",
    "blocks": []
   },
   "s09-e03-solution": {
-   "fingerprint": "74248aafe0683c1cabc6557fe128a915b7c669367ff8630ddb018d2226141f7d",
+   "fingerprint": "508050ed7bd7c4ee346b75729fa265323a5ef6582193daaf6ac5d932a960f12b",
    "blocks": []
   },
   "s09-e04-solution": {
-   "fingerprint": "586b6b5e3f828f5745e64b7c9f1975c73dc2893a6818cc47d68656fec30868f3",
+   "fingerprint": "cf747d502c318893d4899820c15a10ad72c0686e232b685719868ac4fafc4f64",
    "blocks": []
   },
   "s09-e05-solution": {
-   "fingerprint": "6d116152dcf83d844ac889d5d1f50839375071ef09490c30779d4d715cd1e729",
+   "fingerprint": "4f60c45979e36fc096e196f1766ac694880c00297c50dd5d61391031061bda4b",
    "blocks": []
   },
   "s09-e06-solution": {
-   "fingerprint": "17420040c0c933c35b9c21bb8e007ef2fa6a8d28a32cfd153864a648aa06fe4c",
+   "fingerprint": "5e1ceeff71b2d501b0f707407018895301fb6f421e493c9d86f7099906ba10bd",
    "blocks": []
   },
   "s09-e07-solution": {
-   "fingerprint": "03c5d3d48e3bd9cde66075104d7c8f03c2f2cc241dc764b9833259f0fe5c863d",
+   "fingerprint": "5885f7e17431c5c557dc0bf0c09c25ae9a836f17dcf77862389fd13b4b6c9068",
    "blocks": []
   },
   "s09-e08-solution": {
-   "fingerprint": "d5350d4e1103d2780b43de55fc43a40230bb78aea0b935373a1659b9c6796d3c",
+   "fingerprint": "ff7275e41655456dd9fa7bb631572b210d28f6e933a4bb4f2922eb347e8cdb96",
    "blocks": []
   },
   "s09-e09-solution": {
-   "fingerprint": "5e4d4a53074b04d3f76d2c3443ee7e2d86b84e248fc114cd70e90d3abbe16ecf",
+   "fingerprint": "f2a6190ccd7d3e9722866b30d5914f269b5d78d8fe9038816d30928bb797b798",
    "blocks": []
   },
   "s09-e10-solution": {
-   "fingerprint": "95f9a1b889bde95f39f2033bfa228fe2d0b6f43c1c015300620ea9b0e6a948cf",
+   "fingerprint": "163a32ffe8556fab96ee70e3a68305315a9229c5f0aeaa65581a592d249e3b27",
    "blocks": []
   },
   "s09-e11-solution": {
-   "fingerprint": "2c6628eeee8adbfcc71e6092416abb2aa4906345d4abd35ee4a883648945c900",
+   "fingerprint": "d13b59945e1e5dc7b14230350eacfd565e20ff87eac5dd6643019bf36e80069d",
    "blocks": []
   },
   "s09-e12-solution": {
-   "fingerprint": "c64f8799bf3df845c8d772f457109183f43255f037ae453e53b6d08ca4253f10",
+   "fingerprint": "354f05405a08942ff175b20439ef1122a12ae97355267c480596c5c087ad4437",
    "blocks": []
   },
   "s09-e13-solution": {
-   "fingerprint": "903abf7f263ca2c38101613470252d26b326f1cab0cd02fa16fdbd0496684125",
+   "fingerprint": "110cc8a6482e5b10be36f7694d17d7141ca9d024b642e50dc9bd783e363edefa",
    "blocks": []
   },
   "s09-e14-solution": {
-   "fingerprint": "9f84b88377176f1b921fccd7f64684f9e823bc7e321c8f29f09055ea0ccab744",
+   "fingerprint": "8eaa70d953fb5443727feb0ea955994fd7f71a185e81fa1fd0a7f5485189ae61",
    "blocks": [
     {
      "after_statement": 1,
