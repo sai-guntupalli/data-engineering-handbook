@@ -1554,6 +1554,15 @@ table.rows {
   scroll-margin-top: 90px;
 }
 
+/* In-page link targets below the sticky header: deeper headings and the GitHub-style
+   alias anchor a level-2 heading carries when it differs from its section id. */
+.prose h4,
+.prose h5,
+.prose h6,
+.prose .heading-alias {
+  scroll-margin-top: 90px;
+}
+
 .prose h4 {
   margin-top: 24px;
   color: var(--text);
