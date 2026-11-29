@@ -54,11 +54,33 @@ jobs:
       - name: Install notebook packages
         run: uv sync --extra notebooks
 
+      # Reuse the executed copies from the previous deploy: `make outputs` re-runs
+      # only notebooks whose fingerprint changed (the notebook, files in its
+      # folder, uv.lock or the runner). The month in the key forces a full
+      # rebuild at least monthly, for outputs that depend on dates or remote data.
+      - name: Pick the outputs cache month
+        id: month
+        run: echo "value=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore executed notebooks
+        uses: actions/cache/restore@v4
+        with:
+          path: build/executed
+          key: notebook-outputs-${{ steps.month.outputs.value }}-${{ github.run_id }}
+          restore-keys: notebook-outputs-${{ steps.month.outputs.value }}-
+
       # A notebook that fails here is published without results rather than
       # blocking the deploy; it already fails the Checks workflow.
       - name: Execute notebooks for the reader's outputs
         run: make outputs
         continue-on-error: true
+
+      - name: Save executed notebooks
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: build/executed
+          key: notebook-outputs-${{ steps.month.outputs.value }}-${{ github.run_id }}
 
       - name: Setup Node
         uses: actions/setup-node@v4
