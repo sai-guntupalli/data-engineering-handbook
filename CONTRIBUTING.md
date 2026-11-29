@@ -2,6 +2,9 @@
 
 Notebooks are the product. A contribution is usually one `.ipynb` file under `notebooks/`.
 
+This page is the short version. The [notebook guide](docs/notebook-guide.md) explains each rule, why it exists
+and how it is checked, with examples of good explanations, examples and *What to notice* notes.
+
 ## The rules every notebook follows
 
 - **It runs in Google Colab.** "Runtime → Run all" in a fresh Colab runtime must finish without errors.
