@@ -2,71 +2,71 @@
  "notebook": "notebooks/topics/pyspark/pyspark-practice-04-functions-strings-and-math.ipynb",
  "solutions": {
   "p04-e01-solution": {
-   "fingerprint": "bacad485800ec521e7fb73882aa70c7b90780ef505fcd1894068578b36191c18",
+   "fingerprint": "20a13444d996e2e6935b2a0ce66e34be92a2d346b415150f666597df19f80711",
    "blocks": []
   },
   "p04-e02-solution": {
-   "fingerprint": "5e7905ffef727787b05c7e45f41d1e3ed8b555ce101ba97dab4ab6ea0f1d937d",
+   "fingerprint": "5f67456b0fad5a6ff716586ffffe7edc18ecc2f514c6e1c419aca272389b7cb9",
    "blocks": []
   },
   "p04-e03-solution": {
-   "fingerprint": "8047d2687fe995b8bff25abfada4576b8589537ae9acde4f8d5d27bf68722b59",
+   "fingerprint": "648f4a385602ac9182e5407f13a8009daa91c9d3ada3d066e6e60aa1c28637c8",
    "blocks": []
   },
   "p04-e04-solution": {
-   "fingerprint": "25840d923453175765c87033792e84240f41c360cc440b3af2b89945b5e3bd6b",
+   "fingerprint": "a9fcb9cacd116cff7e803c604885a00126428db37264720726558acfbb27eede",
    "blocks": []
   },
   "p04-e05-solution": {
-   "fingerprint": "4e45c3bd7efadf63750e4b36c22f2fdc4991ad80862bc5a1fe180f9b8f233aa7",
+   "fingerprint": "07a993d4dc4c9695cb8d4f66a0c92470147683bd39c6f64237546f1317b1fbfa",
    "blocks": []
   },
   "p04-e06-solution": {
-   "fingerprint": "1c64bc426081a8cc2a0e8c42f5c5b087f5b480a549be377a61f5b4042399695a",
+   "fingerprint": "ac0cc8dc89d247041cfd1715efc159d60aa09cf27fe760592086fff9a6729ad3",
    "blocks": []
   },
   "p04-e07-solution": {
-   "fingerprint": "32550b222922d7465239526ccb7d89c914b244eef79faad44f1ff2be02a611db",
+   "fingerprint": "1e3a18c734d324c8bbe972693206860a91f11fa689f6d37f26659bb636be1583",
    "blocks": []
   },
   "p04-e08-solution": {
-   "fingerprint": "0e37c895ed34920fb03e4fed3b8a97bd72a781c88254653ada30191e3925ddc9",
+   "fingerprint": "fc44490b2722b59ab21cbb6714102de4186fd065b7449fb4e165f8c3382e248f",
    "blocks": []
   },
   "p04-e09-solution": {
-   "fingerprint": "b4f14ad95f5985405286b0ae5c3235213cac16a2a20d7aad366e7cf44f1d20ea",
+   "fingerprint": "d5e848d7b60b786be312ba1dabda81f2e0e65417dfe5bb6a244ac4f2049e09c2",
    "blocks": []
   },
   "p04-e10-solution": {
-   "fingerprint": "665e0f1b61f16ff8e85a2834fe300e155c6f9e513122bd6db7bcf7e1480f5eea",
+   "fingerprint": "172cc0238aadea28ecc6dfc1ab1e60b3c156937e2a6e8f8d35fc5d38857ae5c6",
    "blocks": []
   },
   "p04-e11-solution": {
-   "fingerprint": "97668b2fc34298b0ae4c50ed5a2b5b92d1ac0f88df06cd4cf0e1afa389f273b0",
+   "fingerprint": "e450b768fdcd2707be0b499410cf56c55ffdf3b25a90a4cbef23ac4af0e36a7f",
    "blocks": []
   },
   "p04-e12-solution": {
-   "fingerprint": "db479457312adbc9bd51ac980c7c2f2c3a4999a7f449e516b534401b4a68faa5",
+   "fingerprint": "c0672f380242b67cddac1743154f0a175d2cc218eedb9f9072170f5355d041e3",
    "blocks": []
   },
   "p04-e13-solution": {
-   "fingerprint": "c876fa1472e57e0973ced2ed8f4c9a9e0cf5813aab5b13653ebfde68b9398789",
+   "fingerprint": "cb7114f49ecb619898e752cdcb58100b01b9d5cc44f5b9ac770e96a849b62489",
    "blocks": []
   },
   "p04-e14-solution": {
-   "fingerprint": "0f058c173c15ce02d4fa86966e33adcab95d0afd862742837379b7997b0adbcf",
+   "fingerprint": "103c8f7b684b58ef802dd5a107af0817c744a0da126065afb438c47a1e540df6",
    "blocks": []
   },
   "p04-e15-solution": {
-   "fingerprint": "188b17768f6b312b0a830510b384b4f7c0781a9715abb7ec725c9cedaeb2d744",
+   "fingerprint": "1b31d66f0350377905434d3d479530fe92016055d42cee6b165c205c865817f8",
    "blocks": []
   },
   "p04-e16-solution": {
-   "fingerprint": "c659598c4944894608fac22ff67ae55cfafaf8cb813c30b38a07e02f172fc93e",
+   "fingerprint": "1e462d9f367e1558dff7f9898ac9f7a858d8ab92ad0f1816db214638fb6c006e",
    "blocks": []
   },
   "p04-e17-solution": {
-   "fingerprint": "e20c79d2f85ced1f0f25baf01d5a03104bfcaad62753a3ada8075501b5d0a9c2",
+   "fingerprint": "0b97f7edc9c6316409f247a01ea6d37b3cf33bb63ae24fb1c006a2223fff6894",
    "blocks": []
   }
  },

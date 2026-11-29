@@ -2,59 +2,59 @@
  "notebook": "notebooks/topics/pyspark/pyspark-practice-03-types-casting-and-nulls.ipynb",
  "solutions": {
   "p03-e01-solution": {
-   "fingerprint": "bcb3a215599816c57c6cc37de2d45ea727574ab85da5489fe059bd4e06d0f484",
+   "fingerprint": "2599c99976252c915021df189e883c4173816d06aaf8e82f8a43f1643298d54a",
    "blocks": []
   },
   "p03-e02-solution": {
-   "fingerprint": "424881f9270e73c412c9e88f69f9e304ac38caf4f41915ae893760c00202be15",
+   "fingerprint": "4a7a4a8fc52fd7022528afe9748699fb4182cb02853e2edd6d554cfb2f390e7c",
    "blocks": []
   },
   "p03-e03-solution": {
-   "fingerprint": "c67e1f652a061c693a6fbda9e98a960da5c990c434305800a488d6e31199a224",
+   "fingerprint": "13bc4de414946ab08ddd5c294ea22caf530fa4eac970d69b6ee1c920faa577fe",
    "blocks": []
   },
   "p03-e04-solution": {
-   "fingerprint": "a4f21642efebaa313f90d6f500bf5a2c7c88351a3b82b513db3f3abb004835e4",
+   "fingerprint": "a6d32eb7053ec6d12b5afa27259e90873556674563181b234bef3f9d1681b21f",
    "blocks": []
   },
   "p03-e05-solution": {
-   "fingerprint": "a9d7e60c5d8b97dc7fc3c1916c5ad67943ab501124e91f6fdf34e17f235cca59",
+   "fingerprint": "524dbeb0038a94a8d8a216b3880be6b07c3ddb11dc4d5b76d58ffcf5f7253561",
    "blocks": []
   },
   "p03-e06-solution": {
-   "fingerprint": "d84e4888a2dcfbdd098989d9f8715fec0b94331a3773283d7c5bf85930f9742d",
+   "fingerprint": "7dc49f76eeab1fe905e45e11816fa064417f2afd3984722aec8c512c145c7595",
    "blocks": []
   },
   "p03-e07-solution": {
-   "fingerprint": "4c5e1a0cb754b63faa190813da4e88f8597640fedb484bfbb4b058238c72de57",
+   "fingerprint": "009843b63d7cf93f2afe807f8a991881a4f832451800ec4d08f419b9673d4cf2",
    "blocks": []
   },
   "p03-e08-solution": {
-   "fingerprint": "efb277ae0c1d2f7da344f57f1cb2424502a33d21930cc9e3f88ae07510665c8d",
+   "fingerprint": "9bd19097660900685b046090fe9021a28dced3e6aba320c548f38692160b7751",
    "blocks": []
   },
   "p03-e09-solution": {
-   "fingerprint": "934ef6ec88a7b4300cdc8ca4d96056c80e7d2b8af1a53b601583f6268ead34ff",
+   "fingerprint": "d7313640b8ddfa74bddb40cd54506e4672dc5e976b3ab19588eeaf3b115ddb14",
    "blocks": []
   },
   "p03-e10-solution": {
-   "fingerprint": "e9814bcd63359ef38693c444906ccc758938df758f8ed6ee3dc5bf2942784afb",
+   "fingerprint": "0896cc8c4f2e4d71cddf5828c7e87f9ab1f3c29834608a2335a2d8fae26f302e",
    "blocks": []
   },
   "p03-e11-solution": {
-   "fingerprint": "f4bfb92f349d0b5d6ec2053ec58514018ad99ab9335544fd831c16fc3fbaa18f",
+   "fingerprint": "acad1ae939624f7c0cefafd3e1e3b6db06271fe39b777162667f80fb81c97d3e",
    "blocks": []
   },
   "p03-e12-solution": {
-   "fingerprint": "9130dd23ae5c85ef3168f3bf0c9f4735b5afdce3662f483bd292739df5ce5282",
+   "fingerprint": "9828f49f3181379b4115670cccfa36e17c6e0ce8243183f385ac8b7826c6dc30",
    "blocks": []
   },
   "p03-e13-solution": {
-   "fingerprint": "b51336a975da9fc9b365b279fd600762cbdabe607e56871643898b1ae81e9e22",
+   "fingerprint": "86e507ae512ddcb8d1f5101f69725e12fe9abcfc5e5a6157603d79d791eb5dfe",
    "blocks": []
   },
   "p03-e14-solution": {
-   "fingerprint": "2b39397b25d3156d78fb7f9ed0212855db4a4b0403a875aa844529722a733049",
+   "fingerprint": "0e99280d9670e5de064ea1b60b96eb9ce7e1c63fe3f9327d72aa275a36ef512c",
    "blocks": []
   }
  },
