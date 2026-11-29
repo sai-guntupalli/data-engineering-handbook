@@ -1814,10 +1814,12 @@ details.solution-cell .cell-body {
   text-transform: uppercase;
 }
 
+/* No height cap: scripts/run_notebooks.py already trims each output to 60 lines, and a capped box
+   hid the last rows of a table behind an inner scroll that macOS does not show. Wide tables still
+   scroll sideways. */
 .cell-output-text {
   margin: 0;
-  max-height: 420px;
-  overflow: auto;
+  overflow-x: auto;
   color: var(--text);
   font-family: var(--font-code);
   font-size: 12.5px;
