@@ -22,7 +22,7 @@ import type { CellOutput, ParsedCell } from "@/lib/notebook-parse";
 import { codeLabel } from "@/lib/notebook-parse";
 import { getNotebook, getNotebookSlugs, getTool, type NotebookDetail } from "@/lib/notebooks";
 import { RETIRED_BY_SLUG, RETIRED_NOTEBOOKS, type RetiredNotebook } from "@/lib/retired";
-import { highlightCode, renderMarkdown } from "@/lib/render";
+import { createHeadingIds, highlightCode, renderMarkdown } from "@/lib/render";
 import { toneStyle } from "@/lib/tone";
 import { siteUrl } from "@/lib/site";
 
@@ -223,9 +223,10 @@ type RenderedCell = { cell: ParsedCell; html: string; number: number };
 function renderCells(notebook: NotebookDetail): RenderedCell[] {
   let nextSection = 0;
   const nextSectionId = () => notebook.sections[nextSection++]?.id ?? `section-${nextSection}`;
+  const headingId = createHeadingIds(notebook.sections.map((section) => section.id));
   let codeNumber = 0;
   return notebook.cells.map((cell) => {
-    if (cell.kind === "markdown") return { cell, html: renderMarkdown(cell.source, nextSectionId), number: 0 };
+    if (cell.kind === "markdown") return { cell, html: renderMarkdown(cell.source, nextSectionId, headingId), number: 0 };
     if (cell.kind !== "setup") codeNumber += 1;
     return { cell, html: "", number: codeNumber };
   });
