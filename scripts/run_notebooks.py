@@ -13,6 +13,10 @@ Usage:
   python scripts/run_notebooks.py --jobs 4            # run four at a time
   python scripts/run_notebooks.py notebooks/topics/kafka/kafka.ipynb
   python scripts/run_notebooks.py --jobs 4 --output-dir build/executed
+  python scripts/run_notebooks.py --jobs 4 --output-dir build/executed --reuse   # skip unchanged notebooks
+
+With --reuse, a notebook is skipped when its saved copy carries the same fingerprint: a hash of the notebook,
+the other files in its folder, uv.lock and this script. Copies of notebooks that no longer exist are removed.
 
 Requires the notebook tooling: uv sync --extra notebooks
 """
@@ -20,6 +24,7 @@ Requires the notebook tooling: uv sync --extra notebooks
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -37,6 +42,8 @@ MAX_OUTPUT_LINES = 60
 MAX_OUTPUT_CHARS = 6000
 MAX_IMAGE_BASE64_CHARS = 400_000
 SETUP_PREFIX = "# Setup:"
+# Where an executed copy records what it was built from (see fingerprint()).
+FINGERPRINT_KEY = "handbook_execution"
 # Results that say nothing, such as the empty DataFrame that spark.sql("CREATE ...") returns.
 EMPTY_RESULTS = {"DataFrame[]"}
 ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
@@ -118,6 +125,37 @@ def trim_outputs(notebook: dict) -> dict:
     return notebook
 
 
+def fingerprint(path: Path) -> str:
+    """Hash of everything that can change a notebook's outputs: the notebook, the other files in its folder
+    (helper modules, data files), the locked package versions and this script's trimming rules."""
+    digest = hashlib.sha256()
+    inputs = [path, ROOT / "uv.lock", Path(__file__).resolve()]
+    inputs += sorted(p for p in path.parent.iterdir() if p.is_file() and p.suffix != ".ipynb")
+    for item in inputs:
+        digest.update(item.name.encode())
+        digest.update(item.read_bytes() if item.exists() else b"")
+    return digest.hexdigest()
+
+
+def saved_fingerprint(target: Path) -> str | None:
+    try:
+        metadata = json.loads(target.read_text(encoding="utf-8")).get("metadata", {})
+        return metadata.get(FINGERPRINT_KEY, {}).get("fingerprint")
+    except (OSError, ValueError):
+        return None
+
+
+def prune_outputs(output_dir: Path, paths: list[Path]) -> int:
+    """Remove saved copies of notebooks that no longer exist (renamed or retired)."""
+    keep = {output_dir / path.relative_to(ROOT) for path in paths}
+    removed = 0
+    for copy in output_dir.rglob("*.ipynb"):
+        if copy not in keep:
+            copy.unlink()
+            removed += 1
+    return removed
+
+
 def run_one(path: Path, timeout: int, output_dir: Path | None = None) -> tuple[str, str | None, float]:
     """Execute one notebook; return (relpath, error or None, seconds). Save a trimmed copy to output_dir."""
     import nbformat
@@ -126,6 +164,9 @@ def run_one(path: Path, timeout: int, output_dir: Path | None = None) -> tuple[s
 
     relpath = path.relative_to(ROOT).as_posix()
     started = time.monotonic()
+    target = output_dir / relpath if output_dir is not None else None
+    if target is not None:
+        target.unlink(missing_ok=True)  # never leave an old copy behind for a notebook that now fails
     try:
         notebook = nbformat.read(path, as_version=4)
         NotebookClient(
@@ -139,10 +180,11 @@ def run_one(path: Path, timeout: int, output_dir: Path | None = None) -> tuple[s
         return relpath, summary[-1] if summary else "cell execution failed", time.monotonic() - started
     except Exception as exc:  # kernel start-up failures, timeouts, unreadable files
         return relpath, f"{type(exc).__name__}: {exc}", time.monotonic() - started
-    if output_dir is not None:
-        target = output_dir / relpath
+    if target is not None:
         target.parent.mkdir(parents=True, exist_ok=True)
-        nbformat.write(nbformat.from_dict(trim_outputs(json.loads(json.dumps(notebook)))), target)
+        saved = trim_outputs(json.loads(json.dumps(notebook)))
+        saved.setdefault("metadata", {})[FINGERPRINT_KEY] = {"fingerprint": fingerprint(path)}
+        nbformat.write(nbformat.from_dict(saved), target)
     return relpath, None, time.monotonic() - started
 
 
@@ -156,7 +198,14 @@ def main() -> int:
         type=Path,
         help="also save each notebook that runs cleanly, with trimmed outputs, under this directory",
     )
+    parser.add_argument(
+        "--reuse",
+        action="store_true",
+        help="with --output-dir: skip notebooks whose saved copy has the same fingerprint, and prune stale copies",
+    )
     args = parser.parse_args()
+    if args.reuse and not args.output_dir:
+        parser.error("--reuse needs --output-dir")
 
     try:
         import nbclient  # noqa: F401
@@ -171,9 +220,17 @@ def main() -> int:
         return 1
 
     failures: list[tuple[str, str]] = []
+    output_dir = args.output_dir.resolve() if args.output_dir else None
+    to_run = paths
+    if args.reuse:
+        if not args.files:
+            removed = prune_outputs(output_dir, paths)
+            if removed:
+                print(f"Removed {removed} saved copy(ies) of notebooks that no longer exist.")
+        to_run = [p for p in paths if saved_fingerprint(output_dir / p.relative_to(ROOT)) != fingerprint(p)]
+        print(f"Reusing {len(paths) - len(to_run)} unchanged notebook(s); executing {len(to_run)}.", flush=True)
     with ProcessPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-        output_dir = args.output_dir.resolve() if args.output_dir else None
-        futures = [pool.submit(run_one, path, args.timeout, output_dir) for path in paths]
+        futures = [pool.submit(run_one, path, args.timeout, output_dir) for path in to_run]
         for future in futures:
             relpath, error, seconds = future.result()
             if error:
@@ -183,11 +240,11 @@ def main() -> int:
                 print(f"OK   {relpath} ({seconds:.0f}s)", flush=True)
 
     if failures:
-        print(f"\n{len(failures)} of {len(paths)} notebook(s) failed:", file=sys.stderr)
+        print(f"\n{len(failures)} of {len(to_run)} notebook(s) failed:", file=sys.stderr)
         for relpath, error in failures:
             print(f"  - {relpath}: {error}", file=sys.stderr)
         return 1
-    print(f"\nAll {len(paths)} notebook(s) ran cleanly.")
+    print(f"\nAll {len(to_run)} executed notebook(s) ran cleanly.")
     return 0
 
 

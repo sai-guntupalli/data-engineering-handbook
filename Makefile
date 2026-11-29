@@ -52,8 +52,8 @@ check: ## Audit every notebook for Colab-runnability rules
 notebooks: ## Execute every notebook top to bottom (JOBS=4); Spark ones need Java
 	$(PY) scripts/run_notebooks.py --jobs $(JOBS)
 
-outputs: ## Execute every notebook and save copies with trimmed outputs to build/executed
-	$(PY) scripts/run_notebooks.py --jobs $(JOBS) --output-dir $(OUTPUTS)
+outputs: ## Save executed copies with trimmed outputs to build/executed, re-running only changed notebooks
+	$(PY) scripts/run_notebooks.py --jobs $(JOBS) --output-dir $(OUTPUTS) --reuse
 
 verify-practice: ## Run each practice exercise's reference answer and a wrong answer against its checks
 	$(PY) scripts/verify_practice_answers.py

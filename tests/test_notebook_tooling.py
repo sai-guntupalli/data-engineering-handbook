@@ -303,3 +303,42 @@ def test_empty_dataframe_results_are_dropped():
     }
     schema = {**empty, "data": {"text/plain": "DataFrame[id: bigint]"}}
     assert [o["data"]["text/plain"] for o in TestTrimOutputs.trimmed(empty, schema)] == ["DataFrame[id: bigint]"]
+
+
+class TestOutputReuse:
+    """`make outputs --reuse` skips notebooks whose saved copy has the same fingerprint."""
+
+    def test_fingerprint_changes_with_the_notebook_and_its_folder(self, tmp_path):
+        nb = tmp_path / "lesson.ipynb"
+        nb.write_text('{"cells": []}')
+        first = run_notebooks.fingerprint(nb)
+        assert run_notebooks.fingerprint(nb) == first  # stable
+        nb.write_text('{"cells": [1]}')
+        changed_notebook = run_notebooks.fingerprint(nb)
+        assert changed_notebook != first
+        (tmp_path / "helper.py").write_text("X = 1\n")  # a helper module next to the notebook
+        assert run_notebooks.fingerprint(nb) != changed_notebook
+        (tmp_path / "other.ipynb").write_text("{}")  # sibling notebooks do not count
+        with_sibling = run_notebooks.fingerprint(nb)
+        (tmp_path / "other.ipynb").write_text('{"x": 1}')
+        assert run_notebooks.fingerprint(nb) == with_sibling
+
+    def test_saved_fingerprint_reads_the_copy_metadata(self, tmp_path):
+        copy = tmp_path / "copy.ipynb"
+        copy.write_text(json.dumps({"metadata": {run_notebooks.FINGERPRINT_KEY: {"fingerprint": "abc"}}}))
+        assert run_notebooks.saved_fingerprint(copy) == "abc"
+        assert run_notebooks.saved_fingerprint(tmp_path / "missing.ipynb") is None
+        (tmp_path / "bad.ipynb").write_text("not json")
+        assert run_notebooks.saved_fingerprint(tmp_path / "bad.ipynb") is None
+
+    def test_prune_removes_copies_of_notebooks_that_no_longer_exist(self, tmp_path, monkeypatch):
+        repo, out = tmp_path / "repo", tmp_path / "out"
+        kept = repo / "notebooks" / "a.ipynb"
+        kept.parent.mkdir(parents=True)
+        kept.write_text("{}")
+        monkeypatch.setattr(run_notebooks, "ROOT", repo)
+        for rel in ("notebooks/a.ipynb", "notebooks/retired.ipynb"):
+            (out / rel).parent.mkdir(parents=True, exist_ok=True)
+            (out / rel).write_text("{}")
+        assert run_notebooks.prune_outputs(out, [kept]) == 1
+        assert (out / "notebooks/a.ipynb").exists() and not (out / "notebooks/retired.ipynb").exists()
