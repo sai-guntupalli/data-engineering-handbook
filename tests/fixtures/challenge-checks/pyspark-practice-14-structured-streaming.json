@@ -2,39 +2,39 @@
  "notebook": "notebooks/topics/pyspark/pyspark-practice-14-structured-streaming.ipynb",
  "solutions": {
   "p14-e01-solution": {
-   "fingerprint": "766220c8ad2c62db20d26202c453575d0d701ffc902aae934709c79956e71e22",
+   "fingerprint": "b57efd59c0d880953816e2b9387f58298a2f4fc78cad879c0eab5601d0bf07bb",
    "blocks": []
   },
   "p14-e02-solution": {
-   "fingerprint": "f887360a3fc161089f21913c1ffffda70841c77cde166dc292ccdbaf51a17936",
+   "fingerprint": "27d5cdb69ba586496cd35e74b269afba7f9df05fa8f42865535a8ee1440ccc3b",
    "blocks": []
   },
   "p14-e03-solution": {
-   "fingerprint": "52001660f43457227292603ef280b8aa6a08db4b51de8d676302edccc9462411",
+   "fingerprint": "0c740e23ce5ed3040ef3a566c7c374cbba0d5874270c7637eceb3a25fca9ad0d",
    "blocks": []
   },
   "p14-e04-solution": {
-   "fingerprint": "6b3a2fdab5ab49e46ba8bed8199f197afb735a04dfe33fd8715a9118ae887aea",
+   "fingerprint": "e28b5a1982c3338ca6d89d92dfb366e6dc2e25e4936263bde53cd6c8b16a524d",
    "blocks": []
   },
   "p14-e05-solution": {
-   "fingerprint": "d7fa036457ea3ade4084ca4c0e791998ac65711b38e3c89a191387c61472a80e",
+   "fingerprint": "fadf016325647eb914def25fda8de8e9d3f9ed3b0514fd502558889b18bae0dd",
    "blocks": []
   },
   "p14-e06-solution": {
-   "fingerprint": "05701927e955f2c9bdb9cba808f7ec7bcb1ec792d9d980225b23b7d8bcb35519",
+   "fingerprint": "c1a406c7d999a563da9fcadd9be65e13df639ef7d2761ac3b08af669612efe92",
    "blocks": []
   },
   "p14-e07-solution": {
-   "fingerprint": "8ce8533f10361f64f93f5c49a356d46337a8439b89e07ecb4e6cebf1fb8cdd15",
+   "fingerprint": "f2b5cba7a77bfecb93f68c0b864c03497f8e6b64116b5e271fff2085ea40cffa",
    "blocks": []
   },
   "p14-e08-solution": {
-   "fingerprint": "1f372152ac9c496ce28f7207c919e105725b8102dfa1564ae2066ee300d264c1",
+   "fingerprint": "0e1e57b407c8132a7f286f393734cd0e45b043be03d39031bbadc3018204e29c",
    "blocks": []
   },
   "p14-e09-solution": {
-   "fingerprint": "aa8b214a3901218e8e4beb0b49e71879506fd5d8a76e7c3c6385e024c4e7773e",
+   "fingerprint": "e96e3f90ffd6c528ee161ecdcae77f98e15c9f5b0a707fb16df270a77c46170e",
    "blocks": []
   }
  },

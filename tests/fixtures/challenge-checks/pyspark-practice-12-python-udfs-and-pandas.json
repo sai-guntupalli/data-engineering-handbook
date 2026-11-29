@@ -2,51 +2,51 @@
  "notebook": "notebooks/topics/pyspark/pyspark-practice-12-python-udfs-and-pandas.ipynb",
  "solutions": {
   "p12-e01-solution": {
-   "fingerprint": "e4c2a63a0b76f3709e69a15e7129441f1af65898f7f7b0d4035df3fb9b917ad1",
+   "fingerprint": "46a8a7a083db9b9b682a00acde2d7b532ac5de4e1f08f8639667c7b34b9d40e4",
    "blocks": []
   },
   "p12-e02-solution": {
-   "fingerprint": "e3031e93fd50402499794aec2601b1c8c892a066e41257089b03bb1c382964fa",
+   "fingerprint": "dc487e1a39e51f88d8dbd2f28a641f575c13ee790e885d42503b29dfb3110bb1",
    "blocks": []
   },
   "p12-e03-solution": {
-   "fingerprint": "3ec009962afc0b325f70b2c624e85211503eee8ffaa4e6bec947d382a5ab35c1",
+   "fingerprint": "e78e72a6fe0bc34b6c0383aa1b1f7272a648c6bd24e6baeeed6b7a199561cfb0",
    "blocks": []
   },
   "p12-e04-solution": {
-   "fingerprint": "204e942d7588cbb534a03bb30e2c968c653c82acd1e6be67c49d78102748801a",
+   "fingerprint": "d634f924e384b10debab56b67df229146b72219fc3e5ebd669a55e3ffa5d49ed",
    "blocks": []
   },
   "p12-e05-solution": {
-   "fingerprint": "9425cd3f755707ecf6831d6cabe4340d1850afa4ad15b2cf3944eaa044c81c1c",
+   "fingerprint": "f460e25569bf65ed3d167434a1ac0711e1d07fb914227949cabd05e25ac4a6e3",
    "blocks": []
   },
   "p12-e06-solution": {
-   "fingerprint": "f1497caed301009b21c69fcd8ccf1c5f997e8fe44285d394f276b63324bd0595",
+   "fingerprint": "7c49e84d498cf48813a6f54e121d91e0d5c82ac84f6ec091f3ac3fc22aa7b5ae",
    "blocks": []
   },
   "p12-e07-solution": {
-   "fingerprint": "8209bb03bc825eb1dbf06b20a5ecf59c1bec6c2b8f666cb471de490c10bcf413",
+   "fingerprint": "8427bed414c80cc58ab30046b4d8b10127bafd76b3775c44653457db08ffed5b",
    "blocks": []
   },
   "p12-e08-solution": {
-   "fingerprint": "192f0b507ce4573556a2ff7a262ef55387ab4f0a45ac09304234fd80eb4e457c",
+   "fingerprint": "63e95b6e9b30859e726d22c7f68f4d895cbb68071fd1d3358a71eb8099b75c6e",
    "blocks": []
   },
   "p12-e09-solution": {
-   "fingerprint": "6ac46861f36c811001375cf101cab951ca188d690e232d5ece760aec8467f686",
+   "fingerprint": "aa3294040cbe77ca92261299873c42e0986876f9a5c2a49f30e6d531afa66d29",
    "blocks": []
   },
   "p12-e10-solution": {
-   "fingerprint": "36f351972f5ab56ad343a01a84bcac813914fc188c421f92fe0b73f1e0a28324",
+   "fingerprint": "de42737ce906407ec3f3fceeeaeefb15f1711539121c8f16e06f17b723f8ff97",
    "blocks": []
   },
   "p12-e11-solution": {
-   "fingerprint": "5b711036c5ccb254e2992b269855443cea0bf335278951789c1878c48e8b10a7",
+   "fingerprint": "3e85526abd7e429a084e52191d196acc9aa89f58d2eba627c592dd0dfbf7522b",
    "blocks": []
   },
   "p12-e12-solution": {
-   "fingerprint": "71e78d28628eb1558d9fb3e6698ebedb377965acca9efae682010b7bf3b474ee",
+   "fingerprint": "cad7ce46171102c9d6dd367e10615b00e3b5f300d91809c71adfc906a236618e",
    "blocks": []
   }
  },

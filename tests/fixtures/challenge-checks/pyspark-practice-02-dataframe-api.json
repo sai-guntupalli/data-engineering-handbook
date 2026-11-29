@@ -2,67 +2,67 @@
  "notebook": "notebooks/topics/pyspark/pyspark-practice-02-dataframe-api.ipynb",
  "solutions": {
   "p02-e01-solution": {
-   "fingerprint": "d9661be41a8f7f6459569dbae7febd731aca9c131c02bbb7a8b0e5c00bf653c7",
+   "fingerprint": "7b563ad53c50ed4bd651f5f57669c1c5a8750bda4989d4bb165b530cd8e36329",
    "blocks": []
   },
   "p02-e02-solution": {
-   "fingerprint": "8961a45933ee1b751325fa9af16477ccf330bc59078b9399aae98d32587520e7",
+   "fingerprint": "81ae0c367d3a71a21637cf6a16c8f74254421151f88a3eae53833253ede9d13d",
    "blocks": []
   },
   "p02-e03-solution": {
-   "fingerprint": "40a59a55135a9566308d48941b4126c4ec0b2161ba2d9950e3d340c1512fdf4b",
+   "fingerprint": "6eb09afd674b6c0d7c445dc3569fd157c5af460d74d72b321a049a45d3bfb1cf",
    "blocks": []
   },
   "p02-e04-solution": {
-   "fingerprint": "895c452ddda9c29dc9d324edc6113a2cfe35a3f2aa70829d0ba51bd105a422ba",
+   "fingerprint": "fe1dc75e4e38b45327ab6fb0d5bf77064b1cdbd2ba9462403a183d4789582725",
    "blocks": []
   },
   "p02-e05-solution": {
-   "fingerprint": "6f06cdfd792452ab85a91a75a9f480e810832d3fb39419e10b59e33d1a8b7542",
+   "fingerprint": "3cd908a3af60cc1b6bda401f2d4e42a58bc09fe30918ecb64805c35e5e716e00",
    "blocks": []
   },
   "p02-e06-solution": {
-   "fingerprint": "1feac57a70591e8f8e4695fee7df70f9ab6fd574c37c19eb6db957dcfedceafa",
+   "fingerprint": "3d0afca3ff97ca26be4c233c5b8d5a7bd61352cd18e34e826cf92c18d3df2d94",
    "blocks": []
   },
   "p02-e07-solution": {
-   "fingerprint": "1c53dfc453e550b59353da73f4cf83bc9f10666a419f631ce415a869e84312bc",
+   "fingerprint": "a66a45518cb9362264b5c0b34710c809457860c52f8197f99bfa76cdd0bfe037",
    "blocks": []
   },
   "p02-e08-solution": {
-   "fingerprint": "c44487feba3e28581abc7c26c5a7ea000fce37548ba380808a0607dcf335440d",
+   "fingerprint": "e0f1aad94e5beee1fe2ddb4128fdf879027ea87b0a26df0b69152924012b1305",
    "blocks": []
   },
   "p02-e09-solution": {
-   "fingerprint": "a3f65c049140c8c9985312d0207ceeb5efbdabab52e8dc9c0615f9505add840e",
+   "fingerprint": "a4c88f99e80c21032b4e13806a96a8b12f8273d94f999270c97da6e05e8681df",
    "blocks": []
   },
   "p02-e10-solution": {
-   "fingerprint": "20e0f44b74a0a3ff7c740f45c5a70d0b2310466c78d9496232e5bc6f4381c2df",
+   "fingerprint": "f266d8b28ee23cb36b9a0bb8af6aefda7187e867171c9329d6de5bd43da530d4",
    "blocks": []
   },
   "p02-e11-solution": {
-   "fingerprint": "976182ac82bedfb25a331354151c4ccd625c3b0c0463074616bb5a4bbf334700",
+   "fingerprint": "b7a00c381c6c794bcf53afbb2ead85bf4c4cd6b70270d5a43f15d75cf245fc79",
    "blocks": []
   },
   "p02-e12-solution": {
-   "fingerprint": "6846bb1c56e08c419b02bcb487680fcaad7d593c2e6be214902d85f388f7b2cc",
+   "fingerprint": "c1b7019ee7fe35083d49d4ff9ccb2783ff74c8cd590f9f846fbf45c53fc5be91",
    "blocks": []
   },
   "p02-e13-solution": {
-   "fingerprint": "0d558478fbce0cb2924e36c8533269c898b1013534948ca9f51086b27b23856f",
+   "fingerprint": "8412e3b7987ee37d16e675a75ba59b8b87433cde37610fa5a0b9da8532f287ee",
    "blocks": []
   },
   "p02-e14-solution": {
-   "fingerprint": "871133544cfdcf6793369aeeec3951637b3776b525247cde195b4c79569decb8",
+   "fingerprint": "2b0505064487b63c433c745592046d9ccd12bf69c79dcea6190a7e0768a87627",
    "blocks": []
   },
   "p02-e15-solution": {
-   "fingerprint": "bdb82e6bf5210d794e5da95fe8bdf8b88028b6993b0ad97865f0cd24b3a299a5",
+   "fingerprint": "3d3a53787c3ceade37e5ea44a4e1643bce81d74c009005150bde9f61203d2d82",
    "blocks": []
   },
   "p02-e16-solution": {
-   "fingerprint": "c0c6e2cfe9905bafd7699476491c43b35f69538f8419dd54918f2c364e7a8607",
+   "fingerprint": "2c879265ad7bf7feba67130b2d5f8124616d41f34476962b94684c0e3f259978",
    "blocks": []
   }
  },
