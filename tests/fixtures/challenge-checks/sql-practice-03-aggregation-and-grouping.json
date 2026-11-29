@@ -2,11 +2,11 @@
  "notebook": "notebooks/topics/sql/sql-practice-03-aggregation-and-grouping.ipynb",
  "solutions": {
   "s03-e01-solution": {
-   "fingerprint": "d476bbb381ebeaa7d11b2a63d5e1661a690b9d5645352d17e67c2695e29430a1",
+   "fingerprint": "6246659871300c726f1ce9c7f9cd6c644e25556d897db0bd05b4b42f29b6a656",
    "blocks": []
   },
   "s03-e02-solution": {
-   "fingerprint": "17946c0231443bc34981dca9333cecee310d3e8d9a643943d032097270a53281",
+   "fingerprint": "528ea1822141cfdba4b34cd1dcc0c126b4ab6bd99c3f97b83b684c38851a72c6",
    "blocks": [
     {
      "after_statement": 1,
@@ -15,23 +15,23 @@
    ]
   },
   "s03-e03-solution": {
-   "fingerprint": "d56ae9a228082bbb83810af2ad51303afdfe5ba89ba05929f26a15c01dff752d",
+   "fingerprint": "c557d1c94f5299f98e9044938fa75fa269d5a4571f27b45720f3ef60bf63fe45",
    "blocks": []
   },
   "s03-e04-solution": {
-   "fingerprint": "d651153ad41b195606dd1573fdf17852b7a2968df9df8375034442d4e4c879a1",
+   "fingerprint": "13cb1181f1303aea767677f724c690f152ac53cacb4807dbd1e6ee72a171dd52",
    "blocks": []
   },
   "s03-e05-solution": {
-   "fingerprint": "588ca4bae60b20d763722c331ad594b5da48b2de21db70cb06794b9071b5dee8",
+   "fingerprint": "d64fe8e44d802c2686ede1b5d90bfb8682f3157b7c3b94ef7c0d3017b29f7686",
    "blocks": []
   },
   "s03-e06-solution": {
-   "fingerprint": "8961af3cee6e07c52e53b5f24e30ee02b2c69addc2e3c21ae72b679eff97c060",
+   "fingerprint": "c86a5e3180bd9370652e29861f668ef50a25c725e1220174166c8b918697c6fe",
    "blocks": []
   },
   "s03-e07-solution": {
-   "fingerprint": "9572d6db68dfbcfc10103d42f017074557d0e1b82c1efc857cbbc9c8a6c3d34b",
+   "fingerprint": "6e30a9292be324b296abfa937cf62154183026f506d4bd1b914898e6357a0016",
    "blocks": [
     {
      "after_statement": 1,
@@ -40,31 +40,31 @@
    ]
   },
   "s03-e08-solution": {
-   "fingerprint": "c86cfc569dc1dcf3b9e5e4cd24dabce115b723f52e921e704db4326f8f68bcce",
+   "fingerprint": "310f399bebbe7ecd531c249093f0f84de2087a07eaca33f0cf3e8618837ac13b",
    "blocks": []
   },
   "s03-e09-solution": {
-   "fingerprint": "2f4703d6cf50d84b0dfa616146bf6af82c4e065462c2e2900a292ce01433c3ce",
+   "fingerprint": "837af46083fc2af8d25ad2811811a5892c93e7cd3944880887c5105c2ff5ba89",
    "blocks": []
   },
   "s03-e10-solution": {
-   "fingerprint": "49f474ff627e7d23bd5d89c040f44b763886975d749aa03e5ef442d7860e9206",
+   "fingerprint": "4f21a09e9966ac1077e868068087a1c0963757a96e29456ba957175e5fa44bb2",
    "blocks": []
   },
   "s03-e11-solution": {
-   "fingerprint": "20c4a2708b45e15e9bf22c5b8cde42409002eee9c9061a7173dee656f97443a2",
+   "fingerprint": "1a1e2406b59cf6b008ab5dbc22ce27bb28a3b9e21e97362d913e0603b808e170",
    "blocks": []
   },
   "s03-e12-solution": {
-   "fingerprint": "18ef74ab6d6bef024ebb02ff82e37f7d9596e60e3657e2f76b987a778c3f9aa2",
+   "fingerprint": "0bd4da0b9beeb6576536cc5cca5c5f1304840dc036d94faa78b51f5774c2c896",
    "blocks": []
   },
   "s03-e13-solution": {
-   "fingerprint": "24abbfb70994807b23e0b8533ebf36901cefcb95f236b7897c8c8799576b59ca",
+   "fingerprint": "79451465ea4159fff9a1bb72d84d45ee7181d447bdf3682cb9ca1dc2e6485cd9",
    "blocks": []
   },
   "s03-e14-solution": {
-   "fingerprint": "8de2ffb55e38ac3cf0efa3988228d88ca57f352d8aea09582725513e2df331a0",
+   "fingerprint": "36ecb79a12d182d16e5c3a6a845b174e58ea4805171cf475c8d784d87c8e756a",
    "blocks": [
     {
      "after_statement": 1,

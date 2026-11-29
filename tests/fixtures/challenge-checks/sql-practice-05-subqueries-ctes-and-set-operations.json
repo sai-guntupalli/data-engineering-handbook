@@ -2,11 +2,11 @@
  "notebook": "notebooks/topics/sql/sql-practice-05-subqueries-ctes-and-set-operations.ipynb",
  "solutions": {
   "s05-e01-solution": {
-   "fingerprint": "29417f9709955ef91c33d4de5b81275c91ec28fbd511ec3d2deb75e1290e3912",
+   "fingerprint": "7dcc0bd4d49d6ad706b7ad2e55d1ae0a8ac6b853e504611f6800074854b9de96",
    "blocks": []
   },
   "s05-e02-solution": {
-   "fingerprint": "833f1895f6149b5337777dd094bca9971c386d2860715c62ad497c753c3cfb2f",
+   "fingerprint": "befb8103ba9a5b8a37759b18c3b55007a1b32ca81a3e22a61771eb2f91aeecd1",
    "blocks": [
     {
      "after_statement": 1,
@@ -15,11 +15,11 @@
    ]
   },
   "s05-e03-solution": {
-   "fingerprint": "1ef632fee12ad4d2ad10c91734b89ce34fbd7c1b64066fd256c11c22b55a57a9",
+   "fingerprint": "678afdd02df91af3f651bcf0a613421998a165a142fc6c915fe780b94b8e477a",
    "blocks": []
   },
   "s05-e04-solution": {
-   "fingerprint": "7522774b3e6da70b20d8ae5317a4498d48ac4fb3bd9ec4671f6d6ef1070f7c40",
+   "fingerprint": "cf7ca9e54a7e0b5c487e18876c2c3aa7deb872d023ef64b5203f2b82551264d6",
    "blocks": [
     {
      "after_statement": 1,
@@ -28,27 +28,27 @@
    ]
   },
   "s05-e05-solution": {
-   "fingerprint": "90e521e4ef3525886ba5c5d4cc1c9190fa709e6199feb0b0c8358d3125308fc9",
+   "fingerprint": "d70b9c78b386f1c6b8a2fd2093b76edd3bd148ff29611660cb416d7b91a8e41e",
    "blocks": []
   },
   "s05-e06-solution": {
-   "fingerprint": "fe9d381785f6dcaf026f271ff02d09feb39eaa71f5a7405e761734267baf96cd",
+   "fingerprint": "ea5f74d9b4f57b34ef53e4a4c181a5d1163dbf75127af04745c00e609a7b68a7",
    "blocks": []
   },
   "s05-e07-solution": {
-   "fingerprint": "020dfc3af63952a7e7f655ea1cf3358913a8257a038c95373a59610fb898fb12",
+   "fingerprint": "d0d1c258565068f12b85b028448ddfa86c45f9974c7fc346bd0fa356d42f9c6d",
    "blocks": []
   },
   "s05-e08-solution": {
-   "fingerprint": "df367d9b996496863ec9a8d8796756f5695fa114341ac575c9193efeab989e56",
+   "fingerprint": "39772b17c7588c4e9ff863142ea1a79e866d0ffa5d05c45f666b6433a347b629",
    "blocks": []
   },
   "s05-e09-solution": {
-   "fingerprint": "5d1acbcefbafb53780e201e57fb0ecce10fdb7d8e36897ebf09210eeb7b444d0",
+   "fingerprint": "826d9cbea1233e5c2849abb63df3b768b1e02fb0cb6c00af6484f50383a23a86",
    "blocks": []
   },
   "s05-e10-solution": {
-   "fingerprint": "0d7f45ddaea242e82b40d66e75f3937bd1a2d1ee70229c353f8aa25c0c9932d7",
+   "fingerprint": "f55bff8a578b24f49380765dd02c7bf3a984fa95b4bf5904820a22023248db3c",
    "blocks": [
     {
      "after_statement": 1,
@@ -57,19 +57,19 @@
    ]
   },
   "s05-e11-solution": {
-   "fingerprint": "587a144df4035151938fc11f93f62190aa84494c3411c1460adcf25425d0ce59",
+   "fingerprint": "3e007397292e3614b69b455af3532f7e18d706a3bd47ed3e16e59393f7d61a8d",
    "blocks": []
   },
   "s05-e12-solution": {
-   "fingerprint": "99c1fe6ae2b7f653bfd6a3ce9070addd023554da879daa0eb856717b3f7f9be1",
+   "fingerprint": "0a31cc72fbd8bbd3ab6235df84ca9a5102f7c26fa8c2d53192ab64d1116a27f6",
    "blocks": []
   },
   "s05-e13-solution": {
-   "fingerprint": "6d70a208742155d3c6e4e9d6a521244224ce5e713f0703fbc6aa9a10f61e7bf9",
+   "fingerprint": "8f3b9a600c3b33ffcd2188672fcd6c6f0f5ca8110ce12433a9ff77d3e5367746",
    "blocks": []
   },
   "s05-e14-solution": {
-   "fingerprint": "b747482206a07c75ec4e74d37daf7e2d2f00194db8e2091125b0dececcd52beb",
+   "fingerprint": "b2821ef336862111c0d6bd4e503b7a17e7d6750ab12802ed53935247b78830e5",
    "blocks": [
     {
      "after_statement": 1,

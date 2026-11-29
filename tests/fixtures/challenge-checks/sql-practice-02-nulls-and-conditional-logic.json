@@ -2,11 +2,11 @@
  "notebook": "notebooks/topics/sql/sql-practice-02-nulls-and-conditional-logic.ipynb",
  "solutions": {
   "s02-e01-solution": {
-   "fingerprint": "17aee9c55d45e0ddf0a0fb51ed0422eef49ac64ae5634fcae1ed1ecb9806cfe6",
+   "fingerprint": "07a80edb8a8c4135570a8876ef2ed517ec4b39a412b9cf881dacb6853e989a9e",
    "blocks": []
   },
   "s02-e02-solution": {
-   "fingerprint": "fc0e47ff1c544e2e797a1ab404302623fd3889a9cbb2602c20ee8e942a4cd51a",
+   "fingerprint": "639fceac6fb7161f4aeb91e3dfbf93c755a1cc7fc50151d4c8960d98faaaa902",
    "blocks": [
     {
      "after_statement": 1,
@@ -19,7 +19,7 @@
    ]
   },
   "s02-e03-solution": {
-   "fingerprint": "57fb37b154cc57e0ccf073b92645803533aeed7dbd93ea98ce3a7c49f4b32f5f",
+   "fingerprint": "a7a3ec41a468b89d0f582c630b312f9b817439349b9061982b057edcaff141d2",
    "blocks": [
     {
      "after_statement": 1,
@@ -28,15 +28,15 @@
    ]
   },
   "s02-e04-solution": {
-   "fingerprint": "2a7e48d533b3b083d0bbee629a8f71ec85a746e97e65a0fefa7fe503fb00370e",
+   "fingerprint": "eb567d23ca74feef488fc9df2e457c9c29f77d4fc712ca3ce54bbc4fb554ea52",
    "blocks": []
   },
   "s02-e05-solution": {
-   "fingerprint": "7c9fa4bd3dbad5100e9e20faf0784c4bd461b23a741f1f4a8083aedf3b67f4a7",
+   "fingerprint": "0f87d1c847712427c9ff584fb2ffd4716458e57b1d28b95f7df7bdf7e39e4bed",
    "blocks": []
   },
   "s02-e06-solution": {
-   "fingerprint": "5f20f4e0b0c15ddc7028dbdc554bb78a65b46c4a0c598c1e03a1fa79d199574b",
+   "fingerprint": "5cde0258c031f99643d04822bf3eefbf36f8cc1d19e31b01af0caa9f2b600046",
    "blocks": [
     {
      "after_statement": 1,
@@ -45,15 +45,15 @@
    ]
   },
   "s02-e07-solution": {
-   "fingerprint": "e6f9c948090b04166f0e84b9e3519458812a7def7c87ff3fed6b3fdb4a1df798",
+   "fingerprint": "fcce5b9113a0cba61fa7837d2b1d4c39b89bd15a9da91647abb37dbe69b7af54",
    "blocks": []
   },
   "s02-e08-solution": {
-   "fingerprint": "cce672e09c0528ee866e70cec14298508ac8927086b183b209857b5114478ab2",
+   "fingerprint": "b11a2245837226fc7b747fbb00399d3ebcbc31fc3af1b286d34907bf3d0bfb50",
    "blocks": []
   },
   "s02-e09-solution": {
-   "fingerprint": "54d01aed3a7d463dbe1f0a6a581a7b36156d122316b35e9b777c7cb82e2c9a4c",
+   "fingerprint": "001159ba8d50228ef63c527282a11011de9d1673197b1e65f721e8e20f1e70d6",
    "blocks": [
     {
      "after_statement": 1,
@@ -62,23 +62,23 @@
    ]
   },
   "s02-e10-solution": {
-   "fingerprint": "94c6fbe0b0fecc237f96f2de6aa0e902b52d4099f546503c5edb15dc2b38e644",
+   "fingerprint": "598106c63d75aaa93ca7d5484ba20275499b37ea390b1b61b5ad0d7f5dd3f95e",
    "blocks": []
   },
   "s02-e11-solution": {
-   "fingerprint": "677cf66bafd000c80d758b026f318ca34d074b0441735c1d66c16087a1143e9a",
+   "fingerprint": "1887f0a966bf1762b6f615767f0acc31edf21aaabc5ab43b61cec398ca95d1aa",
    "blocks": []
   },
   "s02-e12-solution": {
-   "fingerprint": "a92114264d6c0782e46a12c4b2869b2da17a8b4a472343c21021b75fc8555e89",
+   "fingerprint": "f712acdea7d1f7904c3a089f810a8b1f7b8bc98cfd4228c7d300af6adae59e07",
    "blocks": []
   },
   "s02-e13-solution": {
-   "fingerprint": "f118fead141c649dbae959bf5c92d6a58900c59e3c793be3802972bd22e1161f",
+   "fingerprint": "70e8fc02ed5d49b830ee6d308383dd9c22c48cbff76bba10d4357feabe1dcb01",
    "blocks": []
   },
   "s02-e14-solution": {
-   "fingerprint": "6222b6c4cd9704c61a6998ca483bedbc2b5e29e52cdf068e4559020f8bbe1ebc",
+   "fingerprint": "115bf3dcd512d6ead8d109f9fce720037b905345c2fbb8fafd4c66d52c1e983b",
    "blocks": []
   }
  },

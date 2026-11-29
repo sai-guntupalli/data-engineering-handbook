@@ -2,7 +2,7 @@
  "notebook": "notebooks/topics/sql/sql-practice-12-query-plans-and-performance.ipynb",
  "solutions": {
   "s12-e01-solution": {
-   "fingerprint": "182c0c4b82699cfd213a3cf95100e5d2c9503286c24fda135afef77980296c86",
+   "fingerprint": "9a871809df88878bc0d7fbbaa5ddfd82eba4be6c2df34ad3a72d6bcbd89abbe4",
    "blocks": [
     {
      "after_statement": 1,
@@ -15,7 +15,7 @@
    ]
   },
   "s12-e02-solution": {
-   "fingerprint": "a0fe222e995796b6c12fdc8e69f3a2b8629b417112a5290223e4905daf20f232",
+   "fingerprint": "9f7b528997660d314e32116b99b051c79c265413630af0a5c05249c0c820f1e4",
    "blocks": [
     {
      "after_statement": 1,
@@ -24,7 +24,7 @@
    ]
   },
   "s12-e03-solution": {
-   "fingerprint": "09f94722cfd46c5bd7118d09903e82d03b60cfba81e0b6f94ec24341531b229c",
+   "fingerprint": "ad18105bc777c8c75960a68c09cab78d0bc856f403363eac1dbc64a0157aad41",
    "blocks": [
     {
      "after_statement": 1,
@@ -33,7 +33,7 @@
    ]
   },
   "s12-e04-solution": {
-   "fingerprint": "734958b68cbca4ce428eae47bf90b620465afc72f29925b335c3aff6bb222502",
+   "fingerprint": "daf7def1f139fd90d78fcdf9d341488759789d5eac9f6ae1cb950769246820e6",
    "blocks": [
     {
      "after_statement": 1,
@@ -42,7 +42,7 @@
    ]
   },
   "s12-e05-solution": {
-   "fingerprint": "202dfa52f4ceefac29c7336ea2ea5b7c324e7c95d699172ef285f3f4bc176c29",
+   "fingerprint": "e6fab72fa15631a1145582f1955458c622c50b47744a2a3d0926f90d3697ac86",
    "blocks": [
     {
      "after_statement": 1,
@@ -55,7 +55,7 @@
    ]
   },
   "s12-e06-solution": {
-   "fingerprint": "ded043a70b1d6d0a24fd293cee0d47fda9c606bfe908e923ae199345be22f512",
+   "fingerprint": "ff5e4f06361848f225d2e59aa47acd08d63c3406ab7cde4754095f8ee26ba770",
    "blocks": [
     {
      "after_statement": 1,
@@ -64,7 +64,7 @@
    ]
   },
   "s12-e07-solution": {
-   "fingerprint": "d61b33232ed1ed99eadf72bf1653702eddac763cfceeab43a5fc74f0117d71ee",
+   "fingerprint": "4160214984c4d4085dc1c95a54fff52fe95f1ea8211c84e7599cc7edeb428658",
    "blocks": [
     {
      "after_statement": 1,
@@ -73,7 +73,7 @@
    ]
   },
   "s12-e08-solution": {
-   "fingerprint": "f85d741546133b5ae3660b78b5157407f93ec7ec7180a35b5ba478b5731ba914",
+   "fingerprint": "02eb1c05e68f7fcd526d9d0a227352e88288a06ae0ba466e7133ecb259f82f42",
    "blocks": [
     {
      "after_statement": 1,
@@ -86,7 +86,7 @@
    ]
   },
   "s12-e09-solution": {
-   "fingerprint": "ab605f1458f7c4ef186c5fa02483103ff2203974cd72e41534f6948ad28ee996",
+   "fingerprint": "ff9afc03956ef003862ea1da07ee77934c98761b6046e02a3700c2738e07d97f",
    "blocks": [
     {
      "after_statement": 1,
@@ -99,11 +99,11 @@
    ]
   },
   "s12-e10-solution": {
-   "fingerprint": "fd2604e3f073f19e5647d6c5d744b96a6567e166ab906cc803a975e00a9ca650",
+   "fingerprint": "0bc8b9ab1066ec2fa092658125649e9b2a99733b211303a3ada3a83b96a2e78b",
    "blocks": []
   },
   "s12-e11-solution": {
-   "fingerprint": "fd5d00947320ed4ab3a9fe7ac55f28daf0dcdd3d927681d2356db232fc121341",
+   "fingerprint": "5f097954dbe64a8e1cebf5e3c0866df3a2e9854482dc33d92f9188483fd97ff4",
    "blocks": [
     {
      "after_statement": 1,
@@ -112,7 +112,7 @@
    ]
   },
   "s12-e12-solution": {
-   "fingerprint": "1e238e5fb9730dccac15080c7ed56b87faf1f1e1c4cb1c1902149f0edac4fd50",
+   "fingerprint": "49461b0b0b846dce621646e926aec20be2fb47b063c0982e86647c47502229f8",
    "blocks": []
   }
  },

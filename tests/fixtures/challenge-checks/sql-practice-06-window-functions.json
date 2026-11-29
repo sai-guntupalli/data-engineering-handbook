@@ -2,11 +2,11 @@
  "notebook": "notebooks/topics/sql/sql-practice-06-window-functions.ipynb",
  "solutions": {
   "s06-e01-solution": {
-   "fingerprint": "bc8773bbe39e6c3ada0d0769ac33559947aa74d783d8a67c6f63978cc47381a3",
+   "fingerprint": "d86a1757fb1954133efb67e70533ca6b618b8baa7a899a703937b8478926473a",
    "blocks": []
   },
   "s06-e02-solution": {
-   "fingerprint": "843d5e6377d04a5b1de87892c801eff31fef0ba6bf2dbdd4d7562ed37956f2d0",
+   "fingerprint": "d8bf9153dd32ecf1726e5bd86f553e7bf5163357aefb2b5763071e9d592b3423",
    "blocks": [
     {
      "after_statement": 1,
@@ -15,11 +15,11 @@
    ]
   },
   "s06-e03-solution": {
-   "fingerprint": "5233a131a37adcf2dadb3fba9425a72583b5d9c19cbb8a9bab6d3ef73aed1191",
+   "fingerprint": "2bb0efeb91e5085130f9edf5f5836ce7e32e76190e8ad8fd97b956bc60b8a733",
    "blocks": []
   },
   "s06-e04-solution": {
-   "fingerprint": "cc27c423f63bf8ecc1c1e483cfefa3757dadee169613370116021075eb9028d9",
+   "fingerprint": "bc6c53a748f02a507b5a3f34b0d67fecc4b27815949b6ff3ecd4a8b3aecf792d",
    "blocks": [
     {
      "after_statement": 1,
@@ -28,19 +28,19 @@
    ]
   },
   "s06-e05-solution": {
-   "fingerprint": "8d5bff002f74a0123e9b73877238273ad4c1d0f974561aa376560d49e8509001",
+   "fingerprint": "b17bb3fd8459fd22d114f96382e83e8fb5f12dbd13803e39b3e47a90907b20f4",
    "blocks": []
   },
   "s06-e06-solution": {
-   "fingerprint": "2c54c8fab37d57f2d72d0023f6468e0ea7e66933883f6ca0dd89285731be98b5",
+   "fingerprint": "9893ddf8ea9a68fb700e0ba41c158d13359e464c61061e170ccd8b1d4fd1e5c9",
    "blocks": []
   },
   "s06-e07-solution": {
-   "fingerprint": "e31b1848dd2af79f7e636bcbbf899470754cad4a81df1c03042577632f26e7f2",
+   "fingerprint": "a1932b7039461108a40dbacfba3359723a8b1d36c56dd58d2bc7e51e7b8df19a",
    "blocks": []
   },
   "s06-e08-solution": {
-   "fingerprint": "0432b35fbce5690d76eb6bf4aa461876b54fcad6c01c6761b56246e91d718099",
+   "fingerprint": "6fbe5567ed7c23393063ff5b5095aa298de6d173ade64e994a98560f4c0b4774",
    "blocks": [
     {
      "after_statement": 1,
@@ -49,27 +49,27 @@
    ]
   },
   "s06-e09-solution": {
-   "fingerprint": "34c1241e264297c66536c7e86635f4d1e6c49dffd9c1e9be9a7a4cc0231f293f",
+   "fingerprint": "d37a454ae8532d91a3c3c4fc3dd5b6cb52ce56da79c358f2f81906b0967dbc37",
    "blocks": []
   },
   "s06-e10-solution": {
-   "fingerprint": "6430399607fe5e470789cd397f491389f7024ed4727fcb36b92ab6960d090ebb",
+   "fingerprint": "a3318fa12438eacd3cb3b7a2fec6798af7d07a0c2c0173452739385b5379af2f",
    "blocks": []
   },
   "s06-e11-solution": {
-   "fingerprint": "5a3c769e3733a03c2cad0d8e36aff50a894412fe18a7894d6952c46410b095e5",
+   "fingerprint": "169609c0eaf3142fb3d9323bff5c27ae8f7e90de03a95b91abdbb8f2c8543e5d",
    "blocks": []
   },
   "s06-e12-solution": {
-   "fingerprint": "209272885fd4a6cd9169c15a2c9fe267e7338626f430c12425ada1a58367817d",
+   "fingerprint": "3c03d53de2649ba448d82fecd52aaae85a43d7f80df1770ac75b29257a264d45",
    "blocks": []
   },
   "s06-e13-solution": {
-   "fingerprint": "6b1f01b21dce552753356b507d54a54ea9795c3cb91568c12d4c02b60a4dcc78",
+   "fingerprint": "e308b102a63550bd2748d69353b01ad468caf65d1f0f0c1c1cd2a7bffdcd5837",
    "blocks": []
   },
   "s06-e14-solution": {
-   "fingerprint": "986b85e5c9e1c92ddb179d03f5725b6e1be9831b8ab4bf3423d4beec36f64fc4",
+   "fingerprint": "13bfca27f82fc5b47dd965e5ac8e7f4cfe3d795064564fb75e4b783d1f5d5f45",
    "blocks": [
     {
      "after_statement": 1,
