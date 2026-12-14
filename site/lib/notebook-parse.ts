@@ -3,6 +3,7 @@
  * No file system access here, so every rule is unit-testable.
  */
 import { marked, type Token, type Tokens } from "marked";
+import { createHeadingIds } from "./render";
 import { anchorFor } from "./tools";
 
 export type RawOutput = {
@@ -25,14 +26,16 @@ export type RawNotebook = { cells?: RawCell[] };
 /**
  * - `markdown`: explanation
  * - `setup`: the install cell every notebook starts with
+ * - `fixture`: local sample-data creation cell (collapsed in the reader, outputs preserved)
  * - `solution`: a code cell tagged `solution`; the reader keeps it closed until the reader opens it
  * - `check`: code with an `assert` or a practice `check(...)` call, a self-check
  * - `code`: any other code
  */
-export type CellKind = "markdown" | "setup" | "solution" | "check" | "code";
+export type CellKind = "markdown" | "setup" | "fixture" | "solution" | "check" | "code";
 
 /** The Jupyter cell tag that marks an answer. The reader hides these cells until they are opened. */
 export const SOLUTION_TAG = "solution";
+export const FIXTURE_TAG = "fixture";
 
 /** One result under a code cell, from the executed copy CI builds (see scripts/run_notebooks.py). */
 export type CellOutput =
@@ -51,11 +54,20 @@ export type ParsedCell = {
   outputs: CellOutput[];
 };
 
+export type Subsection = {
+  id: string;
+  title: string;
+  /** First paragraph under the level-3 heading, for search previews. */
+  snippet: string;
+};
+
 export type Section = {
   id: string;
   title: string;
   /** First paragraph under the heading, for search previews. Empty when the section opens with code. */
   snippet: string;
+  /** Level-3 (`###`) concepts under this section, in document order. */
+  children: Subsection[];
 };
 
 export type ParsedNotebook = {
@@ -64,6 +76,8 @@ export type ParsedNotebook = {
   /** The opening paragraph in full, shown as the reader's lead (empty when the notebook opens otherwise). */
   intro: string;
   sections: Section[];
+  /** Total `##` + `###` concepts in the notebook. */
+  conceptCount: number;
   cells: ParsedCell[];
   checks: number;
   /** Code cells tagged `solution`. Their asserts check the answers, so they are not counted as self-checks. */
@@ -77,6 +91,7 @@ const MAX_DESCRIPTION_LENGTH = 160;
 const MAX_SNIPPET_LENGTH = 180;
 const MIN_SNIPPET_LENGTH = 20;
 const SETUP_PREFIX = "# Setup:";
+const FIXTURE_PREFIX = "# Fixture:";
 
 export function sourceToString(source: string | string[] | undefined): string {
   if (Array.isArray(source)) return source.join("");
@@ -169,17 +184,20 @@ export function createIdAllocator() {
   };
 }
 
-export type OutlineItem = { type: "heading"; title: string } | { type: "paragraph"; text: string };
+export type OutlineItem = { type: "heading"; depth: 2 | 3; title: string } | { type: "paragraph"; text: string };
 
 /**
- * Level-2 headings and top-level paragraphs of one markdown cell, in order, as
+ * Level-2 and level-3 headings and top-level paragraphs of one markdown cell, in order, as
  * marked sees them (so a "## " inside fenced code is not a heading). The reader
  * renders with the same lexer, which keeps heading ids in step.
  */
 export function outlineOf(markdown: string): OutlineItem[] {
   return marked.lexer(markdown).flatMap((token: Token): OutlineItem[] => {
-    if (token.type === "heading" && (token as Tokens.Heading).depth === 2) {
-      return [{ type: "heading", title: inlineToText((token as Tokens.Heading).text) }];
+    if (token.type === "heading") {
+      const heading = token as Tokens.Heading;
+      if (heading.depth === 2 || heading.depth === 3) {
+        return [{ type: "heading", depth: heading.depth, title: inlineToText(heading.text) }];
+      }
     }
     if (token.type === "paragraph") {
       const text = inlineToText((token as Tokens.Paragraph).text.replace(/\s*\n\s*/g, " "));
@@ -200,6 +218,7 @@ export function codeLabel(source: string): string {
 export function cellKindOf(cellType: string, source: string, tags: readonly string[] = []): CellKind {
   if (cellType === "markdown") return "markdown";
   if (tags.includes(SOLUTION_TAG)) return "solution";
+  if (tags.includes(FIXTURE_TAG) || source.trimStart().startsWith(FIXTURE_PREFIX)) return "fixture";
   if (source.trimStart().startsWith(SETUP_PREFIX)) return "setup";
   return CHECK_PATTERN.test(source) ? "check" : "code";
 }
@@ -221,6 +240,7 @@ export function parseNotebook(raw: RawNotebook, fallbackTitle: string): ParsedNo
 
   const allocate = createIdAllocator();
   const sections: Section[] = [];
+  const outlineItems: OutlineItem[] = [];
   const cells: ParsedCell[] = [];
   let markdownWords = 0;
   let codeLines = 0;
@@ -241,12 +261,24 @@ export function parseNotebook(raw: RawNotebook, fallbackTitle: string): ParsedNo
     const kind = cellKindOf(cellType, source, cell.metadata?.tags);
     if (kind === "markdown") {
       markdownWords += countWords(source);
-      for (const item of outlineOf(source)) {
-        const last = sections.at(-1);
-        if (item.type === "heading") {
-          sections.push({ id: allocate(item.title), title: item.title, snippet: "" });
-        } else if (last && !last.snippet && item.text.length >= MIN_SNIPPET_LENGTH) {
-          last.snippet = truncateAtWord(item.text, MAX_SNIPPET_LENGTH);
+      const items = outlineOf(source);
+      outlineItems.push(...items);
+      let activeChild: Subsection | null = null;
+      for (const item of items) {
+        const lastSection = sections.at(-1);
+        if (item.type === "heading" && item.depth === 2) {
+          sections.push({ id: allocate(item.title), title: item.title, snippet: "", children: [] });
+          activeChild = null;
+        } else if (item.type === "heading" && item.depth === 3 && lastSection) {
+          const child: Subsection = { id: "", title: item.title, snippet: "" };
+          lastSection.children.push(child);
+          activeChild = child;
+        } else if (item.type === "paragraph" && item.text.length >= MIN_SNIPPET_LENGTH) {
+          if (activeChild && !activeChild.snippet) {
+            activeChild.snippet = truncateAtWord(item.text, MAX_SNIPPET_LENGTH);
+          } else if (lastSection && !activeChild && !lastSection.snippet) {
+            lastSection.snippet = truncateAtWord(item.text, MAX_SNIPPET_LENGTH);
+          }
         }
       }
     } else if (kind !== "setup") {
@@ -255,11 +287,30 @@ export function parseNotebook(raw: RawNotebook, fallbackTitle: string): ParsedNo
     cells.push({ index, id: cell.id, kind, source, outputs: [] });
   });
 
+  // Resolve H3 ids with the exact same GitHub-style id allocator and reserved H2 set that renderMarkdown uses.
+  const headingId = createHeadingIds(sections.map((section) => section.id));
+  let sectionIndex = -1;
+  let childIndex = 0;
+  for (const item of outlineItems) {
+    if (item.type !== "heading") continue;
+    if (item.depth === 2) {
+      headingId(item.title);
+      sectionIndex += 1;
+      childIndex = 0;
+    } else if (item.depth === 3 && sectionIndex >= 0) {
+      const child = sections[sectionIndex]?.children[childIndex++];
+      if (child) child.id = headingId(item.title) ?? allocate(item.title);
+    }
+  }
+
+  const conceptCount = sections.reduce((sum, section) => sum + 1 + section.children.length, 0);
+
   return {
     title: titleFromMarkdown(allMarkdown, fallbackTitle),
     description: descriptionFromMarkdown(allMarkdown),
     intro,
     sections,
+    conceptCount,
     cells,
     checks: cells.filter((cell) => cell.kind === "check").length,
     solutions: cells.filter((cell) => cell.kind === "solution").length,

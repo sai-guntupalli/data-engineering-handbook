@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { TOOL_CATEGORIES, TOOLS, anchorFor, categoryOf, compareSubtopics, compareTools, toolSortName } from "../lib/tools";
+import { PILLARS, TOOL_CATEGORIES, TOOLS, anchorFor, categoryOf, compareSubtopics, compareTools, pillarOf, toolSortName } from "../lib/tools";
 
 const TOPICS_DIR = path.resolve(__dirname, "../../notebooks/topics");
 
@@ -75,5 +75,17 @@ describe("compareTools", () => {
 
   it("marks exactly the five legacy tools", () => {
     expect(TOOLS.filter((t) => t.legacy).map((t) => t.folder).sort()).toEqual(["flume", "greenplum", "hadoop", "hbase", "impala"]);
+  });
+
+  it("maps every active tool onto one of the 4 domain pillars and legacy tools to legacy-archive", () => {
+    expect(PILLARS).toHaveLength(4);
+    for (const tool of TOOLS) {
+      const pillar = pillarOf(tool);
+      if (tool.legacy) {
+        expect(pillar).toBe("legacy-archive");
+      } else {
+        expect(PILLARS.some((p) => p.id === pillar)).toBe(true);
+      }
+    }
   });
 });

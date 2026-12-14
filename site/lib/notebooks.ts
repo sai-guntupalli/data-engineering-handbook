@@ -8,19 +8,22 @@ import path from "node:path";
 import { LEARNING_PATH, validatePath } from "./learning-map";
 import { RETIRED_NOTEBOOKS } from "./retired";
 import { pickNeighbours, type ReadingOrder } from "./pager";
-import { attachOutputs, monogram, parseNotebook, type ParsedCell, type RawNotebook, type Section } from "./notebook-parse";
+import { attachOutputs, monogram, parseNotebook, truncateAtWord, type ParsedCell, type RawNotebook, type Section } from "./notebook-parse";
 import type { SearchEntry } from "./search";
 import { branch, repository } from "./site";
 import {
   CATEGORY_LABELS,
+  PILLARS,
   TOOL_CATEGORIES,
   TOOLS,
   TOOLS_BY_FOLDER,
   categoryOf,
   compareSubtopics,
   compareTools,
+  pillarOf,
   type GroupTone,
   type NotebookCategory,
+  type PillarId,
   type Tool,
 } from "./tools";
 
@@ -41,6 +44,7 @@ export type NotebookSummary = {
   categoryLabel: string;
   monogram: string;
   sectionCount: number;
+  conceptCount: number;
   checks: number;
   /** Code cells tagged `solution`, shown closed in the reader. */
   solutions: number;
@@ -146,6 +150,7 @@ function readNotebook(tool: Tool, { repoPath, slug }: NotebookFile): LoadedNoteb
       categoryLabel: CATEGORY_LABELS[category],
       monogram: monogram(parsed.title),
       sectionCount: parsed.sections.length,
+      conceptCount: parsed.conceptCount,
       checks: parsed.checks,
       solutions: parsed.solutions,
       minutes: parsed.minutes,
@@ -254,6 +259,97 @@ export function getToolCategories(): ToolCategoryView[] {
   })).filter((category) => category.tools.length > 0);
 }
 
+export type PillarView = { id: PillarId; label: string; description: string; tools: ToolView[] };
+
+/** Tools grouped into the 4 primary Domain Pillars plus the collapsed Legacy Archive. */
+export function getPillarViews(): { pillars: PillarView[]; legacy: ToolView[] } {
+  const tools = getTools();
+  const pillars = PILLARS.map((pillar) => ({
+    ...pillar,
+    tools: tools.filter((tool) => pillarOf(tool) === pillar.id),
+  }));
+  const legacy = tools.filter((tool) => pillarOf(tool) === "legacy-archive");
+  return { pillars, legacy };
+}
+
+export type ToolModuleOutline = {
+  slug: string;
+  repoPath: string;
+  title: string;
+  description: string;
+  href: string;
+  subfolder: string;
+  tone: GroupTone;
+  monogram: string;
+  category: NotebookCategory;
+  categoryLabel: string;
+  sectionCount: number;
+  conceptCount: number;
+  minutes: number;
+  sections: { id: string; title: string; children: { id: string; title: string }[] }[];
+};
+
+const SKIP_CONCEPT_TITLES = new Set(["setup and sample data", "contents", "check yourself", "key takeaways"]);
+
+/** Ordered modules and their navigable H2/H3 concept tree for a single tool. */
+export function getToolModules(folder: string): ToolModuleOutline[] {
+  const { details } = load();
+  const tool = getTool(folder);
+  if (!tool) return [];
+  return tool.notebooks.map((summary) => {
+    const loaded = details.get(summary.slug);
+    const sections = (loaded?.sections ?? [])
+      .filter((section) => !SKIP_CONCEPT_TITLES.has(section.title.toLowerCase()))
+      .map((section) => ({
+        id: section.id,
+        title: section.title,
+        children: section.children.map((child) => ({ id: child.id, title: child.title })),
+      }));
+    return {
+      slug: summary.slug,
+      repoPath: summary.repoPath,
+      title: summary.title,
+      description: summary.description,
+      href: summary.href,
+      subfolder: summary.subfolder,
+      tone: summary.tone,
+      monogram: summary.monogram,
+      category: summary.category,
+      categoryLabel: summary.categoryLabel,
+      sectionCount: summary.sectionCount,
+      conceptCount: summary.conceptCount,
+      minutes: summary.minutes,
+      sections,
+    };
+  });
+}
+
+/** Featured H3/H2 concept links for a tool card on the homepage. */
+export function getFeaturedConcepts(folder: string, limit = 5): { title: string; href: string }[] {
+  const modules = getToolModules(folder);
+  const picked: { title: string; href: string }[] = [];
+  const seen = new Set<string>();
+  for (const mod of modules) {
+    for (const sec of mod.sections) {
+      for (const child of sec.children) {
+        if (seen.has(child.title)) continue;
+        seen.add(child.title);
+        picked.push({ title: child.title, href: `${mod.href}#${child.id}` });
+        if (picked.length >= limit) return picked;
+      }
+    }
+  }
+  for (const mod of modules) {
+    for (const sec of mod.sections) {
+      if (seen.has(sec.title)) continue;
+      seen.add(sec.title);
+      picked.push({ title: sec.title, href: `${mod.href}#${sec.id}` });
+      if (picked.length >= limit) return picked;
+    }
+  }
+  return picked;
+}
+
 export function getTool(folder: string): ToolView | null {
   return getTools().find((tool) => tool.folder === folder) ?? null;
 }
@@ -302,28 +398,37 @@ export function getNotebook(slug: string): NotebookDetail | null {
   };
 }
 
-/** Notebooks and their sections, for the command palette. */
+/** Notebooks, sections (H2), and concepts (H3), for the command palette and /search/. */
 export function getSearchEntries(): SearchEntry[] {
   const { details } = load();
   return getNotebookList().flatMap((notebook) => {
     const shared = {
       repoPath: notebook.repoPath,
       notebookTitle: notebook.title,
+      toolFolder: notebook.toolFolder,
       toolLabel: notebook.toolLabel,
       tone: notebook.tone,
       monogram: notebook.monogram,
-      colabHref: notebook.colabHref,
     };
     const sections = details.get(notebook.slug)?.sections ?? [];
     return [
       { ...shared, kind: "notebook" as const, title: notebook.title, snippet: notebook.description, href: notebook.href },
-      ...sections.map((section) => ({
-        ...shared,
-        kind: "section" as const,
-        title: section.title,
-        snippet: section.snippet,
-        href: `${notebook.href}#${section.id}`,
-      })),
+      ...sections.flatMap((section) => [
+        {
+          ...shared,
+          kind: "section" as const,
+          title: section.title,
+          snippet: truncateAtWord(section.snippet, 90),
+          href: `${notebook.href}#${section.id}`,
+        },
+        ...section.children.map((child) => ({
+          ...shared,
+          kind: "concept" as const,
+          title: child.title,
+          snippet: truncateAtWord(child.snippet, 90),
+          href: `${notebook.href}#${child.id}`,
+        })),
+      ]),
     ];
   });
 }

@@ -5,6 +5,7 @@ const SOURCE: RawNotebook = {
   cells: [
     { id: "t", cell_type: "markdown", source: "# Demo\n\nIntro paragraph long enough to count." },
     { id: "s", cell_type: "code", source: "# Setup: installs packages\nprint('ready')" },
+    { id: "f", cell_type: "code", source: "# Fixture: sample orders\norders = [1, 2]" },
     { id: "a", cell_type: "code", source: "print('hello')" },
     { id: "b", cell_type: "code", source: "1 + 1" },
     { id: "c", cell_type: "code", source: "x = 1" },
@@ -49,6 +50,7 @@ describe("attachOutputs", () => {
   const executed: RawNotebook = {
     cells: [
       { id: "s", cell_type: "code", source: "# Setup: installs packages\nprint('ready')", outputs: [{ output_type: "stream", text: "ready\n" }] },
+      { id: "f", cell_type: "code", source: "# Fixture: sample orders\norders = [1, 2]", outputs: [{ output_type: "stream", name: "stdout", text: "loaded 2\n" }] },
       { id: "a", cell_type: "code", source: "print('hello')", outputs: [{ output_type: "stream", name: "stdout", text: "hello\n" }] },
       { id: "b", cell_type: "code", source: "1 + 2", outputs: [{ output_type: "execute_result", data: { "text/plain": "3" } }] },
     ],
@@ -64,8 +66,9 @@ describe("attachOutputs", () => {
     expect(byId.b).toEqual([]);
   });
 
-  it("never shows setup output, and leaves cells missing from the run empty", () => {
+  it("never shows setup output, preserves fixture output, and leaves missing cells empty", () => {
     expect(byId.s).toEqual([]);
+    expect(byId.f).toEqual([{ type: "text", stream: "stdout", text: "loaded 2\n" }]);
     expect(byId.c).toEqual([]);
   });
 

@@ -31,16 +31,30 @@ function Marked({ text, query }: { text: string; query: string }) {
 /** Full search results: matching notebooks as catalog rows, then matching sections. */
 export function SearchView({ notebooks, initialEntries }: { notebooks: NotebookSummary[]; initialEntries: SearchEntry[] }) {
   const query = useUrlParam("q");
+  const toolParam = useUrlParam("tool") || "all";
   const trimmed = query.trim();
   const inputRef = useRef<HTMLInputElement>(null);
   const { entries, failed } = useSearchIndex(true, initialEntries);
 
   useEffect(() => inputRef.current?.focus(), []);
 
-  const matched = useMemo(() => (trimmed ? matchNotebooks(notebooks, trimmed) : notebooks), [notebooks, trimmed]);
+  const toolOptions = useMemo(() => {
+    const seen = new Map<string, string>();
+    for (const notebook of notebooks) if (!seen.has(notebook.toolFolder)) seen.set(notebook.toolFolder, notebook.toolLabel);
+    return [...seen.entries()].sort((a, b) => a[1].localeCompare(b[1]));
+  }, [notebooks]);
+
+  const scopedNotebooks = useMemo(
+    () => (toolParam === "all" ? notebooks : notebooks.filter((notebook) => notebook.toolFolder === toolParam)),
+    [notebooks, toolParam],
+  );
+  const matched = useMemo(() => (trimmed ? matchNotebooks(scopedNotebooks, trimmed) : scopedNotebooks), [scopedNotebooks, trimmed]);
   const sections = useMemo(
-    () => (trimmed && entries ? searchEntries(entries, trimmed, { notebooks: 0, sections: SECTION_LIMIT }).sections : []),
-    [entries, trimmed],
+    () =>
+      trimmed && entries
+        ? searchEntries(entries, trimmed, { notebooks: 0, sections: SECTION_LIMIT }, { toolFolder: toolParam }).sections
+        : [],
+    [entries, trimmed, toolParam],
   );
 
   return (
@@ -56,18 +70,33 @@ export function SearchView({ notebooks, initialEntries }: { notebooks: NotebookS
         </div>
       </section>
 
-      <label className="search-trigger search-field">
-        <MagnifyingGlass size={16} aria-hidden />
-        <input
-          ref={inputRef}
-          type="search"
-          value={query}
-          onChange={(event) => setUrlParam("q", event.target.value)}
-          placeholder="Try window functions, partition, kafka…"
-          aria-label="Search notebooks and sections"
-          autoComplete="off"
-        />
-      </label>
+      <div className="search-controls">
+        <label className="search-trigger search-field">
+          <MagnifyingGlass size={16} aria-hidden />
+          <input
+            ref={inputRef}
+            type="search"
+            value={query}
+            onChange={(event) => setUrlParam("q", event.target.value)}
+            placeholder="Try materialized views, window functions, partition, kafka…"
+            aria-label="Search notebooks and concepts"
+            autoComplete="off"
+          />
+        </label>
+        <select
+          className="scope search-tool-filter"
+          aria-label="Filter by technology"
+          value={toolParam}
+          onChange={(event) => setUrlParam("tool", event.target.value === "all" ? "" : event.target.value)}
+        >
+          <option value="all">All technologies</option>
+          {toolOptions.map(([folder, label]) => (
+            <option key={folder} value={folder}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </div>
 
       <div className="section-head">
         <h2>Notebooks</h2>

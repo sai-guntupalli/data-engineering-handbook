@@ -1,27 +1,28 @@
 import { describe, expect, it } from "vitest";
 import { highlightParts, matchNotebooks, searchEntries, type SearchEntry } from "../lib/search";
 
-function entry(kind: SearchEntry["kind"], title: string, snippet = "", notebookTitle = title): SearchEntry {
+function entry(kind: SearchEntry["kind"], title: string, snippet = "", notebookTitle = title, toolLabel = "Data Engineering", toolFolder = "concepts"): SearchEntry {
   return {
     kind,
-    repoPath: `notebooks/topics/tool/${notebookTitle.toLowerCase()}.ipynb`,
+    repoPath: `notebooks/topics/${toolFolder}/${notebookTitle.toLowerCase()}.ipynb`,
     title,
     notebookTitle,
-    toolLabel: "Data Engineering",
+    toolFolder,
+    toolLabel,
     tone: "core",
     monogram: "XX",
     snippet,
     href: "/notebooks/x/",
-    colabHref: "https://colab.example",
   };
 }
 
 const ENTRIES = [
-  entry("notebook", "Spark Tuning", "AQE, skew and partition sizing"),
-  entry("notebook", "PySpark", "Lazy evaluation and shuffles"),
-  entry("section", "Partition pruning in Spark SQL", "Skip directories that cannot match.", "PySpark"),
-  entry("section", "Hidden partitioning", "Partition transforms live in metadata.", "Apache Iceberg"),
-  entry("section", "Joins", "Combine rows from two tables.", "SQL"),
+  entry("notebook", "Spark Tuning", "AQE, skew and partition sizing", "Spark Tuning", "PySpark", "pyspark"),
+  entry("notebook", "PySpark", "Lazy evaluation and shuffles", "PySpark", "PySpark", "pyspark"),
+  entry("section", "Partition pruning in Spark SQL", "Skip directories that cannot match.", "PySpark", "PySpark", "pyspark"),
+  entry("concept", "Zero-Copy Cloning", "Metadata pointer copy.", "Snowflake 7", "Snowflake", "snowflake"),
+  entry("section", "Hidden partitioning", "Partition transforms live in metadata.", "Apache Iceberg", "Apache Iceberg", "iceberg"),
+  entry("section", "Joins", "Combine rows from two tables.", "SQL", "SQL", "sql"),
 ];
 
 describe("searchEntries", () => {
@@ -50,6 +51,14 @@ describe("searchEntries", () => {
 
   it("caps each list", () => {
     expect(searchEntries(ENTRIES, "partition", { notebooks: 5, sections: 1 }).sections).toHaveLength(1);
+  });
+
+  it("includes H3 concepts, normalizes hyphens, and filters by toolFolder", () => {
+    const hits = searchEntries(ENTRIES, "zero copy", { notebooks: 5, sections: 5 });
+    expect(hits.sections.map((r) => r.title)).toEqual(["Zero-Copy Cloning"]);
+
+    const sfOnly = searchEntries(ENTRIES, "partition", { notebooks: 5, sections: 5 }, { toolFolder: "pyspark" });
+    expect(sfOnly.sections.map((r) => r.title)).toEqual(["Partition pruning in Spark SQL"]);
   });
 });
 

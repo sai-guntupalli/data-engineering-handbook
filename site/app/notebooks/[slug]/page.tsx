@@ -18,7 +18,7 @@ import { AppShell } from "@/components/AppShell";
 import { CopyCodeButton, CopyLinkButton, MarkDonePanel } from "@/components/ReaderControls";
 import { EndSentinel, ReaderToc } from "@/components/ReaderToc";
 import { StarButton } from "@/components/StarButton";
-import type { CellOutput, ParsedCell } from "@/lib/notebook-parse";
+import type { CellOutput, ParsedCell, Section } from "@/lib/notebook-parse";
 import { codeLabel } from "@/lib/notebook-parse";
 import { getNotebook, getNotebookSlugs, getTool, type NotebookDetail } from "@/lib/notebooks";
 import { RETIRED_BY_SLUG, RETIRED_NOTEBOOKS, type RetiredNotebook } from "@/lib/retired";
@@ -96,6 +96,12 @@ function CellOutputs({ cell, number }: { cell: ParsedCell; number: number }) {
   );
 }
 
+function isEarlySampleBoilerplate(cell: ParsedCell): boolean {
+  if (cell.kind !== "code" || cell.index > 4) return false;
+  const lines = cell.source.split("\n").length;
+  return lines >= 20 && /(?:duckdb\.connect|SparkSession\.builder|CREATE\s+(?:OR\s+REPLACE\s+)?(?:TEMP\s+VIEW|TABLE))/i.test(cell.source);
+}
+
 function CodeCell({ cell, number }: { cell: ParsedCell; number: number }) {
   const lines = cell.source.replace(/\n+$/, "").split("\n").length;
   const gutter = Array.from({ length: lines }, (_, index) => index + 1).join("\n");
@@ -118,6 +124,19 @@ function CodeCell({ cell, number }: { cell: ParsedCell; number: number }) {
           Setup cell: installs this notebook&apos;s packages in Colab
         </summary>
         {body}
+      </details>
+    );
+  }
+
+  if (cell.kind === "fixture" || isEarlySampleBoilerplate(cell)) {
+    return (
+      <details className="setup-cell cell" id={`cell-${cell.index}`}>
+        <summary>
+          <Package size={15} aria-hidden />
+          Sample data &amp; session setup ({lines} lines) — click to expand
+        </summary>
+        {body}
+        <CellOutputs cell={cell} number={number} />
       </details>
     );
   }
@@ -160,8 +179,41 @@ function CodeCell({ cell, number }: { cell: ParsedCell; number: number }) {
   );
 }
 
-function CellMap({ cells, checks, solutions }: { cells: ParsedCell[]; checks: number; solutions: number }) {
+function CellMap({
+  cells,
+  sections,
+  checks,
+  solutions,
+}: {
+  cells: ParsedCell[];
+  sections: Section[];
+  checks: number;
+  solutions: number;
+}) {
   const shown = cells.filter((cell) => cell.kind !== "setup");
+  if (shown.length > 75 && sections.length > 0) {
+    return (
+      <section className="panel cellmap" aria-labelledby="cellmap-title">
+        <div className="cellmap-head">
+          <strong id="cellmap-title">
+            {sections.length} sections ({shown.length} cells{solutions > 0 ? `, ${solutions} hidden solutions` : ""})
+          </strong>
+          <span>Each bar jumps to its section</span>
+        </div>
+        <nav className="ticks" aria-label="Sections">
+          {sections.map((section) => (
+            <a
+              key={section.id}
+              href={`#${section.id}`}
+              className="t-code"
+              aria-label={section.title}
+              title={section.title}
+            />
+          ))}
+        </nav>
+      </section>
+    );
+  }
   const label = (cell: ParsedCell) =>
     cell.kind === "check"
       ? "self-check"
@@ -240,12 +292,13 @@ export default async function NotebookPage({ params }: Params) {
   if (!notebook) notFound();
 
   const toolHref = `/tools/${notebook.toolFolder}/`;
-  const tocSections = notebook.sections.map(({ id, title }) => ({ id, title }));
+  const tocSections = notebook.sections.map(({ id, title, children }) => ({ id, title, children }));
   const legacy = getTool(notebook.toolFolder)?.legacy;
 
   return (
     <AppShell
       tool={notebook.toolFolder}
+      currentSlug={notebook.slug}
       crumbs={[
         { label: "Library", href: "/" },
         { label: notebook.toolLabel, href: toolHref },
@@ -295,7 +348,7 @@ export default async function NotebookPage({ params }: Params) {
             </p>
           </header>
 
-          <CellMap cells={notebook.cells} checks={notebook.checks} solutions={notebook.solutions} />
+          <CellMap cells={notebook.cells} sections={notebook.sections} checks={notebook.checks} solutions={notebook.solutions} />
 
           <div className="notebook-body">
             {renderCells(notebook).map(({ cell, html, number }) =>
