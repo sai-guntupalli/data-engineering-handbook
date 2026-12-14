@@ -82,6 +82,21 @@ export const LEARNING_PATH: PathStage[] = [
     purpose: "Where data lives, and how it gets there: the databases pipelines read, the files and tables they write, and the ingestion that loads them.",
     steps: [
       { id: "databases", label: "Databases", toolHref: "/tools/postgres/", slugs: ["postgres-reference-01-source-database-patterns", "duckdb-reference-01-embedded-analytics"] },
+      {
+        id: "snowflake",
+        label: "Snowflake",
+        toolHref: "/tools/snowflake/",
+        slugs: series("snowflake-", [
+          "00-start-here",
+          "01-architecture-and-warehouses",
+          "02-tables-storage-and-views",
+          "03-loading-and-lakehouse",
+          "04-sql-and-semi-structured",
+          "05-pipelines-and-cortex-ai",
+          "06-performance-and-cost",
+          "07-governance-and-sharing",
+        ]),
+      },
       { id: "parquet", label: "Parquet", toolHref: "/tools/parquet/", slugs: ["parquet-00-start-here", "parquet-practice-01-drills", "parquet-reference-01-file-format-and-performance"] },
       {
         id: "table-formats",
@@ -203,6 +218,7 @@ export const LEARNING_PATH: PathStage[] = [
       },
       { id: "sql-drills", label: "SQL interview drills", toolHref: "/tools/sql/", slugs: ["sql-13-interview-drills", "sql-14-interview-concepts"] },
       { id: "pyspark-interview", label: "PySpark interview", toolHref: "/tools/pyspark/", slugs: ["pyspark-15-interview-concepts", "pyspark-coding-challenges"] },
+      { id: "snowflake-interview", label: "Snowflake interview lab", toolHref: "/tools/snowflake/", slugs: ["snowflake-08-interview-lab"] },
       { id: "question-bank", label: "Question bank", toolHref: "/tools/interview-questions/", slugs: ["interview-question-bank"] },
     ],
   },
