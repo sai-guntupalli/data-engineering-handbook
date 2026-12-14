@@ -14,7 +14,7 @@ const END_SENTINEL_ID = "notebook-end";
 /** A fast scroll can pass two short sections in one frame; a bigger jump is a link, not reading. */
 const MAX_SCROLL_STEP = 2;
 
-type TocSection = Pick<Section, "id" | "title">;
+type TocSection = Pick<Section, "id" | "title" | "children">;
 
 /**
  * Tracks reading as the page scrolls: a section is read once the reader scrolls
@@ -101,6 +101,15 @@ export function ReaderToc({
               <a href={`#${section.id}`} aria-current={index === current ? "true" : undefined}>
                 {section.title}
               </a>
+              {section.children.length > 0 ? (
+                <ul className="toc-sub">
+                  {section.children.map((child) => (
+                    <li key={child.id}>
+                      <a href={`#${child.id}`}>{child.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </li>
           ))}
         </ol>
@@ -124,6 +133,15 @@ export function ReaderToc({
                   </span>
                   {section.title}
                 </a>
+                {section.children.length > 0 ? (
+                  <ul className="toc-sub">
+                    {section.children.map((child) => (
+                      <li key={child.id}>
+                        <a href={`#${child.id}`}>{child.title}</a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </li>
             ))}
           </ol>

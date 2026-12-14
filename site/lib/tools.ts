@@ -149,6 +149,83 @@ export const TOOLS: Tool[] = [
 
 export const TOOLS_BY_FOLDER = new Map(TOOLS.map((tool) => [tool.folder, tool]));
 
+export type PillarId = "languages-engines" | "warehouses-storage" | "pipelines-modeling" | "ai-cloud";
+
+export const PILLARS: { id: PillarId; label: string; description: string }[] = [
+  {
+    id: "languages-engines",
+    label: "Languages & Engines",
+    description: "Python, SQL, PySpark, DuckDB, DataFrames and Scala.",
+  },
+  {
+    id: "warehouses-storage",
+    label: "Warehouses & Storage",
+    description: "Snowflake, BigQuery, Redshift, lakehouse formats and databases.",
+  },
+  {
+    id: "pipelines-modeling",
+    label: "Pipelines, Modeling & BI",
+    description: "Data modeling, dbt, Airflow, Kafka, Flink, ingestion, BI and core concepts.",
+  },
+  {
+    id: "ai-cloud",
+    label: "AI & Cloud Platforms",
+    description: "LLMs & AI engineering, AWS, GCP, Azure, Databricks and containers.",
+  },
+];
+
+const FOLDER_TO_PILLAR: Record<string, PillarId> = {
+  python: "languages-engines",
+  sql: "languages-engines",
+  pyspark: "languages-engines",
+  duckdb: "languages-engines",
+  dataframes: "languages-engines",
+  scala: "languages-engines",
+  snowflake: "warehouses-storage",
+  bigquery: "warehouses-storage",
+  redshift: "warehouses-storage",
+  clickhouse: "warehouses-storage",
+  trino: "warehouses-storage",
+  hive: "warehouses-storage",
+  delta: "warehouses-storage",
+  iceberg: "warehouses-storage",
+  hudi: "warehouses-storage",
+  parquet: "warehouses-storage",
+  avro: "warehouses-storage",
+  postgres: "warehouses-storage",
+  dynamodb: "warehouses-storage",
+  mongodb: "warehouses-storage",
+  cassandra: "warehouses-storage",
+  bigtable: "warehouses-storage",
+  redis: "warehouses-storage",
+  elasticsearch: "warehouses-storage",
+  "data-modeling": "pipelines-modeling",
+  dbt: "pipelines-modeling",
+  airflow: "pipelines-modeling",
+  kafka: "pipelines-modeling",
+  flink: "pipelines-modeling",
+  ingestion: "pipelines-modeling",
+  nifi: "pipelines-modeling",
+  concepts: "pipelines-modeling",
+  "interview-questions": "pipelines-modeling",
+  looker: "pipelines-modeling",
+  superset: "pipelines-modeling",
+  tableau: "pipelines-modeling",
+  llm: "ai-cloud",
+  aws: "ai-cloud",
+  gcp: "ai-cloud",
+  azure: "ai-cloud",
+  databricks: "ai-cloud",
+  docker: "ai-cloud",
+  kubernetes: "ai-cloud",
+};
+
+/** Maps each tool onto one of the 4 UI Pillars or "legacy-archive" when retired. */
+export function pillarOf(tool: Pick<Tool, "folder" | "legacy">): PillarId | "legacy-archive" {
+  if (tool.legacy) return "legacy-archive";
+  return FOLDER_TO_PILLAR[tool.folder] ?? "pipelines-modeling";
+}
+
 /** URL-safe id for a label or heading, e.g. "Data Engineering" -> "data-engineering". */
 export function anchorFor(label: string) {
   return label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");

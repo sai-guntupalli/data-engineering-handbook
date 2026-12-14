@@ -2,13 +2,21 @@
 
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
-import { CaretRight, Star } from "@phosphor-icons/react";
+import { ArrowLeft, CaretRight, Star } from "@phosphor-icons/react";
 import { SIDEBAR_GROUPS_KEY, isGroupExpanded, parseGroupState, toolStarKey, type GroupState } from "@/lib/sidebar";
 import { toneStyle } from "@/lib/tone";
 import { toggleStar, useStarred } from "./starred";
 
 export type SidebarTool = { folder: string; label: string; href: string; tone: string; count: number };
 export type SidebarCategory = { id: string; label: string; tools: SidebarTool[] };
+export type SidebarModuleConcept = { id: string; title: string };
+export type SidebarModuleSection = { id: string; title: string; children: SidebarModuleConcept[] };
+export type SidebarActiveTool = {
+  folder: string;
+  label: string;
+  href: string;
+  modules: { slug: string; title: string; href: string; sections: SidebarModuleSection[] }[];
+};
 
 const GROUPS_EVENT = "de-handbook:sidebargroupschange";
 const EMPTY_STATE: GroupState = {};
@@ -75,14 +83,74 @@ function ToolRow({ tool, starred, current }: { tool: SidebarTool; starred: boole
 }
 
 /**
- * Tools in the sidebar: starred tools first, then one collapsible group per category.
- * Groups remember their state in this browser. On narrow screens and in the icon rail
- * every tool shows, because there is no room for group headers.
+ * Tools in the sidebar:
+ * - Inside a specific technology (`activeTool` provided): shows a contextual module & concept tree
+ *   so the reader can jump directly between any concept across modules in one click.
+ * - Outside a technology: shows starred tools, the 4 Domain Pillars, and a collapsed Legacy Archive.
  */
-export function SidebarTools({ categories, currentTool }: { categories: SidebarCategory[]; currentTool?: string }) {
+export function SidebarTools({
+  categories,
+  legacyTools,
+  currentTool,
+  activeTool,
+  currentSlug,
+}: {
+  categories: SidebarCategory[];
+  legacyTools: SidebarTool[];
+  currentTool?: string;
+  activeTool?: SidebarActiveTool;
+  currentSlug?: string;
+}) {
   const starred = useStarred();
   const groups = useSyncExternalStore(subscribeGroups, getGroupsSnapshot, () => EMPTY_STATE);
-  const starredTools = categories.flatMap((category) => category.tools).filter((tool) => starred.has(toolStarKey(tool.folder)));
+
+  if (activeTool) {
+    return (
+      <div className="sidebar-tech-tree">
+        <Link className="nav-link nav-back" href="/">
+          <ArrowLeft size={14} aria-hidden />
+          <span className="nav-text">All technologies</span>
+        </Link>
+        <Link className="sidebar-tech-head" href={activeTool.href} aria-current={!currentSlug ? "page" : undefined}>
+          <strong>{activeTool.label}</strong>
+          <small>{activeTool.modules.length} {activeTool.modules.length === 1 ? "notebook" : "notebooks"}</small>
+        </Link>
+        <div className="sidebar-modules">
+          {activeTool.modules.map((mod, idx) => {
+            const isCurrent = mod.slug === currentSlug;
+            const openByDefault = isCurrent || (!currentSlug && idx === 0);
+            const concepts = mod.sections.flatMap((section) =>
+              section.children.length > 0
+                ? section.children.map((child) => ({ id: child.id, title: child.title }))
+                : [{ id: section.id, title: section.title }],
+            );
+            return (
+              <details key={mod.slug} className="sidebar-mod" open={openByDefault}>
+                <summary className={isCurrent ? "is-current" : undefined}>
+                  <CaretRight size={11} weight="bold" className="nav-caret" aria-hidden />
+                  <Link href={mod.href} className="sidebar-mod-link" aria-current={isCurrent ? "page" : undefined}>
+                    {mod.title}
+                  </Link>
+                </summary>
+                {concepts.length > 0 ? (
+                  <ul className="sidebar-concepts">
+                    {concepts.map((concept) => (
+                      <li key={`${mod.slug}-${concept.id}`}>
+                        <Link href={`${mod.href}#${concept.id}`}>{concept.title}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </details>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  const allTools = [...categories.flatMap((category) => category.tools), ...legacyTools];
+  const starredTools = allTools.filter((tool) => starred.has(toolStarKey(tool.folder)));
 
   return (
     <>
@@ -125,6 +193,37 @@ export function SidebarTools({ categories, currentTool }: { categories: SidebarC
           </div>
         );
       })}
+
+      {legacyTools.length > 0 ? (
+        <div className="nav-group" data-expanded={isGroupExpanded(groups, "legacy-archive", legacyTools.map((t) => t.folder), currentTool)}>
+          <button
+            type="button"
+            className="nav-group-toggle"
+            aria-expanded={isGroupExpanded(groups, "legacy-archive", legacyTools.map((t) => t.folder), currentTool)}
+            aria-controls="nav-group-legacy-archive"
+            onClick={() =>
+              setGroupExpanded(
+                "legacy-archive",
+                !isGroupExpanded(groups, "legacy-archive", legacyTools.map((t) => t.folder), currentTool),
+              )
+            }
+          >
+            <CaretRight size={11} weight="bold" className="nav-caret" aria-hidden />
+            <span>Legacy Archive</span>
+            <span className="nav-group-count">{legacyTools.length}</span>
+          </button>
+          <div className="nav-group-items" id="nav-group-legacy-archive">
+            {legacyTools.map((tool) => (
+              <ToolRow
+                key={tool.folder}
+                tool={tool}
+                starred={starred.has(toolStarKey(tool.folder))}
+                current={tool.folder === currentTool}
+              />
+            ))}
+          </div>
+        </div>
+      ) : null}
     </>
   );
 }

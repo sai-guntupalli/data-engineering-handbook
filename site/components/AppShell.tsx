@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { CaretRight, GithubLogo, SquaresFour, Star } from "@phosphor-icons/react/dist/ssr";
-import { getToolCategories } from "@/lib/notebooks";
+import { CaretRight, Flask, GithubLogo, SquaresFour, Star } from "@phosphor-icons/react/dist/ssr";
+import { getPillarViews, getTool, getToolModules } from "@/lib/notebooks";
 import { authorHref, authorName, licenseName, repositoryHref } from "@/lib/site";
 import { SearchTrigger, SidebarSearchButton } from "./palette";
-import { SidebarTools } from "./SidebarTools";
+import { SidebarTools, type SidebarActiveTool } from "./SidebarTools";
 import { SidebarToggle } from "./panels";
 import { ThemeToggle } from "./theme";
 
@@ -32,17 +32,37 @@ export function AppShell({
   crumbs,
   current,
   tool,
+  currentSlug,
   children,
 }: {
   crumbs: Crumb[];
   /** Which primary nav item is the current page. */
-  current?: "library" | "starred";
-  /** Folder of the tool this page belongs to; its sidebar group opens and its link is marked current. */
+  current?: "library" | "interview" | "starred";
+  /** Folder of the tool this page belongs to; switches sidebar to contextual module/concept mode. */
   tool?: string;
+  /** Slug of the current notebook when inside a reader page. */
+  currentSlug?: string;
   children: ReactNode;
 }) {
-  const categories = getToolCategories();
-  const total = categories.reduce((sum, category) => sum + category.tools.reduce((n, tool) => n + tool.notebooks.length, 0), 0);
+  const { pillars, legacy } = getPillarViews();
+  const total =
+    pillars.reduce((sum, p) => sum + p.tools.reduce((n, t) => n + t.notebooks.length, 0), 0) +
+    legacy.reduce((n, t) => n + t.notebooks.length, 0);
+
+  const toolView = tool ? getTool(tool) : null;
+  const activeTool: SidebarActiveTool | undefined = toolView
+    ? {
+        folder: toolView.folder,
+        label: toolView.label,
+        href: toolView.href,
+        modules: getToolModules(toolView.folder).map((m) => ({
+          slug: m.slug,
+          title: m.title,
+          href: m.href,
+          sections: m.sections,
+        })),
+      }
+    : undefined;
 
   return (
     <div className="app">
@@ -66,6 +86,15 @@ export function AppShell({
         </Link>
         <Link
           className="nav-link"
+          data-tip="Interview Arena"
+          href="/interview/"
+          aria-current={current === "interview" ? "page" : undefined}
+        >
+          <Flask size={16} aria-hidden />
+          <span className="nav-text">Interview Arena</span>
+        </Link>
+        <Link
+          className="nav-link"
           data-tip="Starred"
           href="/starred/"
           aria-current={current === "starred" ? "page" : undefined}
@@ -75,19 +104,28 @@ export function AppShell({
         </Link>
         <SidebarSearchButton />
 
-        <div className="nav-label">Topics</div>
+        <div className="nav-label">{activeTool ? "In this topic" : "Pillars"}</div>
         <SidebarTools
           currentTool={tool}
-          categories={categories.map((category) => ({
-            id: category.id,
-            label: category.label,
-            tools: category.tools.map((entry) => ({
+          currentSlug={currentSlug}
+          activeTool={activeTool}
+          categories={pillars.map((pillar) => ({
+            id: pillar.id,
+            label: pillar.label,
+            tools: pillar.tools.map((entry) => ({
               folder: entry.folder,
               label: entry.label,
               href: entry.href,
               tone: entry.tone,
               count: entry.notebooks.length,
             })),
+          }))}
+          legacyTools={legacy.map((entry) => ({
+            folder: entry.folder,
+            label: entry.label,
+            href: entry.href,
+            tone: entry.tone,
+            count: entry.notebooks.length,
           }))}
         />
 
