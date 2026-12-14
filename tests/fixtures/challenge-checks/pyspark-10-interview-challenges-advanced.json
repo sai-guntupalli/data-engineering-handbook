@@ -1,0 +1,426 @@
+{
+ "notebook": "notebooks/topics/pyspark/pyspark-10-interview-challenges-advanced.ipynb",
+ "solutions": {
+  "9d234441": {
+   "fingerprint": "6d36bff29254cb0f3f4b600aac7e836ca25cb48e74fcb5ab71e23aa0e07ea96c",
+   "blocks": [
+    {
+     "after_statement": 3,
+     "source": "assert sorted(tuple(r) for r in report.collect()) == sorted([\n    (\"ALL\", \"ALL\", \"grand_total\", 460.0),\n    (\"EU\", \"ALL\", \"region_total\", 220.0),\n    (\"EU\", \"DE\", \"country\", 150.0),\n    (\"EU\", \"FR\", \"country\", 70.0),\n    (\"US\", \"ALL\", \"region_total\", 240.0),\n    (\"US\", \"US\", \"country\", 240.0),\n])"
+    }
+   ]
+  },
+  "666f2692": {
+   "fingerprint": "853ddf0733d55af49d103cc7d0bd39f359804ca361737e3ece6af660869e7061",
+   "blocks": [
+    {
+     "after_statement": 1,
+     "source": "assert winning_keys.groupBy(\"customer_id\").count().filter(F.col(\"count\") > 1).count() == 0"
+    },
+    {
+     "after_statement": 3,
+     "source": "rows = {r[\"customer_id\"]: r for r in latest_customers.collect()}"
+    },
+    {
+     "after_statement": 3,
+     "source": "assert latest_customers.count() == 3"
+    },
+    {
+     "after_statement": 3,
+     "source": "assert rows[\"c1\"][\"ingest_id\"] == 11 and rows[\"c1\"][\"email\"] == \"ava@example.com\""
+    },
+    {
+     "after_statement": 3,
+     "source": "assert rows[\"c2\"][\"email\"] is None                 # null email is kept, not dropped"
+    },
+    {
+     "after_statement": 3,
+     "source": "assert rows[\"c3\"][\"ingest_id\"] == 30"
+    },
+    {
+     "after_statement": 3,
+     "source": "duplicate_winners = latest_customers.groupBy(\"customer_id\").count().filter(F.col(\"count\") > 1)"
+    },
+    {
+     "after_statement": 3,
+     "source": "assert duplicate_winners.count() == 0"
+    }
+   ]
+  },
+  "789b1da0": {
+   "fingerprint": "4a447422debe39cdbb2066b9d2b9e921ad5ad37832afc8d7b1639fb52a2f4483",
+   "blocks": [
+    {
+     "after_statement": 2,
+     "source": "assert [tuple(r) for r in result.collect()] == [('east', 120)]"
+    }
+   ]
+  },
+  "c2882fdc": {
+   "fingerprint": "252fbc26d28d2427836f0cc825b0b286bce3f4de7bf77333fc0192d23aae4be5",
+   "blocks": [
+    {
+     "after_statement": 2,
+     "source": "assert [tuple(r) for r in result.orderBy('department', 'rank').collect()] == [('A', 1, 100, 1), ('A', 2, 100, 2), ('B', 4, 90, 1)]"
+    }
+   ]
+  },
+  "0fa36c62": {
+   "fingerprint": "f5fe6c046497cde350a346d88f425082696bd5feda1e75991d496fdf71514e26",
+   "blocks": [
+    {
+     "after_statement": 2,
+     "source": "assert [tuple(r) for r in result.orderBy('account', 'tx_id').collect()] == [('a', 1, 5), ('a', 2, 5), ('a', 3, 12), ('b', 4, 2)]"
+    }
+   ]
+  },
+  "cf311f3d": {
+   "fingerprint": "5793c5b4a4ea31116ca7bceb9c6ea6fb14489c671c92887b1911a58e3db53301",
+   "blocks": [
+    {
+     "after_statement": 1,
+     "source": "assert [tuple(r) for r in result.orderBy('id').collect()] == [(1, 10, None), (2, 20, 'web')]"
+    }
+   ]
+  },
+  "d8338628": {
+   "fingerprint": "64933f77a2a86ae8152b807bf23a0928df60f716f9566157b5d314f2fea3dc1b",
+   "blocks": [
+    {
+     "after_statement": 5,
+     "source": "assert result.count() == 4"
+    },
+    {
+     "after_statement": 5,
+     "source": "assert [str(r.sale_date) for r in result.where('is_filled').collect()] == ['2026-01-02']"
+    },
+    {
+     "after_statement": 5,
+     "source": "assert result.agg(F.sum('revenue')).first()[0] == 220.0"
+    }
+   ]
+  },
+  "fa7a3637": {
+   "fingerprint": "056b0ae5e610ef7adb8bfbf580a98eb15dcfe5bd0e8f33e6f81a477cc6eb14a1",
+   "blocks": [
+    {
+     "after_statement": 2,
+     "source": "assert {r.region: (r.median_minutes, r.p90_minutes) for r in result.collect()} == {'north': (25.0, 40), 'south': (15.0, 100)}"
+    }
+   ]
+  },
+  "450f89bd": {
+   "fingerprint": "b81bdde23d98b17396363eeb04ec80e78724590b26bf9fa009a190b128620263",
+   "blocks": [
+    {
+     "after_statement": 5,
+     "source": "assert result.count() == webhooks.count()  # no event lost or multiplied"
+    },
+    {
+     "after_statement": 5,
+     "source": "assert [r.event_id for r in result.where('not is_valid').collect()] == ['w4']"
+    }
+   ]
+  },
+  "9b4efd8e": {
+   "fingerprint": "42100b097ed9dc7cf772e53996e6ad78d7ccceaeafa8c282066f493f2792c3ff",
+   "blocks": [
+    {
+     "after_statement": 5,
+     "source": "assert [tuple(r) for r in priced.collect()] == [\n    (1, 30.0, \"basic\", \"SPRING10\"),\n    (2, 50.0, \"plus\", \"SPRING10\"),\n    (3, 250.0, \"pro\", \"SUMMER15\"),\n    (4, 120.0, \"plus\", \"SUMMER15\"),\n    (5, 10.0, \"basic\", None),\n]"
+    },
+    {
+     "after_statement": 5,
+     "source": "assert priced.count() == orders_nq.count()"
+    }
+   ]
+  },
+  "82b5e803": {
+   "fingerprint": "9e53c12467d68d0f8674aaca9fc1fe80f26b23e98a28c004cd12b77c39c819b7",
+   "blocks": [
+    {
+     "after_statement": 4,
+     "source": "assert all(r.naive_last == r.price for r in naive_last.collect())  # the default frame stops at the current row"
+    },
+    {
+     "after_statement": 6,
+     "source": "assert [\n    (r.sku, str(r.effective_on), r.price, r.first_price, r.last_price, r.pct_vs_first) for r in result.collect()\n] == [\n    (\"sku1\", \"2026-01-01\", 10.0, 10.0, 9.0, 0.0),\n    (\"sku1\", \"2026-02-01\", 12.0, 10.0, 9.0, 20.0),\n    (\"sku1\", \"2026-03-01\", 9.0, 10.0, 9.0, -10.0),\n    (\"sku2\", \"2026-01-15\", 5.0, 5.0, 6.0, 0.0),\n    (\"sku2\", \"2026-04-01\", 6.0, 5.0, 6.0, 20.0),\n]"
+    }
+   ]
+  },
+  "2111ad80": {
+   "fingerprint": "88d340ab62bb9cb8cb9270ef4b40fba27c02e35d582deebbcec1e28c28624ff7",
+   "blocks": [
+    {
+     "after_statement": 6,
+     "source": "by_order = {r[\"order_id\"]: r for r in order_summary.collect()}"
+    },
+    {
+     "after_statement": 6,
+     "source": "assert order_summary.count() == 3                  # o3 is kept although its product has no category"
+    },
+    {
+     "after_statement": 6,
+     "source": "assert by_order[\"o1\"][\"order_total\"] == 45.0 and by_order[\"o1\"][\"net_total\"] == 38.0"
+    },
+    {
+     "after_statement": 6,
+     "source": "assert by_order[\"o2\"][\"discount_total\"] == 0.0"
+    },
+    {
+     "after_statement": 6,
+     "source": "assert by_order[\"o3\"][\"net_total\"] == 7.0"
+    },
+    {
+     "after_statement": 6,
+     "source": "by_category = {r[\"category\"]: r[\"category_revenue\"] for r in category_summary.collect()}"
+    },
+    {
+     "after_statement": 6,
+     "source": "assert by_category == {\"home\": 55.0, \"sale\": 30.0}"
+    },
+    {
+     "after_statement": 8,
+     "source": "assert order_revenue == line_revenue == 63.0"
+    }
+   ]
+  },
+  "c8d11a1a": {
+   "fingerprint": "25e36140d72332492bc905be10e09c7918bb5ee88d871de760bf9f53fab18ca5",
+   "blocks": [
+    {
+     "after_statement": 11,
+     "source": "assert priced.count() == 4                         # one row per event, no fan-out"
+    },
+    {
+     "after_statement": 11,
+     "source": "assert segments == {\"e1\": \"standard\", \"e2\": \"premium\", \"e3\": \"standard\", \"e4\": None}"
+    },
+    {
+     "after_statement": 13,
+     "source": "assert boundary_row[\"segment\"] == \"premium\""
+    }
+   ]
+  },
+  "a8b398a6": {
+   "fingerprint": "8a6c4a00ba8afb033803342a3227e8c6388c64c373b4c2d27787a62225c976a7",
+   "blocks": [
+    {
+     "after_statement": 6,
+     "source": "rows = [tuple(r) for r in sessions.select(\"user_id\", \"event_count\", \"session_value\").collect()]"
+    },
+    {
+     "after_statement": 6,
+     "source": "assert rows == [(\"u1\", 2, 4.0), (\"u1\", 1, 7.0), (\"u2\", 2, 8.0)]"
+    }
+   ]
+  },
+  "2c8115e6": {
+   "fingerprint": "c72eab2ab5171f7ff88efe59e91c68ade33c88791aadce3384127be12f85e56e",
+   "blocks": [
+    {
+     "after_statement": 9,
+     "source": "assert salted.count() == baseline.count() == 5     # the null-account row is dropped by both"
+    },
+    {
+     "after_statement": 9,
+     "source": "assert salted.agg(F.sum(\"metric\")).first()[0] == baseline.agg(F.sum(\"metric\")).first()[0] == 72"
+    },
+    {
+     "after_statement": 9,
+     "source": "assert {r.event_id for r in salted.collect()} == {r.event_id for r in baseline.collect()}"
+    }
+   ]
+  },
+  "65f305c8": {
+   "fingerprint": "c700954a6fd7234b1f8d5e541caf1c2b9e88e99c98464a633abd8da1c9fd29d3",
+   "blocks": [
+    {
+     "after_statement": 7,
+     "source": "assert days.count() == 8  # the duplicate login collapsed"
+    },
+    {
+     "after_statement": 7,
+     "source": "assert [(r.user_id, r.longest_streak) for r in result.collect()] == [('u1', 3), ('u2', 1), ('u3', 1)]"
+    }
+   ]
+  },
+  "join-agg-37-solution": {
+   "fingerprint": "a4be82f34b15afdf477a0ac051cfead00ee53f5fd2d8b137a5f463d949ecd98c",
+   "blocks": [
+    {
+     "after_statement": 3,
+     "source": "assert reconcile_orders(lines.limit(0), payments.limit(0)).count() == 0\nassert reconcile_orders(lines.limit(0), payments).agg(F.sum(\"outstanding\")).first()[0] == -1200\nassert reconcile_orders(lines, payments.limit(0)).agg(F.sum(\"outstanding\")).first()[0] == 2300\nassert result.agg(F.sum(\"sales_cents\")).first()[0] == 2300\nequal_lines = spark.createDataFrame([(7, \"A\", 100), (7, \"B\", 100)], lines.schema)\nequal_payments = spark.createDataFrame([(7, 50), (7, 50)], payments.schema)\nassert [tuple(r) for r in reconcile_orders(equal_lines, equal_payments).collect()] == [(7, 200, 100, 100)]"
+    }
+   ]
+  },
+  "join-agg-38-solution": {
+   "fingerprint": "626198c96db6e49f4dadd3b8c8492f05e16ad79067644e8e881ad0aef8500a78",
+   "blocks": [
+    {
+     "after_statement": 3,
+     "source": "assert customer_conversion(customer_base, attempts.limit(0)).agg(F.sum(\"customers\")).first()[0] == 4\nassert customer_conversion(customer_base, attempts.limit(0)).agg(F.sum(\"paid_orders\")).first()[0] == 0\nassert customer_conversion(customer_base.limit(0), attempts.limit(0)).count() == 0\ncancelled_only = spark.createDataFrame([(99, 1, \"cancelled\")], attempts.schema)\nassert [tuple(r) for r in customer_conversion(customer_base, cancelled_only).collect()] == [(\"east\", 2, 0, 0), (\"north\", 1, 0, 0), (\"west\", 1, 0, 0)]\ntwo_payers = spark.createDataFrame([(20, 1, \"paid\"), (21, 2, \"paid\")], attempts.schema)\nassert tuple(customer_conversion(customer_base, two_payers).first()) == (\"east\", 2, 2, 2)"
+    }
+   ]
+  },
+  "join-agg-39-solution": {
+   "fingerprint": "2f4f9ec696ad1d44d7bc59138e732d2aac77a08189d32ba64ef5d362a6e008c2",
+   "blocks": [
+    {
+     "after_statement": 3,
+     "source": "assert weighted_prices(product_sales.limit(0)).count() == 0\nassert weighted_prices(product_sales.unionByName(product_sales)).where(\"product = 'coffee'\").first().average_cents == 190.0\nmissing_only = spark.createDataFrame([(\"x\", 3, None)], product_sales.schema)\nassert weighted_prices(missing_only).first().average_cents is None\nlarge_sale = spark.createDataFrame([(\"bulk\", 50000, 50000)], product_sales.schema)\nassert weighted_prices(large_sale).first().revenue_cents == 2500000000\nrounding_sales = spark.createDataFrame([(\"x\", 1, 100), (\"x\", 2, 101)], product_sales.schema)\nassert weighted_prices(rounding_sales).first().average_cents == 100.67\nzero_price = spark.createDataFrame([(\"free\", 2, 0)], product_sales.schema)\nassert tuple(weighted_prices(zero_price).first()) == (\"free\", 2, 0, 0.0, 0)\nassert tuple(weighted_prices(missing_only).first()) == (\"x\", 0, 0, None, 1)"
+    }
+   ]
+  },
+  "join-agg-40-solution": {
+   "fingerprint": "55c266e1aa365925978aa5d4fd16be0d0c533d01391f3d535e1c3c96fb4198a4",
+   "blocks": [
+    {
+     "after_statement": 3,
+     "source": "assert missing_sales(coverage, purchases.limit(0)).count() == 4\nassert missing_sales(coverage.limit(0), purchases).count() == 0\nassert missing_sales(coverage, coverage).count() == 0\nassert missing_sales(coverage, purchases.unionByName(purchases)).count() == 2\noutside = spark.createDataFrame([(\"2026-01-03\", \"coffee\"), (\"2026-01-01\", \"other\")], coverage.schema)\nassert missing_sales(coverage, outside).count() == 4"
+    }
+   ]
+  },
+  "join-agg-41-solution": {
+   "fingerprint": "b161088cd9c84fa8714546a71f23f5adcdc6f8e0018c1b5cec04867d19d3e370",
+   "blocks": [
+    {
+     "after_statement": 4,
+     "source": "empty_report = complete_report(days, regions, report_sales.limit(0))\nassert empty_report.count() == 4\nassert empty_report.agg(F.sum(\"revenue\")).first()[0] == 0\nassert complete_report(days.limit(0), regions, report_sales).count() == 0\nassert result.agg(F.sum(\"revenue\")).first()[0] == 350\nassert complete_report(days, regions.limit(0), report_sales).count() == 0\nduplicated_sales = complete_report(days, regions, report_sales.unionByName(report_sales))\nassert duplicated_sales.agg(F.sum(\"sales\")).first()[0] == 6\nassert duplicated_sales.where(\"region = 'east' AND day = '2026-01-02'\").first().running_revenue == 600\nassert result.where(\"region = 'west' AND day = '2026-01-01'\").first().running_revenue == 0"
+    }
+   ]
+  }
+ },
+ "removed_cells": [],
+ "examples": {
+  "9d234441": {
+   "expected_cell": "2744cf61",
+   "frames": [
+    "report"
+   ]
+  },
+  "666f2692": {
+   "expected_cell": "c754c7e7",
+   "frames": [
+    "latest_customers.orderBy('customer_id')"
+   ]
+  },
+  "789b1da0": {
+   "expected_cell": "364be5d8",
+   "frames": [
+    "result.orderBy('region')"
+   ]
+  },
+  "c2882fdc": {
+   "expected_cell": "de2e18bc",
+   "frames": [
+    "result.orderBy('department', 'rank')"
+   ]
+  },
+  "0fa36c62": {
+   "expected_cell": "0397c1e4",
+   "frames": [
+    "result.orderBy('account', 'tx_id')"
+   ]
+  },
+  "cf311f3d": {
+   "expected_cell": "6fd198ac",
+   "frames": [
+    "result.orderBy('id')"
+   ]
+  },
+  "d8338628": {
+   "expected_cell": "f5b730e8",
+   "frames": [
+    "result"
+   ]
+  },
+  "fa7a3637": {
+   "expected_cell": "63d6c688",
+   "frames": [
+    "result"
+   ]
+  },
+  "450f89bd": {
+   "expected_cell": "40e98ea6",
+   "frames": [
+    "result"
+   ]
+  },
+  "9b4efd8e": {
+   "expected_cell": "6e52d039",
+   "frames": [
+    "priced"
+   ]
+  },
+  "82b5e803": {
+   "expected_cell": "12d6225a",
+   "frames": [
+    "result"
+   ]
+  },
+  "2111ad80": {
+   "expected_cell": "164dffff",
+   "frames": [
+    "order_summary",
+    "category_summary"
+   ]
+  },
+  "c8d11a1a": {
+   "expected_cell": "9daa6253",
+   "frames": [
+    "priced.orderBy('event_id')"
+   ]
+  },
+  "a8b398a6": {
+   "expected_cell": "6058c8c0",
+   "frames": [
+    "sessions"
+   ]
+  },
+  "2c8115e6": {
+   "expected_cell": "070528cb",
+   "frames": [
+    "salted.orderBy('event_id')",
+    "join_totals"
+   ]
+  },
+  "65f305c8": {
+   "expected_cell": "15c46a2c",
+   "frames": [
+    "result"
+   ]
+  },
+  "join-agg-37-solution": {
+   "expected_cell": "join-agg-37-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "join-agg-38-solution": {
+   "expected_cell": "join-agg-38-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "join-agg-39-solution": {
+   "expected_cell": "join-agg-39-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "join-agg-40-solution": {
+   "expected_cell": "join-agg-40-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "join-agg-41-solution": {
+   "expected_cell": "join-agg-41-expected",
+   "frames": [
+    "result"
+   ]
+  }
+ },
+ "helpers": []
+}

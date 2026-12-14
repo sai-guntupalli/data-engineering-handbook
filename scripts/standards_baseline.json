@@ -106,8 +106,5 @@
     "check-yourself",
     "takeaways",
     "next"
-  ],
-  "notebooks/topics/pyspark/pyspark-concepts-end-to-end.ipynb": [
-    "notes-ratio"
   ]
 }
