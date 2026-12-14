@@ -68,11 +68,13 @@ describe("splitIntro", () => {
 });
 
 describe("outlineOf", () => {
-  it("ignores headings inside fenced code", () => {
-    const outline = outlineOf("## Real heading\n\nA paragraph that explains it.\n\n```\n## not a heading\n```\n");
+  it("extracts level-2 and level-3 headings while ignoring headings inside fenced code", () => {
+    const outline = outlineOf("## Real heading\n\nA paragraph that explains it.\n\n### Sub concept\n\nSub details here.\n\n```\n## not a heading\n```\n");
     expect(outline).toEqual([
-      { type: "heading", title: "Real heading" },
+      { type: "heading", depth: 2, title: "Real heading" },
       { type: "paragraph", text: "A paragraph that explains it." },
+      { type: "heading", depth: 3, title: "Sub concept" },
+      { type: "paragraph", text: "Sub details here." },
     ]);
   });
 });
@@ -89,8 +91,10 @@ describe("createIdAllocator", () => {
 });
 
 describe("cellKindOf", () => {
-  it("classifies setup, check and plain code cells", () => {
+  it("classifies setup, fixture, check and plain code cells", () => {
     expect(cellKindOf("code", "# Setup: installs packages\nimport sys")).toBe("setup");
+    expect(cellKindOf("code", "# Fixture: sample orders\ndf = 1")).toBe("fixture");
+    expect(cellKindOf("code", "df = 1", ["fixture"])).toBe("fixture");
     expect(cellKindOf("code", "result = 1\nassert result == 1")).toBe("check");
     expect(cellKindOf("code", "reassert = 2")).toBe("code");
     expect(cellKindOf("markdown", "assert this")).toBe("markdown");
@@ -106,7 +110,7 @@ describe("parseNotebook", () => {
     notebook([
       { cell_type: "markdown", source: TITLE_CELL },
       { cell_type: "code", source: "# Setup: install\nimport sys" },
-      { cell_type: "markdown", source: "## Lazy evaluation\n\nTransformations build a plan; actions run it." },
+      { cell_type: "markdown", source: "## Lazy evaluation\n\nTransformations build a plan; actions run it.\n\n### Narrow vs wide\n\nNo shuffle across narrow steps." },
       { cell_type: "code", source: "df = spark.range(3)\nassert df.count() == 3" },
       { cell_type: "markdown", source: "" },
       { cell_type: "markdown", source: "## Lazy evaluation\n\n```python\nx = 1\n```" },
@@ -120,11 +124,17 @@ describe("parseNotebook", () => {
     expect(parsed.description).toBe("How Spark turns your code into a distributed plan, with runnable checks.");
   });
 
-  it("collects sections with unique ids and a snippet", () => {
+  it("collects sections with unique ids, nested H3 concepts, and a snippet", () => {
     expect(parsed.sections).toEqual([
-      { id: "lazy-evaluation", title: "Lazy evaluation", snippet: "Transformations build a plan; actions run it." },
-      { id: "lazy-evaluation-2", title: "Lazy evaluation", snippet: "" },
+      {
+        id: "lazy-evaluation",
+        title: "Lazy evaluation",
+        snippet: "Transformations build a plan; actions run it.",
+        children: [{ id: "narrow-vs-wide", title: "Narrow vs wide", snippet: "No shuffle across narrow steps." }],
+      },
+      { id: "lazy-evaluation-2", title: "Lazy evaluation", snippet: "", children: [] },
     ]);
+    expect(parsed.conceptCount).toBe(3);
   });
 
   it("lifts the opening paragraph out as the intro", () => {
