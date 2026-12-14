@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       url: `${siteUrl}${notebook.href}`,
     })),
+    { changeFrequency: "weekly", priority: 0.9, url: `${siteUrl}/interview/` },
     { changeFrequency: "monthly", priority: 0.4, url: `${siteUrl}/search/` },
     { changeFrequency: "yearly", priority: 0.3, url: `${siteUrl}/license/` },
   ];
