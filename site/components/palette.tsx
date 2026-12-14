@@ -15,7 +15,7 @@ import {
 } from "react";
 import { ArrowSquareOut, CaretRight, Hash, KeyReturn, MagnifyingGlass } from "@phosphor-icons/react";
 import { recentInProgress } from "@/lib/progress";
-import { highlightParts, searchEntries, type SearchEntry } from "@/lib/search";
+import { colabHrefFor, highlightParts, searchEntries, type SearchEntry } from "@/lib/search";
 import { toneStyle } from "@/lib/tone";
 import { useProgress } from "./progress-store";
 import { useSearchIndex } from "./search-index";
@@ -127,13 +127,19 @@ function ResultRow({
       onClick={onPick}
     >
       <span className="mono-tile" style={tile} aria-hidden>
-        {entry.kind === "section" ? <Hash size={14} weight="bold" /> : entry.monogram}
+        {entry.kind === "notebook" ? entry.monogram : <Hash size={14} weight="bold" />}
       </span>
       <span className="meta">
         <strong>
           <Highlighted text={entry.title} query={query} />
         </strong>
-        <small>{entry.kind === "section" ? entry.notebookTitle : entry.toolLabel}</small>
+        <small>
+          {entry.kind === "concept"
+            ? `${entry.toolLabel} · ${entry.notebookTitle}`
+            : entry.kind === "section"
+              ? entry.notebookTitle
+              : entry.toolLabel}
+        </small>
       </span>
       <KeyReturn size={16} className="enter" aria-hidden />
     </div>
@@ -146,14 +152,14 @@ function Preview({ entry, query, onOpen }: { entry: SearchEntry; query: string; 
     <div className="preview" aria-live="polite">
       <div className="preview-path">
         <span className="dot" style={toneStyle(entry.tone, "--dot")} aria-hidden />
-        {entry.kind === "section" ? (
+        {entry.kind === "notebook" ? (
+          entry.toolLabel
+        ) : (
           <>
             {entry.notebookTitle}
             <CaretRight size={12} aria-hidden />
-            Section
+            {entry.kind === "concept" ? "Concept" : "Section"}
           </>
-        ) : (
-          entry.toolLabel
         )}
       </div>
       <h3>{entry.title}</h3>
@@ -164,13 +170,13 @@ function Preview({ entry, query, onOpen }: { entry: SearchEntry; query: string; 
       ) : null}
       <div className="meta-row">
         <StatusPill entry={progress.notebooks[entry.repoPath]} />
-        {entry.kind === "section" ? <span className="tag">{entry.toolLabel}</span> : null}
+        {entry.kind !== "notebook" ? <span className="tag">{entry.toolLabel}</span> : null}
       </div>
       <div className="actions">
         <Link className="btn btn-primary" href={entry.href} onClick={onOpen}>
-          {entry.kind === "section" ? "Open section" : "Open notebook"}
+          {entry.kind === "notebook" ? "Open notebook" : "Open concept"}
         </Link>
-        <a className="btn" href={entry.colabHref} target="_blank" rel="noreferrer">
+        <a className="btn" href={colabHrefFor(entry)} target="_blank" rel="noreferrer">
           <ArrowSquareOut size={15} aria-hidden />
           Open in Colab
         </a>
@@ -185,6 +191,7 @@ function CommandPalette({ onClose }: { onClose: () => void }) {
   const { entries, failed } = useSearchIndex(true);
   const [query, setQuery] = useState("");
   const [scope, setScope] = useState<Scope>("all");
+  const [toolFilter, setToolFilter] = useState("all");
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -200,7 +207,17 @@ function CommandPalette({ onClose }: { onClose: () => void }) {
     };
   }, []);
 
-  const results = useMemo(() => searchEntries(entries ?? [], query, LIMITS), [entries, query]);
+  const toolOptions = useMemo(() => {
+    if (!entries) return [];
+    const seen = new Map<string, string>();
+    for (const entry of entries) if (!seen.has(entry.toolFolder)) seen.set(entry.toolFolder, entry.toolLabel);
+    return [...seen.entries()].sort((a, b) => a[1].localeCompare(b[1]));
+  }, [entries]);
+
+  const results = useMemo(
+    () => searchEntries(entries ?? [], query, LIMITS, { toolFolder: toolFilter }),
+    [entries, query, toolFilter],
+  );
 
   // With no query, offer the notebooks the reader is in the middle of, or two starting points.
   const suggestions = useMemo(() => {
@@ -246,7 +263,7 @@ function CommandPalette({ onClose }: { onClose: () => void }) {
     } else if (event.key === "Enter" && selected) {
       event.preventDefault();
       if (event.metaKey || event.ctrlKey) {
-        window.open(selected.colabHref, "_blank", "noopener");
+        window.open(colabHrefFor(selected), "_blank", "noopener");
       } else {
         pick(selected);
       }
@@ -303,7 +320,7 @@ function CommandPalette({ onClose }: { onClose: () => void }) {
               [
                 ["all", "All"],
                 ["notebook", "Notebooks"],
-                ["section", "Sections"],
+                ["section", "Concepts & Sections"],
               ] as const
             ).map(([value, label]) => (
               <button
@@ -320,6 +337,22 @@ function CommandPalette({ onClose }: { onClose: () => void }) {
                 {label} <span className="count">{counts[value]}</span>
               </button>
             ))}
+            <select
+              className="scope palette-tool-select"
+              aria-label="Filter by technology"
+              value={toolFilter}
+              onChange={(event) => {
+                setToolFilter(event.target.value);
+                setActive(0);
+              }}
+            >
+              <option value="all">All technologies</option>
+              {toolOptions.map(([folder, label]) => (
+                <option key={folder} value={folder}>
+                  {label}
+                </option>
+              ))}
+            </select>
           </div>
         ) : null}
 

@@ -8,7 +8,7 @@ import path from "node:path";
 import { LEARNING_PATH, validatePath } from "./learning-map";
 import { RETIRED_NOTEBOOKS } from "./retired";
 import { pickNeighbours, type ReadingOrder } from "./pager";
-import { attachOutputs, monogram, parseNotebook, type ParsedCell, type RawNotebook, type Section } from "./notebook-parse";
+import { attachOutputs, monogram, parseNotebook, truncateAtWord, type ParsedCell, type RawNotebook, type Section } from "./notebook-parse";
 import type { SearchEntry } from "./search";
 import { branch, repository } from "./site";
 import {
@@ -302,28 +302,37 @@ export function getNotebook(slug: string): NotebookDetail | null {
   };
 }
 
-/** Notebooks and their sections, for the command palette. */
+/** Notebooks, sections (H2), and concepts (H3), for the command palette and /search/. */
 export function getSearchEntries(): SearchEntry[] {
   const { details } = load();
   return getNotebookList().flatMap((notebook) => {
     const shared = {
       repoPath: notebook.repoPath,
       notebookTitle: notebook.title,
+      toolFolder: notebook.toolFolder,
       toolLabel: notebook.toolLabel,
       tone: notebook.tone,
       monogram: notebook.monogram,
-      colabHref: notebook.colabHref,
     };
     const sections = details.get(notebook.slug)?.sections ?? [];
     return [
       { ...shared, kind: "notebook" as const, title: notebook.title, snippet: notebook.description, href: notebook.href },
-      ...sections.map((section) => ({
-        ...shared,
-        kind: "section" as const,
-        title: section.title,
-        snippet: section.snippet,
-        href: `${notebook.href}#${section.id}`,
-      })),
+      ...sections.flatMap((section) => [
+        {
+          ...shared,
+          kind: "section" as const,
+          title: section.title,
+          snippet: truncateAtWord(section.snippet, 90),
+          href: `${notebook.href}#${section.id}`,
+        },
+        ...section.children.map((child) => ({
+          ...shared,
+          kind: "concept" as const,
+          title: child.title,
+          snippet: truncateAtWord(child.snippet, 90),
+          href: `${notebook.href}#${child.id}`,
+        })),
+      ]),
     ];
   });
 }
