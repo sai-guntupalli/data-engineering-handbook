@@ -76,9 +76,7 @@ export const CATEGORY_LABELS: Record<NotebookCategory, string> = {
 const CATEGORY_ORDER: NotebookCategory[] = ["lesson", "reference", "drill", "challenge", "interview"];
 
 /** Notebooks whose file name does not say their category. */
-const CATEGORY_OVERRIDES: Record<string, NotebookCategory> = {
-  "pyspark-concepts-end-to-end": "reference",
-};
+const CATEGORY_OVERRIDES: Record<string, NotebookCategory> = {};
 
 export function categoryOf(slug: string): NotebookCategory {
   const override = CATEGORY_OVERRIDES[slug];

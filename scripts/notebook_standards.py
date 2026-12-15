@@ -59,8 +59,8 @@ def kind_of(path: Path) -> str:
     slug = path.stem
     if re.search(r"-00-|start-here", slug):
         return "start"
-    if "reference" in slug or slug == "pyspark-concepts-end-to-end":
-        return "reference" if "reference" in slug else "lesson"
+    if "reference" in slug:
+        return "reference"
     if re.search(r"drill|practice|challenge|coding-problems", slug):
         return "practice"
     if "interview" in slug:

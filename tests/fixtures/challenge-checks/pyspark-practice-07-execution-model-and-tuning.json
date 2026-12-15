@@ -1,0 +1,244 @@
+{
+ "notebook": "notebooks/topics/pyspark/pyspark-practice-07-execution-model-and-tuning.ipynb",
+ "solutions": {
+  "p01-e01-solution": {
+   "fingerprint": "55f9e93bbffafcda79fed87fc3285e2132e01287d4427209446a6e8d76b21803",
+   "blocks": []
+  },
+  "p01-e02-solution": {
+   "fingerprint": "f97cff1d74a2ddf3ebc1c22858b5045f17b7f35ce59a7ac15b1075e60a2aeb81",
+   "blocks": []
+  },
+  "p01-e03-solution": {
+   "fingerprint": "0ad34709855bc08bf0d41771a02c36f26740cb55ab85140f644da255b8dd2c7e",
+   "blocks": []
+  },
+  "p01-e04-solution": {
+   "fingerprint": "ed0f37d7ad3f60d5cf454a5b85c02e0c4ee69f3408451f036ad3e2cb78db70bc",
+   "blocks": []
+  },
+  "p01-e05-solution": {
+   "fingerprint": "c5f87bae188aeb059e2b602465987f6ab5eae1859d92e5c022aa76fd377747fb",
+   "blocks": []
+  },
+  "p01-e06-solution": {
+   "fingerprint": "0a18c81f6c3a9137ecea550d1df9176f30833e58895a6003375d69df1a14e647",
+   "blocks": []
+  },
+  "p01-e07-solution": {
+   "fingerprint": "55493a87c05143073df5e5669e63e7efe89e762569d28ef15b182472f32f190e",
+   "blocks": []
+  },
+  "p01-e08-solution": {
+   "fingerprint": "4846a285fce320cc98644ba5dd803a7aa51956b0b53b4cf528272b97ba5ad2af",
+   "blocks": []
+  },
+  "p01-e09-solution": {
+   "fingerprint": "5b13db63b17d7cbdff4c617cdf3a64f4eaad8378a3dda18c604a96f09d7c3100",
+   "blocks": []
+  },
+  "p01-e10-solution": {
+   "fingerprint": "2206acd78f1582e1694ae73b4af1a1ed2318c0e958932c805d4b24cb3d29c6b4",
+   "blocks": []
+  },
+  "p01-e11-solution": {
+   "fingerprint": "b8425aa9379f468603f416656608d11d80752b138e405fff402e219cfa3e0dae",
+   "blocks": []
+  },
+  "p01-e12-solution": {
+   "fingerprint": "57aabb236be45c264308b704cc6a2b80232c137c97102e36881403c38773f2d2",
+   "blocks": []
+  },
+  "p13-e01-solution": {
+   "fingerprint": "72862a3d0fdaeb9a901fdbd38477a7f23ffb74905433fb0a46d30dcdbdb26f9d",
+   "blocks": []
+  },
+  "p13-e02-solution": {
+   "fingerprint": "de285cb1df90110017796151e9228222df523cc8fd98c2286be98ee4d613e6b0",
+   "blocks": [
+    {
+     "after_statement": 2,
+     "source": "plain = skewed.groupBy('key').agg(F.sum('v').alias('total'))\nassert salted.exceptAll(plain).count() == 0 and plain.exceptAll(salted).count() == 0"
+    }
+   ]
+  },
+  "p13-e03-solution": {
+   "fingerprint": "e3c4e2e7eb4ce96b06bd25572b04635d30d219c8182359c97c5c2b48c3aa5130",
+   "blocks": []
+  },
+  "p13-e04-solution": {
+   "fingerprint": "9bf16017eef80bbfb241bb2ddfbee54d49ef5cbe314f6c0fc556f4c4a645b74a",
+   "blocks": []
+  },
+  "p13-e05-solution": {
+   "fingerprint": "589ed8990fb3ef3ff28b1a2b1dd22f5952fc0a97d231982e7fdae9366526516d",
+   "blocks": []
+  },
+  "p13-e06-solution": {
+   "fingerprint": "ab59c4bb0a9fd1dbfde5e7a4b89157ae9f662192f113aaea96cc12bbd81f1ff5",
+   "blocks": []
+  },
+  "p13-e07-solution": {
+   "fingerprint": "e78e586dccbed08103444247f2d267e9c722289f21042f4cab1ebdb0090ded24",
+   "blocks": []
+  },
+  "p13-e08-solution": {
+   "fingerprint": "4cf3ecb821f017286ff92e4e098a02646f8fa0bc6f83931c58c1c6cf20928d47",
+   "blocks": []
+  },
+  "p13-e09-solution": {
+   "fingerprint": "080b209557f1d6b7455a5840aee16809d1179036a1171eb9ce4a0324302345d6",
+   "blocks": []
+  },
+  "p13-e10-solution": {
+   "fingerprint": "aff2baeff0607c988bc0250412539e6c9fe4ea8ff4b5b0257e622b61c9c8a505",
+   "blocks": []
+  },
+  "p13-e11-solution": {
+   "fingerprint": "0ae7cf3d51e56faaa24936a9836a0f99e63f5287461e34d076448bd40a59b544",
+   "blocks": []
+  }
+ },
+ "removed_cells": [],
+ "examples": {
+  "p01-e01-solution": {
+   "expected_cell": "p01-e01-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p01-e02-solution": {
+   "expected_cell": "p01-e02-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p01-e03-solution": {
+   "expected_cell": "p01-e03-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p01-e04-solution": {
+   "expected_cell": "p01-e04-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p01-e05-solution": {
+   "expected_cell": "p01-e05-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p01-e06-solution": {
+   "expected_cell": "p01-e06-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p01-e07-solution": {
+   "expected_cell": "p01-e07-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p01-e08-solution": {
+   "expected_cell": "p01-e08-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p01-e09-solution": {
+   "expected_cell": "p01-e09-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p01-e10-solution": {
+   "expected_cell": "p01-e10-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p01-e11-solution": {
+   "expected_cell": "p01-e11-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p01-e12-solution": {
+   "expected_cell": "p01-e12-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p13-e01-solution": {
+   "expected_cell": "p13-e01-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p13-e02-solution": {
+   "expected_cell": "p13-e02-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p13-e03-solution": {
+   "expected_cell": "p13-e03-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p13-e04-solution": {
+   "expected_cell": "p13-e04-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p13-e05-solution": {
+   "expected_cell": "p13-e05-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p13-e06-solution": {
+   "expected_cell": "p13-e06-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p13-e07-solution": {
+   "expected_cell": "p13-e07-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p13-e08-solution": {
+   "expected_cell": "p13-e08-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p13-e09-solution": {
+   "expected_cell": "p13-e09-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p13-e10-solution": {
+   "expected_cell": "p13-e10-expected",
+   "frames": [
+    "result"
+   ]
+  },
+  "p13-e11-solution": {
+   "expected_cell": "p13-e11-expected",
+   "frames": [
+    "result"
+   ]
+  }
+ },
+ "helpers": []
+}

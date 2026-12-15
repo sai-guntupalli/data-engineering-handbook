@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import ci_plan  # noqa: E402
 
 SQL_DRILLS = "notebooks/topics/sql/sql-13-interview-drills.ipynb"
-PYSPARK_PRACTICE = "notebooks/topics/pyspark/pyspark-practice-09-joins.ipynb"
+PYSPARK_PRACTICE = "notebooks/topics/pyspark/pyspark-practice-04-joins-and-skew.ipynb"
 PLAIN = "notebooks/topics/kafka/kafka-01-log-and-partitions.ipynb"
 
 
@@ -32,7 +32,7 @@ def test_changed_plain_notebook_runs_only_itself():
 
 def test_challenge_notebook_is_executed_by_its_verifier_only():
     work = ci_plan.plan([PYSPARK_PRACTICE])
-    assert work == {"notebooks": [], "fixtures": ["pyspark-practice-09-joins"]}
+    assert work == {"notebooks": [], "fixtures": ["pyspark-practice-04-joins-and-skew"]}
 
 
 def test_fixture_with_hidden_cells_also_gets_a_plain_run():
@@ -41,8 +41,8 @@ def test_fixture_with_hidden_cells_also_gets_a_plain_run():
 
 
 def test_changed_fixture_verifies_its_notebook():
-    work = ci_plan.plan(["tests/fixtures/challenge-checks/pyspark-practice-09-joins.json"])
-    assert work == {"notebooks": [], "fixtures": ["pyspark-practice-09-joins"]}
+    work = ci_plan.plan(["tests/fixtures/challenge-checks/pyspark-practice-04-joins-and-skew.json"])
+    assert work == {"notebooks": [], "fixtures": ["pyspark-practice-04-joins-and-skew"]}
 
 
 def test_deleted_notebooks_are_ignored():

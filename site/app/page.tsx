@@ -120,7 +120,7 @@ export default function Home() {
       title: "PySpark Coding Challenges",
       meta: "41 challenges",
       description: "DataFrame transforms, window functions, broadcast joins, skew salting and SparkSQL.",
-      href: "/notebooks/pyspark-coding-challenges/",
+      href: "/notebooks/pyspark-09-interview-challenges-core/",
     },
     {
       title: "Python DE Coding Problems",
