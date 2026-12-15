@@ -69,7 +69,7 @@ export default function Home() {
       label: "Core DE Pipeline",
       description: "The core programming, SQL, distributed processing and dimensional modeling foundations.",
       steps: compactSteps([
-        stepForTool("python", "Python Foundations", (s) => s.includes("reference") || s.includes("00-start")),
+        stepForTool("python", "Python Foundations", (s) => !s.includes("practice") && !s.includes("09-") && !s.includes("10-") && !s.includes("11-")),
         stepForTool("sql", "SQL Cookbook", (s) => s.includes("reference") || s.includes("00-start")),
         stepForTool("pyspark", "PySpark", (s) => s.includes("reference") || s.includes("00-start")),
         stepForTool("data-modeling", "Data Modeling"),
@@ -126,7 +126,7 @@ export default function Home() {
       title: "Python DE Coding Problems",
       meta: "14 DE + 9 DSA sets",
       description: "Streaming files, deduplication, JSON flattening, sessionization and classic DSA.",
-      href: "/notebooks/python-coding-problems/",
+      href: "/notebooks/python-09-de-coding-challenges/",
     },
     {
       title: "Snowflake Practice & FinOps",
